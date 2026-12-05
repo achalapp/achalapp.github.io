@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Arma las páginas de producto de /e (quadra, toka, bondix, reclamapp) con textos.json y el diseño de /e. Uso: python3 armar.py"""
-import html, json, pathlib, re
+import html, json, pathlib, re, sys
+sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
+import seo
 
 ESTUDIO = 'Achalapp'
 aqui = pathlib.Path(__file__).parent
@@ -15,7 +17,7 @@ PRODUCTOS = {
 _portada = (aqui.parent / 'index.fuente.html').read_text(encoding='utf-8')
 _fotos = dict(re.findall(r"(\w+):\s*\{\s*src:\s*'(piedras/[^']+)'", _portada))
 for _clave, _pagina in re.findall(r"\{\s*piedra:\s*'(\w+)'[^}]*?pagina:\s*'(\w+)'", _portada):
-    if _pagina in PRODUCTOS: PRODUCTOS[_pagina]['piedra'] = '../' + _fotos[_clave]
+    if _pagina in PRODUCTOS: PRODUCTOS[_pagina]['piedra'] = '../' + seo.piedra(_fotos[_clave], 'chica')
 assert all('piedra' in p for p in PRODUCTOS.values()), PRODUCTOS
 # Colores de las piedras, los mismos de la grilla de servicios de /e
 TINTAS = ['#8e4315', '#3452ad', '#4c6013', '#9f3042', '#2d5d81', '#9f3318', '#5c4aa4', '#74530c']
@@ -34,6 +36,8 @@ def items(bloque):
 CAPTURAS = json.loads((aqui / 'capturas/indice.json').read_text(encoding='utf-8'))
 TEXTOS = json.loads((aqui / 'textos.json').read_text(encoding='utf-8'))
 NOMBRES = {'quadra': 'Quadra', 'toka': 'Toka', 'bondix': 'Bondix', 'reclamapp': 'ReclamApp'}
+# Qué es cada producto, para los datos estructurados (no se ve en la página).
+SERVICIO = {'quadra': 'Estacionamiento medido', 'toka': 'Turnero digital', 'bondix': 'App de transporte público', 'reclamapp': 'Reclamos municipales'}
 
 def leer(slug):
     t, c, n = TEXTOS[slug], TEXTOS['_comun'], NOMBRES[slug]
@@ -58,7 +62,8 @@ def pantallas(slug):
     faltan = set(DEMO[slug]) - {c['superficie'] for c in claras}
     if faltan: raise SystemExit(f'{slug}: faltan capturas de {sorted(faltan)}')
     def figura(c):
-        return (f'      <figure class="pantalla-{c["formato"]}"><img src="capturas/{c["archivo"]}" alt="{e(c["superficie"])}" loading="lazy" decoding="async"><figcaption>{e(c["superficie"])}</figcaption></figure>')
+        w, h = seo.medidas(aqui / 'capturas' / c['archivo'])
+        return (f'      <figure class="pantalla-{c["formato"]}"><img src="capturas/{c["archivo"]}" alt="{e(NOMBRES[slug])}: {e(c["superficie"])}" width="{w}" height="{h}" loading="lazy" decoding="async"><figcaption>{e(c["superficie"])}</figcaption></figure>')
     telefonos = '\n'.join(figura(c) for c in claras if c['formato'] == 'telefono')
     otras = [c for c in claras if c['formato'] != 'telefono']
     # Si las de escritorio quedan impares, la última ocupa toda la fila (la TV ya la ocupa siempre).
@@ -83,14 +88,29 @@ def pagina(slug, d):
     reciben = '\n'.join(f'      <li><h3>{e(h)}</h3><p>{e(t)}</p></li>' for h, t in d['reciben'])
     incluido = '\n'.join(f'      <li><h3>{e(h)}</h3><p>{e(t)}</p></li>' for h, t in d['incluido'])
     marcha = '\n'.join(f'      <li><h3>{e(h)}</h3><p>{e(t)}</p></li>' for h, t in d['marcha'])
-    otros = '\n'.join(f'    <a href="{s}.html" data-interno style="--fondo:{PRODUCTOS[s]["acento"]}"><img src="{PRODUCTOS[s]["piedra"]}" alt="" decoding="async"><b>{e(n)}</b><span>{e(t)}</span></a>' for s, n, t in d['otros'])
+    def medida(ruta): w, h = seo.medidas(aqui / ruta); return f'width="{w}" height="{h}"'
+    otros = '\n'.join(f'    <a href="{s}.html" data-interno style="--fondo:{PRODUCTOS[s]["acento"]}"><img src="{PRODUCTOS[s]["piedra"]}" alt="" {medida(PRODUCTOS[s]["piedra"])} loading="lazy" decoding="async"><b>{e(n)}</b> <span>{e(t)}</span></a>' for s, n, t in d['otros'])
+    titulo = f"{d['nombre']}, de {ESTUDIO}"
+    # La frase y la entrada de la página, por oraciones enteras, hasta lo que muestra Google (~160).
+    descripcion = f"{d['nombre']} {d['frase']}"
+    for oracion in re.findall(r'[^.]+\.', d['entrada']):
+        if len(descripcion) + len(oracion) > 160: break
+        descripcion += ' ' + oracion.strip()
+    url = f'productos/{slug}.html'
+    captura = p.get('portada') or next(f'capturas/{c["archivo"]}' for c in CAPTURAS[slug] if c['modo'] == 'claro' and c['superficie'] == DEMO[slug][0])
+    buscadores = (seo.cabeza(url, titulo, descripcion, f'og/{slug}.jpg', f'Pantalla de {d["nombre"]}.', ESTUDIO) + '\n'
+                  + seo.ld_producto(ESTUDIO, slug, d['nombre'], descripcion, SERVICIO[slug], 'productos/' + captura))
+    portada = f'<div class="portada-telefono"><img src="{p["portada"]}" alt="Pantalla de {e(d["nombre"])}." {medida(p["portada"])} fetchpriority="high" decoding="async"></div>' if p.get('portada') else ''
+    # La escena animada de piezas.js solo la usan los productos sin portada.
+    piezas = '' if p.get('portada') else '<script src="../piezas/piezas.js"></script>\n'
     return f'''<!doctype html>
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(d['nombre'])}, de {ESTUDIO}</title>
-<meta name="description" content="{e(d['nombre'])} {e(d['frase'])}">
+<title>{e(titulo)}</title>
+<meta name="description" content="{e(descripcion)}">
+{buscadores}
 <link rel="icon" href="../favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -104,11 +124,11 @@ def pagina(slug, d):
 <main>
   <section class="hero" aria-labelledby="titular">
     <div class="hero-texto">
-      <img class="piedra" src="{p['piedra']}" alt="" decoding="async">
+      <img class="piedra" src="{p['piedra']}" alt="" {medida(p['piedra'])} decoding="async">
       <h1 id="titular"><span class="nombre">{e(d['nombre'])}</span> {e(d['frase'])}</h1>
       <p class="entrada">{e(d['entrada'])}</p>
     </div>
-    {f'<div class="portada-telefono"><img src="{p["portada"]}" alt="Pantalla de {e(d["nombre"])}." decoding="async"></div>' if p.get('portada') else f'<div class="pantalla"><div class="escena" data-muestra="{p["muestra"]}" role="img" aria-label="Pantalla de {e(d["nombre"])}."></div></div>'}
+    {portada or f'<div class="pantalla"><div class="escena" data-muestra="{p["muestra"]}" role="img" aria-label="Pantalla de {e(d["nombre"])}."></div></div>'}
   </section>
 {pantallas(slug)}  <section class="banda blanca" aria-labelledby="t-reciben">
     <h2 id="t-reciben">Lo que recibís</h2>
@@ -136,8 +156,7 @@ def pagina(slug, d):
     <p class="linea">Córdoba, Argentina</p>
   </section>
 </main>
-<script src="../piezas/piezas.js"></script>
-<script>
+{piezas}<script>
 (() => {{
   // La pantalla del producto, andando.
   const hueco = document.querySelector('[data-muestra]');
@@ -156,3 +175,4 @@ for slug in PRODUCTOS:
     assert d['reciben'] and d['incluido'] and d['marcha'] and d['otros'], slug
     (aqui / f'{slug}.html').write_text(pagina(slug, d), encoding='utf-8')
     print(slug, len(d['reciben']), len(d['incluido']), len(d['marcha']))
+seo.sitemap([''] + [f'productos/{slug}.html' for slug in PRODUCTOS])
