@@ -120,9 +120,9 @@
  },
  "bondix": {
   "titulo": "Bondix: app de colectivos para tu ciudad",
-  "descripcion": "Bondix es la app de colectivos y transporte público de tu ciudad. Paradas cercanas, horarios, viajes de punta a punta y la tarjeta, con el nombre de tu ciudad.",
+  "descripcion": "Bondix es la app de colectivos y transporte público de tu ciudad. Paradas cercanas, horarios y viajes de punta a punta con lo que cuestan, con el nombre de tu ciudad.",
   "frase": "es la app de transporte de tu ciudad.",
-  "entrada": "Todas las líneas, todos los modos y la tarjeta, con el nombre de tu ciudad. Mantenemos la red al día con vos.",
+  "entrada": "Todas las líneas y todos los modos, con el nombre de tu ciudad. Mantenemos la red al día con vos.",
   "otro": "La app de transporte de la ciudad, con todas sus líneas y sus modos.",
   "reciben": [
    [
@@ -142,8 +142,8 @@
     "Después de la primera visita, horarios, viajes y mapa siguen en el teléfono, también sin señal."
    ],
    [
-    "La tarjeta de la ciudad.",
-    "Boleto vigente y dónde cargar, en la misma app."
+    "Cuánto sale el viaje.",
+    "Cada viaje te dice lo que cuesta con la tarjeta de tu ciudad y dónde cargarla."
    ],
    [
     "La red, siempre al día.",
@@ -156,7 +156,7 @@
   ],
   "sigue": [
    "Arrancás con el colectivo y sumás cada modo que tenga la ciudad.",
-   "Cuando haya una fuente oficial, se suman las llegadas en vivo desde el GPS de la flota y el saldo de la tarjeta."
+   "Cuando haya una fuente oficial, se suman las llegadas en vivo desde el GPS de la flota."
   ],
   "datos_extra": "La ubicación de cada pasajero queda en su teléfono."
  },

@@ -233,18 +233,6 @@
       "modo": "oscuro"
     },
     {
-      "archivo": "bondix/tarjeta-claro.webp",
-      "superficie": "Tarjeta",
-      "formato": "telefono",
-      "modo": "claro"
-    },
-    {
-      "archivo": "bondix/tarjeta-oscuro.webp",
-      "superficie": "Tarjeta",
-      "formato": "telefono",
-      "modo": "oscuro"
-    },
-    {
       "archivo": "bondix/panel-claro.webp",
       "superficie": "Panel",
       "formato": "escritorio",
