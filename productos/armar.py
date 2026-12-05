@@ -37,7 +37,7 @@ def _xs_ys(t):
 # Todos con la misma escala vertical y el mismo piso: los nombres de abajo quedan alineados.
 _ARRIBA = min(min(min(_xs_ys(t)[1]) for t in c['trazos'] + [['', 'M0 %s' % c['foto'][1]]]) for c in COSAS.values()) - 4
 
-def dibujo(slug):
+def dibujo(slug, clase='cosa'):
     c, e = PRODUCTOS[slug]['cosa'], html.escape
     fx, fy, fw, fh = c['foto']
     xs = [fx, fx + fw] + [x for t in c['trazos'] for x in _xs_ys(t)[0]]
@@ -47,7 +47,7 @@ def dibujo(slug):
         giro = f' transform="{e(t[3])}"' if t[1] != 'c' and len(t) > 3 else ''
         partes.append(f'<circle class="{t[0]}" cx="{t[2]}" cy="{t[3]}" r="{t[4]}"/>' if t[1] == 'c' else f'<path class="{t[0]}" d="{e(t[1])}"{giro}/>')
     partes.append('</g>')
-    return f'<svg class="cosa" viewBox="{x0:g} {_ARRIBA:g} {x1 - x0:g} {y1 - _ARRIBA:g}" aria-hidden="true" focusable="false">{"".join(partes)}</svg>'
+    return f'<svg class="{clase}" viewBox="{x0:g} {_ARRIBA:g} {x1 - x0:g} {y1 - _ARRIBA:g}" aria-hidden="true" focusable="false">{"".join(partes)}</svg>'
 # Colores de las piedras, los mismos de la grilla de servicios de /e
 TINTAS = ['#8e4315', '#3452ad', '#4c6013', '#9f3042', '#2d5d81', '#9f3318', '#5c4aa4', '#74530c']
 
@@ -149,7 +149,7 @@ def pagina(slug, d):
 <main>
   <section class="hero" aria-labelledby="titular">
     <div class="hero-texto">
-      <img class="piedra" src="{p['piedra']}" alt="" {medida(p['piedra'])} decoding="async">
+      {dibujo(slug, 'cosa piedra')}
       <h1 id="titular"><span class="nombre">{e(d['nombre'])}</span> {e(d['frase'])}</h1>
       <p class="entrada">{e(d['entrada'])}</p>
     </div>
