@@ -1634,15 +1634,59 @@ Error generating stack: `+s.message+`
 
   /* ================= El pie: piedras de verdad para jugar ================= */
   // Cuerpos rígidos (Matter.js) con el contorno facetado de cada foto: caen, se vuelcan sobre sus caras,
-  // se levantan con la mano, se sueltan donde uno quiere y se apilan.
+  // se levantan con la mano, se sueltan donde uno quiere y se apilan. Tocar el piso vacío suma una piedra.
   const mesaFin = document.getElementById('mesa-fin');
   if (mesaFin && window.Matter) {
-    const { Engine, Bodies, Body, Composite, Mouse, MouseConstraint, Events, Vertices, Sleeping, Query } = window.Matter;
-    const motor = Engine.create({ enableSleeping: true, positionIterations: 14, velocityIterations: 10 });
-    motor.gravity.y = 1.3;
+    const { Engine, Bodies, Body, Composite, Mouse, MouseConstraint, Events, Vertices, Sleeping, Query, Resolver, Common } = window.Matter;
+    // Rozamiento de Coulomb: el tope del roce de cada contacto es μ por lo que ese contacto empuja.
+    // El de Matter depende de cuánto se encajan las piedras y no de su peso: o pegan o patinan.
+    Resolver.solveVelocity = function (pares, delta) {
+      const ts = delta / Common._baseDelta, umbralN = -Resolver._restingThresh * ts;
+      for (const par of pares) {
+        if (!par.isActive || par.isSensor) continue;
+        const col = par.collision, A = col.parentA, B = col.parentB, nx = col.normal.x, ny = col.normal.y, tx = col.tangent.x, ty = col.tangent.y;
+        const parte = 1 / par.contactCount, im = A.inverseMass + B.inverseMass;
+        const avx = A.position.x - A.positionPrev.x, avy = A.position.y - A.positionPrev.y, aw = A.angle - A.anglePrev;
+        const bvx = B.position.x - B.positionPrev.x, bvy = B.position.y - B.positionPrev.y, bw = B.angle - B.anglePrev;
+        for (let s = 0; s < par.contactCount; s++) {
+          const c = par.contacts[s], v = c.vertex;
+          const rax = v.x - A.position.x, ray = v.y - A.position.y, rbx = v.x - B.position.x, rby = v.y - B.position.y;
+          const rvx = avx - ray * aw - (bvx - rby * bw), rvy = avy + rax * aw - (bvy + rbx * bw);
+          const U = nx * rvx + ny * rvy, Wt = tx * rvx + ty * rvy;
+          const cnA = rax * ny - ray * nx, cnB = rbx * ny - rby * nx, ctA = rax * ty - ray * tx, ctB = rbx * ty - rby * tx;
+          let jn = (1 + par.restitution) * U * parte / (im + A.inverseInertia * cnA * cnA + B.inverseInertia * cnB * cnB), empuje;
+          if (U < umbralN) { c.normalImpulse = 0; empuje = -jn; }
+          else { const p = c.normalImpulse; c.normalImpulse = Math.min(0, p + jn); jn = c.normalImpulse - p; empuje = -c.normalImpulse; }
+          const tope = (Math.abs(Wt) < .05 * ts ? par.frictionStatic : par.friction) * Math.max(0, empuje);
+          const p = c.tangentImpulse;
+          c.tangentImpulse = Math.max(-tope, Math.min(tope, p + Wt * parte / (im + A.inverseInertia * ctA * ctA + B.inverseInertia * ctB * ctB)));
+          const jt = c.tangentImpulse - p, ix = nx * jn + tx * jt, iy = ny * jn + ty * jt;
+          if (!A.isStatic && !A.isSleeping) { A.positionPrev.x += ix * A.inverseMass; A.positionPrev.y += iy * A.inverseMass; A.anglePrev += (rax * iy - ray * ix) * A.inverseInertia; }
+          if (!B.isStatic && !B.isSleeping) { B.positionPrev.x -= ix * B.inverseMass; B.positionPrev.y -= iy * B.inverseMass; B.anglePrev -= (rbx * iy - rby * ix) * B.inverseInertia; }
+        }
+      }
+    };
+    // Cada motor: la gravedad entra a la velocidad antes de resolver los contactos (Matter la suma a la posición
+    // antes, y lo apoyado en una cara inclinada se escurre de a poco); lo apoyado pierde giro al rodar.
+    function crearMotor(g, rodar) {
+      const m = Engine.create({ enableSleeping: true, positionIterations: 10, velocityIterations: 10 });
+      m.gravity.scale = 0;
+      Events.on(m, 'beforeSolve', e => {
+        const d = g * .001 * e.delta * e.delta, f = Math.exp(-rodar * e.delta / 1000), vistos = new Set();
+        for (const b of Composite.allBodies(m.world)) if (!b.isStatic && !b.isSleeping) b.positionPrev.y -= d;
+        if (rodar) for (const p of m.pairs.list) if (p.isActive) for (const b of [p.bodyA, p.bodyB]) {
+          if (b.isStatic || b.isSleeping || vistos.has(b)) continue;
+          vistos.add(b); b.anglePrev = b.angle - (b.angle - b.anglePrev) * f;
+        }
+      });
+      return m;
+    }
+    const PESO = 5, PASO = 1000 / 120;
+    const ROCA = { friction: .8, frictionStatic: 1, frictionAir: 0, restitution: 0, density: .0025, slop: .05 };
+    const motor = crearMotor(PESO, 3);
     const anchos = [1.05, .85, .62];
     const piezasFin = [];
-    let piso = null, izq = null, der = null, corriendo = false, previoFin = 0, quietoDesde = 0;
+    let piso = null, izq = null, der = null, corriendo = false, previoFin = 0, acum = 0, quietoDesde = 0, entrando = null;
     // La envolvente de la silueta, reducida a pocas caras (en fracciones del ancho y alto de la foto).
     function contorno(im) {
       const W = 140, H = Math.max(1, Math.round(W * im.naturalHeight / im.naturalWidth));
@@ -1668,95 +1712,185 @@ Error generating stack: `+s.message+`
       return poli.map(([x, y]) => [x / W, y / H]);
     }
     const cargar = src => new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
-    function bordes() {
-      const W = mesaFin.clientWidth, H = mesaFin.clientHeight;
-      const nuevos = [Bodies.rectangle(W / 2, H + 40, W * 4, 80, { isStatic: true, friction: 1 }),
+    // Una piedra de la foto im con ancho w: su cuerpo y el corrimiento entre el centro de masa y la esquina de la foto.
+    function cuerpoDe(f, w) {
+      const h = w * f.im.naturalHeight / f.im.naturalWidth, casco = f.casco.map(([u, v]) => ({ x: u * w, y: v * h }));
+      return { cuerpo: Bodies.fromVertices(0, 0, [casco], ROCA), c: Vertices.centre(casco), w, h };
+    }
+    function bordes(m, W, H) {
+      const nuevos = [Bodies.rectangle(W / 2, H + 40, W * 4, 80, { isStatic: true, friction: ROCA.friction, frictionStatic: ROCA.frictionStatic }),
         Bodies.rectangle(-40, H / 2 - 600, 80, H + 1600, { isStatic: true, friction: .2 }),
         Bodies.rectangle(W + 40, H / 2 - 600, 80, H + 1600, { isStatic: true, friction: .2 })];
+      Composite.add(m.world, nuevos);
+      return nuevos;
+    }
+    function bordesMesa() {
       if (piso) Composite.remove(motor.world, [piso, izq, der]);
-      [piso, izq, der] = nuevos;
-      Composite.add(motor.world, nuevos);
+      [piso, izq, der] = bordes(motor, mesaFin.clientWidth, mesaFin.clientHeight);
     }
-    function pintarFin() {
-      for (const p of piezasFin) {
-        const b = p.cuerpo;
-        p.el.style.transform = `translate(${b.position.x.toFixed(1)}px,${b.position.y.toFixed(1)}px) rotate(${b.angle.toFixed(4)}rad) translate(${(-p.c.x).toFixed(1)}px,${(-p.c.y).toFixed(1)}px)`;
-      }
+    function pintar(p, x, y, a) {
+      p.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${a.toFixed(4)}rad) translate(${(-p.c.x).toFixed(1)}px,${(-p.c.y).toFixed(1)}px)`;
     }
+    function pintarFin() { for (const p of piezasFin) if (p.enMesa) pintar(p, p.cuerpo.position.x, p.cuerpo.position.y, p.cuerpo.angle); }
     function pasoFin(t) {
-      const dt = 1000 / 120;
-      let falta = Math.min(100, t - previoFin); previoFin = t;
-      while (falta > 0) { Engine.update(motor, dt); falta -= dt; }
+      acum += Math.min(100, t - previoFin); previoFin = t;
+      while (acum >= PASO) { Engine.update(motor, PASO); acum -= PASO; }
+      if (entrando) entrando(t);
       pintarFin();
-      const quietas = piezasFin.every(p => p.cuerpo.isSleeping) && !agarreFin.body;
+      const quietas = !entrando && piezasFin.every(p => !p.enMesa || p.cuerpo.isSleeping) && !agarreFin.body;
       if (!quietas) quietoDesde = t;
       if (t - quietoDesde > 800) { corriendo = false; return; }
       requestAnimationFrame(pasoFin);
     }
-    function correr() { if (corriendo) return; corriendo = true; previoFin = quietoDesde = performance.now(); requestAnimationFrame(pasoFin); }
+    function correr() { if (corriendo) return; corriendo = true; previoFin = quietoDesde = performance.now(); acum = 0; requestAnimationFrame(pasoFin); }
+    function aMesa(p) {
+      if (p.enMesa) return;
+      p.enMesa = true; p.el.style.visibility = '';
+      Composite.add(motor.world, p.cuerpo);
+    }
+    // La pila de entrada se arma antes de mostrarla: cada piedra se asienta despacio sobre la anterior, probando
+    // giros y corrimientos, y vale solo si después aguanta con el peso de verdad. Se reparte en cuadros para no trabar.
+    async function buscarPila(fotos, W, H, base) {
+      const giros = k => k === 2 ? [0, -.1, .1, -.2, .2, 1.57, -1.57] : [0, -.1, .1, -.2, .2];
+      const corridos = k => k ? [0, -.06, .06, -.12, .12, -.18, .18].map(u => u * base) : [0];
+      let marca = performance.now();
+      const respiro = async () => { if (performance.now() - marca > 8) { await new Promise(r => setTimeout(r, 0)); marca = performance.now(); } };
+      function poner(m, poses, extra) {
+        const bs = poses.map((q, i) => { const b = cuerpoDe(fotos[i], base * anchos[i]).cuerpo; Body.setAngle(b, q.a); Body.setPosition(b, { x: q.x, y: q.y }); Composite.add(m.world, b); return b; });
+        if (extra) { const k = bs.length, b = cuerpoDe(fotos[k], base * anchos[k]).cuerpo, d = bs[k - 1]; Body.setAngle(b, extra.a); Body.setPosition(b, { x: d ? d.position.x + extra.dx : base * .8, y: (d ? d.bounds.min.y : H) - (b.bounds.max.y - b.position.y) - 2 }); Composite.add(m.world, b); bs.push(b); }
+        return bs;
+      }
+      async function etapa(poses, k) {
+        if (k === fotos.length) return poses;
+        for (const a of giros(k)) for (const dx of corridos(k)) {
+          await respiro();
+          const lento = crearMotor(1, 0); bordes(lento, W, H);
+          const bs = poner(lento, poses, { a, dx });
+          bs.forEach(b => { b.frictionAir = .25; });
+          let s = 0;
+          for (; s < 900 && !(s > 30 && bs.every(q => q.speed < .02 && Math.abs(q.angularSpeed) < .0005)); s++) Engine.update(lento, PASO);
+          const b = bs[k], d = bs[k - 1];
+          if (s >= 900 || (d && !(b.position.y < d.position.y - 10 && b.position.x > d.bounds.min.x + 6 && b.position.x < d.bounds.max.x - 6))) continue;
+          const nuevas = bs.map(q => ({ a: q.angle, x: q.position.x, y: q.position.y }));
+          await respiro();
+          const real = crearMotor(PESO, 3); bordes(real, W, H);
+          const cs = poner(real, nuevas);
+          for (let t = 0; t < 240; t++) Engine.update(real, PASO);
+          if (cs.some((c, i) => Math.hypot(c.position.x - nuevas[i].x, c.position.y - nuevas[i].y) > 2)) continue;
+          const fin = await etapa(nuevas, k + 1);
+          if (fin) return fin;
+        }
+        return null;
+      }
+      return etapa([], 0);
+    }
     const raton = Mouse.create(mesaFin);
     ['wheel', 'mousewheel', 'DOMMouseScroll'].forEach(n => mesaFin.removeEventListener(n, raton.mousewheel));
-    const agarreFin = MouseConstraint.create(motor, { mouse: raton, constraint: { stiffness: .18, damping: .12, angularStiffness: 0 } });
+    const agarreFin = MouseConstraint.create(motor, { mouse: raton, constraint: { stiffness: .5, damping: .1, angularStiffness: 0 } });
     Composite.add(motor.world, agarreFin);
     // Matter procesa el ratón dentro de Engine.update: con el motor parado (piedras quietas) nunca ve el clic.
-    ['mousedown', 'touchstart'].forEach(n => mesaFin.addEventListener(n, () => { piezasFin.forEach(p => Sleeping.set(p.cuerpo, false)); correr(); }, { capture: true, passive: true }));
+    // Despierta solo lo que la mano toca; lo demás se despierta si algo lo empuja.
+    ['mousedown', 'touchstart'].forEach(n => mesaFin.addEventListener(n, () => { if (entrando) entrando(Infinity); correr(); }, { capture: true, passive: true }));
     // Matter escucha el ratón solo sobre la mesa: con una piedra agarrada, el arrastre sigue por toda la página.
     const fuera = e => !mesaFin.contains(e.target);
     window.addEventListener('mousemove', e => { if (agarreFin.body && fuera(e)) raton.mousemove(e); });
     window.addEventListener('touchmove', e => { if (agarreFin.body && fuera(e)) raton.mousemove(e); }, { passive: false });
     ['mouseup', 'touchend'].forEach(n => window.addEventListener(n, e => { if (raton.button === 0 && fuera(e)) raton.mouseup(e); }));
-    // Tocar una piedra sin arrastrarla la hace saltar.
-    let toque = null;
+    // Tocar una piedra sin arrastrarla la hace saltar; tocar el piso vacío deja caer una piedra nueva ahí.
+    let toque = null, fotosFin = [], siguiente = 3;
     Events.on(agarreFin, 'mousedown', () => {
-      const cuerpos = piezasFin.map(p => p.cuerpo), en = Query.point(cuerpos, raton.position)[0];
-      toque = en ? { cuerpo: en, x: raton.position.x, y: raton.position.y, t: performance.now() } : null;
-      piezasFin.forEach(p => Sleeping.set(p.cuerpo, false));
+      const en = Query.point(piezasFin.filter(p => p.enMesa).map(p => p.cuerpo), raton.position)[0];
+      toque = { cuerpo: en, x: raton.position.x, y: raton.position.y, t: performance.now() };
       mesaFin.classList.add('agarrando');
       correr();
     });
     Events.on(agarreFin, 'mouseup', () => {
       mesaFin.classList.remove('agarrando');
       if (toque && performance.now() - toque.t < 260 && Math.hypot(raton.position.x - toque.x, raton.position.y - toque.y) < 6) {
-        Body.setVelocity(toque.cuerpo, { x: (Math.random() - .5) * 3, y: -7 - Math.random() * 2 });
-        Body.setAngularVelocity(toque.cuerpo, (Math.random() - .5) * .18);
+        if (toque.cuerpo) {
+          Sleeping.set(toque.cuerpo, false);
+          Body.setVelocity(toque.cuerpo, { x: (Math.random() - .5) * 5, y: -11 - Math.random() * 2 });
+          Body.setAngularVelocity(toque.cuerpo, (Math.random() - .5) * .3);
+        } else if (fotosFin.length) soltarNueva(toque.x);
       }
       toque = null;
       correr();
     });
-    Promise.all(PILA.map(f => cargar(f.src))).then(ims => {
+    function nuevaPieza(f, w) {
+      const p = { ...cuerpoDe(f, w), enMesa: false };
+      const el = p.el = document.createElement('img');
+      el.src = f.im.src; el.alt = ''; el.draggable = false; el.decoding = 'async';
+      el.style.width = p.w + 'px'; el.style.height = p.h + 'px'; el.style.visibility = 'hidden';
+      mesaFin.appendChild(el);
+      piezasFin.push(p);
+      return p;
+    }
+    // Una piedra nueva cae desde arriba de la mesa. Pasado el tope (según el ancho), la más vieja se va.
+    function soltarNueva(x) {
+      const W = mesaFin.clientWidth, base = Math.max(120, Math.min(230, W * .3));
+      const f = fotosFin[siguiente++ % fotosFin.length], p = nuevaPieza(f, base * (.55 + Math.random() * .4));
+      const medio = Math.max(p.w, p.h) / 2;
+      Body.setAngle(p.cuerpo, (Math.random() - .5) * 1.2);
+      Body.setPosition(p.cuerpo, { x: Math.max(medio, Math.min(W - medio, x)), y: -medio });
+      Body.setAngularVelocity(p.cuerpo, (Math.random() - .5) * .06);
+      aMesa(p);
+      const vivas = piezasFin.filter(q => q.enMesa && !q.yendo);
+      if (vivas.length > Math.max(6, Math.min(10, Math.round(W / 110)))) sacar(vivas[0]);
+    }
+    function sacar(p) {
+      p.yendo = true;
+      if (agarreFin.body === p.cuerpo) { agarreFin.body = agarreFin.constraint.bodyB = null; }
+      p.el.style.transition = 'opacity .35s'; p.el.style.opacity = '0';
+      setTimeout(() => {
+        Composite.remove(motor.world, p.cuerpo);
+        p.el.remove(); piezasFin.splice(piezasFin.indexOf(p), 1);
+        // Lo que estaba apoyado en ella cae.
+        for (const q of piezasFin) if (q.enMesa) Sleeping.set(q.cuerpo, false);
+        correr();
+      }, 350);
+    }
+    const PIEDRAS_FIN = PILA.map(f => f.src).concat(Object.values(FOTOS).filter(f => !PILA.some(q => q.src === f.src)).map(f => f.src));
+    Promise.all(PILA.map(f => cargar(f.src))).then(async ims => {
       if (ims.some(i => !i)) return;
-      bordes();
+      const fotos = ims.map(im => ({ im, casco: contorno(im) }));
+      fotosFin = fotos.slice();
+      bordesMesa();
       const W = mesaFin.clientWidth, H = mesaFin.clientHeight, base = Math.max(120, Math.min(230, W * .3));
-      ims.forEach((im, k) => {
-        const w = base * anchos[k], h = w * im.naturalHeight / im.naturalWidth;
-        const casco = contorno(im).map(([u, v]) => ({ x: u * w, y: v * h }));
-        const c = Vertices.centre(casco);
-        const cuerpo = Bodies.fromVertices(0, 0, [casco], { friction: 1, frictionStatic: 4, frictionAir: .03, restitution: 0, density: .0025, slop: .02 });
-        const el = document.createElement('img');
-        el.src = im.src; el.alt = ''; el.draggable = false; el.decoding = 'async';
-        el.style.width = w + 'px'; el.style.height = h + 'px'; el.style.visibility = 'hidden';
-        mesaFin.appendChild(el);
-        piezasFin.push({ cuerpo, el, c, w, h });
-      });
-      // Arrancan apiladas, de la más ancha a la más chica: cada una baja suave sobre la anterior.
-      const x0 = base * .8;
-      function poner(k, encima) {
-        const p = piezasFin[k], b = p.cuerpo, alto = b.bounds.max.y - b.bounds.min.y;
-        Body.setPosition(b, { x: x0, y: encima - alto / 2 - (quieto.matches ? 1 : 50) });
-        Body.setAngle(b, 0);
-        Composite.add(motor.world, b);
-        p.el.style.visibility = '';
-        pintarFin(); correr();
-        if (k + 1 < piezasFin.length) setTimeout(() => poner(k + 1, b.bounds.min.y + 3), quieto.matches ? 0 : 650);
+      const pila = fotos.map((f, k) => nuevaPieza(f, base * anchos[k]));
+      // Si no aparece una pila que aguante, quedan una al lado de la otra.
+      const poses = await buscarPila(fotos, W, H, base) || pila.map((p, k) => ({ a: 0, x: base * (.7 + k * 1.1), y: H - (p.cuerpo.bounds.max.y - p.cuerpo.position.y) }));
+      pila.forEach((p, k) => { Body.setAngle(p.cuerpo, poses[k].a); Body.setPosition(p.cuerpo, { x: poses[k].x, y: poses[k].y }); });
+      // Las otras fotos de piedras quedan listas para las que se suman.
+      Promise.all(PIEDRAS_FIN.slice(3).map(cargar)).then(otras => { fotosFin = fotos.concat(otras.filter(Boolean).map(im => ({ im, casco: contorno(im) }))); });
+      // La entrada: cada piedra cae con el mismo peso que en la mesa y se queda en su lugar de la pila.
+      function entrar() {
+        const g = PESO * .001, t0 = performance.now(), salidas = [];
+        let t = 0;
+        pila.forEach(p => {
+          const alto = p.cuerpo.position.y - p.cuerpo.bounds.min.y, dist = p.cuerpo.position.y + alto + 10, dur = Math.sqrt(2 * dist / g);
+          salidas.push({ p, t, dur, dist }); t += dur + 140;
+        });
+        entrando = ahora => {
+          for (const s of salidas) {
+            if (s.p.enMesa) continue;
+            const r = ahora - t0 - s.t;
+            if (r < 0) continue;
+            if (quieto.matches || r >= s.dur) { aMesa(s.p); Sleeping.set(s.p.cuerpo, true); continue; }
+            s.p.el.style.visibility = '';
+            pintar(s.p, s.p.cuerpo.position.x, s.p.cuerpo.position.y - s.dist + g * r * r / 2, s.p.cuerpo.angle);
+          }
+          if (pila.every(p => p.enMesa)) entrando = null;
+        };
+        correr();
       }
       const ver = new IntersectionObserver(e => {
         if (!e[0].isIntersecting) return;
         ver.disconnect();
-        poner(0, H);
+        entrar();
       }, { threshold: .5 });
       ver.observe(mesaFin);
       let anchoMesa = W;
-      window.addEventListener('resize', () => { if (mesaFin.clientWidth !== anchoMesa) { anchoMesa = mesaFin.clientWidth; bordes(); correr(); } });
+      window.addEventListener('resize', () => { if (mesaFin.clientWidth !== anchoMesa) { anchoMesa = mesaFin.clientWidth; bordesMesa(); correr(); } });
     });
   }
 
