@@ -25,19 +25,16 @@
   </section>
   <section class="banda versiones" aria-labelledby="t-pantallas">
     <div class="versiones-cab">
-      <h2 id="t-pantallas">Todas sus pantallas</h2>
-      <div class="modo" role="group" aria-label="Modo de las pantallas"><button type="button" aria-pressed="true" data-modo="claro">Claro</button><button type="button" aria-pressed="false" data-modo="oscuro">Oscuro</button></div>
+      <h2 id="t-pantallas">Cada versión</h2>
     </div>
     <div class="telefonos">
-      <figure class="pantalla-telefono"><img src="capturas/toka/telefono-elegir-claro.webp" data-claro="capturas/toka/telefono-elegir-claro.webp" data-oscuro="capturas/toka/telefono-elegir-oscuro.webp" alt="Sacar turno" loading="lazy" decoding="async"><figcaption>Sacar turno</figcaption></figure>
-      <figure class="pantalla-telefono"><img src="capturas/toka/telefono-turno-claro.webp" data-claro="capturas/toka/telefono-turno-claro.webp" data-oscuro="capturas/toka/telefono-turno-oscuro.webp" alt="Turno en el teléfono" loading="lazy" decoding="async"><figcaption>Turno en el teléfono</figcaption></figure>
-      <figure class="pantalla-telefono"><img src="capturas/toka/telefono-llamado-claro.webp" data-claro="capturas/toka/telefono-llamado-claro.webp" data-oscuro="capturas/toka/telefono-llamado-oscuro.webp" alt="Te llaman" loading="lazy" decoding="async"><figcaption>Te llaman</figcaption></figure>
+      <figure class="pantalla-telefono"><img src="capturas/toka/telefono-turno-claro.webp" alt="Turno en el teléfono" loading="lazy" decoding="async"><figcaption>Turno en el teléfono</figcaption></figure>
     </div>
     <div class="grandes">
-      <figure class="pantalla-escritorio"><img src="capturas/toka/entrada-claro.webp" data-claro="capturas/toka/entrada-claro.webp" data-oscuro="capturas/toka/entrada-oscuro.webp" alt="Tablet de la entrada" loading="lazy" decoding="async"><figcaption>Tablet de la entrada</figcaption></figure>
-      <figure class="pantalla-escritorio"><img src="capturas/toka/puesto-claro.webp" data-claro="capturas/toka/puesto-claro.webp" data-oscuro="capturas/toka/puesto-oscuro.webp" alt="Puesto de atención" loading="lazy" decoding="async"><figcaption>Puesto de atención</figcaption></figure>
-      <figure class="pantalla-tv"><img src="capturas/toka/pantalla-claro.webp" data-claro="capturas/toka/pantalla-claro.webp" data-oscuro="capturas/toka/pantalla-oscuro.webp" alt="Pantalla del local" loading="lazy" decoding="async"><figcaption>Pantalla del local</figcaption></figure>
-      <figure class="pantalla-escritorio ancha"><img src="capturas/toka/panel-claro.webp" data-claro="capturas/toka/panel-claro.webp" data-oscuro="capturas/toka/panel-oscuro.webp" alt="Panel" loading="lazy" decoding="async"><figcaption>Panel</figcaption></figure>
+      <figure class="pantalla-escritorio"><img src="capturas/toka/entrada-claro.webp" alt="Tablet de la entrada" loading="lazy" decoding="async"><figcaption>Tablet de la entrada</figcaption></figure>
+      <figure class="pantalla-escritorio"><img src="capturas/toka/puesto-claro.webp" alt="Puesto de atención" loading="lazy" decoding="async"><figcaption>Puesto de atención</figcaption></figure>
+      <figure class="pantalla-tv"><img src="capturas/toka/pantalla-claro.webp" alt="Pantalla del local" loading="lazy" decoding="async"><figcaption>Pantalla del local</figcaption></figure>
+      <figure class="pantalla-escritorio ancha"><img src="capturas/toka/panel-claro.webp" alt="Panel" loading="lazy" decoding="async"><figcaption>Panel</figcaption></figure>
     </div>
   </section>
   <section class="banda blanca" aria-labelledby="t-reciben">
@@ -87,11 +84,6 @@
   // La pantalla del producto, andando.
   const hueco = document.querySelector('[data-muestra]');
   if (window.PiezasTrabajos && hueco) window.PiezasTrabajos.montar(hueco, hueco.dataset.muestra);
-  // Las pantallas, en claro o en oscuro.
-  document.querySelectorAll('.modo button').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('.modo button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    document.querySelectorAll('[data-' + b.dataset.modo + ']').forEach(img => { img.src = img.dataset[b.dataset.modo]; });
-  }));
   // El destinatario del enlace sigue en cada página.
   const para = new URLSearchParams(location.search).get('para');
   if (para) document.querySelectorAll('a[data-interno]').forEach(a => { const u = new URL(a.getAttribute('href'), location.href); u.searchParams.set('para', para); a.href = u.pathname + u.search; });

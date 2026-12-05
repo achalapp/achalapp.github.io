@@ -25,20 +25,15 @@
   </section>
   <section class="banda versiones" aria-labelledby="t-pantallas">
     <div class="versiones-cab">
-      <h2 id="t-pantallas">Todas sus pantallas</h2>
-      <div class="modo" role="group" aria-label="Modo de las pantallas"><button type="button" aria-pressed="true" data-modo="claro">Claro</button><button type="button" aria-pressed="false" data-modo="oscuro">Oscuro</button></div>
+      <h2 id="t-pantallas">Cada versión</h2>
     </div>
     <div class="telefonos">
-      <figure class="pantalla-telefono"><img src="capturas/quadra/conductor-alta-claro.webp" data-claro="capturas/quadra/conductor-alta-claro.webp" data-oscuro="capturas/quadra/conductor-alta-oscuro.webp" alt="Alta del conductor" loading="lazy" decoding="async"><figcaption>Alta del conductor</figcaption></figure>
-      <figure class="pantalla-telefono"><img src="capturas/quadra/conductor-inicio-claro.webp" data-claro="capturas/quadra/conductor-inicio-claro.webp" data-oscuro="capturas/quadra/conductor-inicio-oscuro.webp" alt="App del conductor" loading="lazy" decoding="async"><figcaption>App del conductor</figcaption></figure>
-      <figure class="pantalla-telefono"><img src="capturas/quadra/conductor-confirmar-claro.webp" data-claro="capturas/quadra/conductor-confirmar-claro.webp" data-oscuro="capturas/quadra/conductor-confirmar-oscuro.webp" alt="Confirmar antes de estacionar" loading="lazy" decoding="async"><figcaption>Confirmar antes de estacionar</figcaption></figure>
-      <figure class="pantalla-telefono"><img src="capturas/quadra/conductor-sesion-claro.webp" data-claro="capturas/quadra/conductor-sesion-claro.webp" data-oscuro="capturas/quadra/conductor-sesion-oscuro.webp" alt="Estacionamiento en curso" loading="lazy" decoding="async"><figcaption>Estacionamiento en curso</figcaption></figure>
-      <figure class="pantalla-telefono"><img src="capturas/quadra/conductor-recibo-claro.webp" data-claro="capturas/quadra/conductor-recibo-claro.webp" data-oscuro="capturas/quadra/conductor-recibo-oscuro.webp" alt="Recibo del conductor" loading="lazy" decoding="async"><figcaption>Recibo del conductor</figcaption></figure>
-      <figure class="pantalla-telefono"><img src="capturas/quadra/pagar-claro.webp" data-claro="capturas/quadra/pagar-claro.webp" data-oscuro="capturas/quadra/pagar-oscuro.webp" alt="Pago por QR" loading="lazy" decoding="async"><figcaption>Pago por QR</figcaption></figure>
-      <figure class="pantalla-telefono"><img src="capturas/quadra/inspector-claro.webp" data-claro="capturas/quadra/inspector-claro.webp" data-oscuro="capturas/quadra/inspector-oscuro.webp" alt="Inspector" loading="lazy" decoding="async"><figcaption>Inspector</figcaption></figure>
+      <figure class="pantalla-telefono"><img src="capturas/quadra/conductor-inicio-claro.webp" alt="App del conductor" loading="lazy" decoding="async"><figcaption>App del conductor</figcaption></figure>
+      <figure class="pantalla-telefono"><img src="capturas/quadra/pagar-claro.webp" alt="Pago por QR" loading="lazy" decoding="async"><figcaption>Pago por QR</figcaption></figure>
+      <figure class="pantalla-telefono"><img src="capturas/quadra/inspector-claro.webp" alt="Inspector" loading="lazy" decoding="async"><figcaption>Inspector</figcaption></figure>
     </div>
     <div class="grandes">
-      <figure class="pantalla-escritorio ancha"><img src="capturas/quadra/operador-claro.webp" data-claro="capturas/quadra/operador-claro.webp" data-oscuro="capturas/quadra/operador-oscuro.webp" alt="Panel" loading="lazy" decoding="async"><figcaption>Panel</figcaption></figure>
+      <figure class="pantalla-escritorio ancha"><img src="capturas/quadra/operador-claro.webp" alt="Panel" loading="lazy" decoding="async"><figcaption>Panel</figcaption></figure>
     </div>
   </section>
   <section class="banda blanca" aria-labelledby="t-reciben">
@@ -88,11 +83,6 @@
   // La pantalla del producto, andando.
   const hueco = document.querySelector('[data-muestra]');
   if (window.PiezasTrabajos && hueco) window.PiezasTrabajos.montar(hueco, hueco.dataset.muestra);
-  // Las pantallas, en claro o en oscuro.
-  document.querySelectorAll('.modo button').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('.modo button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    document.querySelectorAll('[data-' + b.dataset.modo + ']').forEach(img => { img.src = img.dataset[b.dataset.modo]; });
-  }));
   // El destinatario del enlace sigue en cada página.
   const para = new URLSearchParams(location.search).get('para');
   if (para) document.querySelectorAll('a[data-interno]').forEach(a => { const u = new URL(a.getAttribute('href'), location.href); u.searchParams.set('para', para); a.href = u.pathname + u.search; });

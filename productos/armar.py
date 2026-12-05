@@ -36,14 +36,21 @@ def leer(slug):
     return dict(nombre=n, frase=t['frase'], entrada=t['entrada'], reciben=t['reciben'], 
                 incluido=incluido, marcha=c['marcha'], otros=otros)
 
+# Las pantallas que se muestran: una de demo por cada versión del producto. Las demás capturas quedan fuera.
+DEMO = {
+    'quadra': ['App del conductor', 'Pago por QR', 'Inspector', 'Panel'],
+    'toka':   ['Turno en el teléfono', 'Tablet de la entrada', 'Puesto de atención', 'Pantalla del local', 'Panel'],
+    'bondix': ['Cerca tuyo', 'Viaje', 'Panel'],
+}
+
 def pantallas(slug):
-    # Cada superficie del producto, con su versión clara y oscura.
+    # Cada versión del producto, en su pantalla clara.
     e = html.escape
-    claras = [c for c in CAPTURAS.get(slug, []) if c['modo'] == 'claro']
+    claras = [c for c in CAPTURAS.get(slug, []) if c['modo'] == 'claro' and c['superficie'] in DEMO[slug]]
+    faltan = set(DEMO[slug]) - {c['superficie'] for c in claras}
+    if faltan: raise SystemExit(f'{slug}: faltan capturas de {sorted(faltan)}')
     def figura(c):
-        oscura = c['archivo'].replace('-claro.', '-oscuro.')
-        return (f'      <figure class="pantalla-{c["formato"]}"><img src="capturas/{c["archivo"]}" data-claro="capturas/{c["archivo"]}" '
-                f'data-oscuro="capturas/{oscura}" alt="{e(c["superficie"])}" loading="lazy" decoding="async"><figcaption>{e(c["superficie"])}</figcaption></figure>')
+        return (f'      <figure class="pantalla-{c["formato"]}"><img src="capturas/{c["archivo"]}" alt="{e(c["superficie"])}" loading="lazy" decoding="async"><figcaption>{e(c["superficie"])}</figcaption></figure>')
     telefonos = '\n'.join(figura(c) for c in claras if c['formato'] == 'telefono')
     otras = [c for c in claras if c['formato'] != 'telefono']
     # Si las de escritorio quedan impares, la última ocupa toda la fila (la TV ya la ocupa siempre).
@@ -51,8 +58,7 @@ def pantallas(slug):
     grandes = '\n'.join(figura(c).replace('<figure class="pantalla-escritorio">', '<figure class="pantalla-escritorio ancha">') if (len(sueltas) % 2 and c is sueltas[-1]) else figura(c) for c in otras)
     return f'''  <section class="banda versiones" aria-labelledby="t-pantallas">
     <div class="versiones-cab">
-      <h2 id="t-pantallas">Todas sus pantallas</h2>
-      <div class="modo" role="group" aria-label="Modo de las pantallas"><button type="button" aria-pressed="true" data-modo="claro">Claro</button><button type="button" aria-pressed="false" data-modo="oscuro">Oscuro</button></div>
+      <h2 id="t-pantallas">Cada versión</h2>
     </div>
     <div class="telefonos">
 {telefonos}
@@ -128,11 +134,6 @@ def pagina(slug, d):
   // La pantalla del producto, andando.
   const hueco = document.querySelector('[data-muestra]');
   if (window.PiezasTrabajos && hueco) window.PiezasTrabajos.montar(hueco, hueco.dataset.muestra);
-  // Las pantallas, en claro o en oscuro.
-  document.querySelectorAll('.modo button').forEach(b => b.addEventListener('click', () => {{
-    document.querySelectorAll('.modo button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    document.querySelectorAll('[data-' + b.dataset.modo + ']').forEach(img => {{ img.src = img.dataset[b.dataset.modo]; }});
-  }}));
   // El destinatario del enlace sigue en cada página.
   const para = new URLSearchParams(location.search).get('para');
   if (para) document.querySelectorAll('a[data-interno]').forEach(a => {{ const u = new URL(a.getAttribute('href'), location.href); u.searchParams.set('para', para); a.href = u.pathname + u.search; }});

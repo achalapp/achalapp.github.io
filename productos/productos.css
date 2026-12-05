@@ -62,9 +62,6 @@ li p { margin: .7em 0 0; font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height:
 .versiones { padding-top: 0; }
 .versiones-cab { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
 .versiones-cab h2 { margin: 0; }
-.modo { display: inline-flex; padding: 4px; gap: 4px; border-radius: 999px; background: rgb(255 255 255 / .1); }
-.modo button { font: inherit; font-size: 1rem; font-weight: 600; color: inherit; background: none; border: 0; border-radius: 999px; padding: .55rem 1.1rem; cursor: pointer; }
-.modo button[aria-pressed="true"] { background: var(--blanco); color: var(--negro); }
 .telefonos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: clamp(1.5rem, 2.5vw, 2.25rem) clamp(1rem, 2vw, 1.75rem); }
 @media (max-width: 600px) { .telefonos { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; } }
 .telefonos figure { scroll-snap-align: start; }
