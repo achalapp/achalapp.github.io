@@ -53,6 +53,11 @@ class Sitio(unittest.TestCase):
         self.assertEqual(enlace('Municipalidad de Villa María'), 'mailto:hola@ejemplo.com?subject=Municipalidad%20de%20Villa%20Mar%C3%ADa')
         self.assertEqual(enlace(), 'mailto:hola@ejemplo.com')
 
+    def test_67_bondix_con_seis_tarjetas_como_los_demas(self):
+        for slug in ('quadra', 'toka', 'bondix', 'reclamapp'):
+            seccion = leer(f'productos/{slug}.html').split('id="t-reciben"')[1].split('</ul>')[0]
+            self.assertEqual(seccion.count('<li>'), 6, slug)
+
 
 if __name__ == '__main__':
     unittest.main()
