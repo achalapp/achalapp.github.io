@@ -19,6 +19,35 @@ _fotos = dict(re.findall(r"(\w+):\s*\{\s*src:\s*'(piedras/[^']+)'", _portada))
 for _clave, _pagina in re.findall(r"\{\s*piedra:\s*'(\w+)'[^}]*?pagina:\s*'(\w+)'", _portada):
     if _pagina in PRODUCTOS: PRODUCTOS[_pagina]['piedra'] = '../' + seo.piedra(_fotos[_clave], 'chica')
 assert all('piedra' in p for p in PRODUCTOS.values()), PRODUCTOS
+
+# El dibujo en lápiz de cada producto, el mismo de su piedra en el carrusel (COSAS en index.fuente.html).
+def _cosas(fuente):
+    js = lambda t: json.loads(re.sub(r'(?<![\d.])\.(\d)', r'0.\1', t.replace("'", '"')))
+    return {k: {'foto': js('[' + f + ']'), 'piso': int(pi), 'trazos': js('[' + t + ']')}
+            for k, f, pi, t in re.findall(r"\n    (\w+): \{ foto: \[([^\]]+)\], piso: (\d+), trazos: \[\n(.*?)\n    \] \}", fuente, re.S)}
+COSAS = _cosas(_portada)
+for _pagina, _cosa in re.findall(r"\{[^}]*?pagina:\s*'(\w+)'[^}]*?cosa:\s*'(\w+)'", _portada):
+    if _pagina in PRODUCTOS: PRODUCTOS[_pagina]['cosa'] = COSAS[_cosa]
+assert all('cosa' in p for p in PRODUCTOS.values()), [k for k, p in PRODUCTOS.items() if 'cosa' not in p]
+
+def _xs_ys(t):
+    if t[1] == 'c': return [t[2] - t[4], t[2] + t[4]], [t[3] - t[4], t[3] + t[4]]
+    n = [float(v) for v in re.findall(r'-?\d*\.?\d+', t[1])]
+    return n[0::2], n[1::2]
+# Todos con la misma escala vertical y el mismo piso: los nombres de abajo quedan alineados.
+_ARRIBA = min(min(min(_xs_ys(t)[1]) for t in c['trazos'] + [['', 'M0 %s' % c['foto'][1]]]) for c in COSAS.values()) - 4
+
+def dibujo(slug):
+    c, e = PRODUCTOS[slug]['cosa'], html.escape
+    fx, fy, fw, fh = c['foto']
+    xs = [fx, fx + fw] + [x for t in c['trazos'] for x in _xs_ys(t)[0]]
+    x0, x1, y1 = min(xs) - 4, max(xs) + 4, c['piso'] + 4
+    partes = [f'<image href="{e(PRODUCTOS[slug]["piedra"])}" x="{fx}" y="{fy}" width="{fw}" height="{fh}" preserveAspectRatio="xMidYMax meet"/>', '<g filter="url(#pulso)">']
+    for t in c['trazos']:
+        giro = f' transform="{e(t[3])}"' if t[1] != 'c' and len(t) > 3 else ''
+        partes.append(f'<circle class="{t[0]}" cx="{t[2]}" cy="{t[3]}" r="{t[4]}"/>' if t[1] == 'c' else f'<path class="{t[0]}" d="{e(t[1])}"{giro}/>')
+    partes.append('</g>')
+    return f'<svg class="cosa" viewBox="{x0:g} {_ARRIBA:g} {x1 - x0:g} {y1 - _ARRIBA:g}" aria-hidden="true" focusable="false">{"".join(partes)}</svg>'
 # Colores de las piedras, los mismos de la grilla de servicios de /e
 TINTAS = ['#8e4315', '#3452ad', '#4c6013', '#9f3042', '#2d5d81', '#9f3318', '#5c4aa4', '#74530c']
 
@@ -89,7 +118,7 @@ def pagina(slug, d):
     incluido = '\n'.join(f'      <li><h3>{e(h)}</h3><p>{e(t)}</p></li>' for h, t in d['incluido'])
     marcha = '\n'.join(f'      <li><h3>{e(h)}</h3><p>{e(t)}</p></li>' for h, t in d['marcha'])
     def medida(ruta): w, h = seo.medidas(aqui / ruta); return f'width="{w}" height="{h}"'
-    otros = '\n'.join(f'    <a href="{s}.html" data-interno style="--fondo:{PRODUCTOS[s]["acento"]}"><img src="{PRODUCTOS[s]["piedra"]}" alt="" {medida(PRODUCTOS[s]["piedra"])} loading="lazy" decoding="async"><b>{e(n)}</b> <span>{e(t)}</span></a>' for s, n, t in d['otros'])
+    otros = '\n'.join(f'    <a href="{s}.html" data-interno style="--fondo:{PRODUCTOS[s]["acento"]}">{dibujo(s)}<b>{e(n)}</b> <span>{e(t)}</span></a>' for s, n, t in d['otros'])
     titulo = f"{d['nombre']}, de {ESTUDIO}"
     # La frase y la entrada de la página, por oraciones enteras, hasta lo que muestra Google (~160).
     descripcion = f"{d['nombre']} {d['frase']}"
@@ -148,6 +177,7 @@ def pagina(slug, d):
 {marcha}
     </ol>
   </section>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="pulso" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7" result="ruido"/><feDisplacementMap in="SourceGraphic" in2="ruido" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
   <nav class="otros" aria-label="Otros productos">
 {otros}
   </nav>
