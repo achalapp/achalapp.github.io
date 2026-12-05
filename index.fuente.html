@@ -465,7 +465,7 @@
     const d = destinatario(crudo);
     // Lo único que cambia con el destinatario: el nombre, el artículo y el trato (tu / su).
     if (d.tipo === 'nadie') frase.replaceChildren(tramo('Pensamos, diseñamos y construimos tu producto digital.'));
-    else if (d.tipo === 'persona') frase.replaceChildren(tramo(d.nombre, 'quien'), tramo(d.nombre.endsWith('…') ? ' pensamos, diseñamos y construimos tu producto digital.' : ': pensamos, diseñamos y construimos tu producto digital.'));
+    else if (d.tipo === 'persona') frase.replaceChildren(tramo(d.saludo + ', '), tramo(d.nombre, 'quien'), tramo(d.nombre.endsWith('…') ? ' pensamos, diseñamos y construimos tu producto digital.' : ': pensamos, diseñamos y construimos tu producto digital.'));
     else frase.replaceChildren(tramo(d.saludo + ' '), tramo(d.nombre, 'quien'), tramo(': pensamos, diseñamos y construimos tu producto digital.'));
     const cierre = document.getElementById('cierre-t');
     if (d.tipo === 'nadie') cierre.replaceChildren(tramo('¿Nos juntamos?'));

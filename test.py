@@ -86,6 +86,15 @@ class Sitio(unittest.TestCase):
             marcha = leer(f'productos/{slug}.html').split('id="t-marcha"')[1].split('</ol>')[0]
             self.assertIn('<h3>Capacitamos.</h3><p>Enseñamos a usarlo a cada persona de tu equipo.</p>', marcha, slug)
 
+    @unittest.skipUnless(CHROME, 'hace falta Chrome')
+    def test_72_a_una_persona_la_saluda(self):
+        portada = leer('index.html')
+        frase = lambda para=None: re.sub(r'<[^>]+>', '', re.search(r'id="frase">(.*?)</h1>', dom(portada, para), re.S).group(1))
+        self.assertEqual(frase('Marta'), 'Hola, Marta: pensamos, diseñamos y construimos tu producto digital.')
+        self.assertEqual(frase('Municipalidad de Villa María'), 'A la Municipalidad de Villa María: pensamos, diseñamos y construimos tu producto digital.')
+        self.assertEqual(frase(), 'Pensamos, diseñamos y construimos tu producto digital.')
+        self.assertTrue(frase('Marta ' + 'Fernández ' * 8).endswith('… pensamos, diseñamos y construimos tu producto digital.'))
+
 
 if __name__ == '__main__':
     unittest.main()
