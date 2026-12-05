@@ -1237,6 +1237,11 @@
     Composite.add(motor.world, agarreFin);
     // Matter procesa el ratón dentro de Engine.update: con el motor parado (piedras quietas) nunca ve el clic.
     ['mousedown', 'touchstart'].forEach(n => mesaFin.addEventListener(n, () => { piezasFin.forEach(p => Sleeping.set(p.cuerpo, false)); correr(); }, { capture: true, passive: true }));
+    // Matter escucha el ratón solo sobre la mesa: con una piedra agarrada, el arrastre sigue por toda la página.
+    const fuera = e => !mesaFin.contains(e.target);
+    window.addEventListener('mousemove', e => { if (agarreFin.body && fuera(e)) raton.mousemove(e); });
+    window.addEventListener('touchmove', e => { if (agarreFin.body && fuera(e)) raton.mousemove(e); }, { passive: false });
+    ['mouseup', 'touchend'].forEach(n => window.addEventListener(n, e => { if (raton.button === 0 && fuera(e)) raton.mouseup(e); }));
     // Tocar una piedra sin arrastrarla la hace saltar.
     let toque = null;
     Events.on(agarreFin, 'mousedown', () => {
