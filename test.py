@@ -67,6 +67,13 @@ class Sitio(unittest.TestCase):
             incluido = pagina.split('id="t-incluido"')[1].split('</ul>')[0]
             self.assertIn('un resumen de uso cada mes', incluido)
 
+    def test_69_incluido_sin_repetir_las_copias_ni_la_informacion(self):
+        for slug in ('quadra', 'toka', 'bondix', 'reclamapp'):
+            incluido = leer(f'productos/{slug}.html').split('id="t-incluido"')[1].split('</ul>')[0]
+            self.assertEqual(incluido.lower().count('copia'), 2, slug)
+            self.assertEqual(incluido.count('La información'), 0, slug)
+            self.assertIn('Es tuya: la descargás completa cuando quieras', incluido)
+
 
 if __name__ == '__main__':
     unittest.main()
