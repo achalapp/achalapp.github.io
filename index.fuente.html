@@ -997,7 +997,8 @@
   // Desde que se suelta, cuánto pasó: una piedra que sigue rodando un rato largo se frena de a poco.
   let tSuelta = 0;
 
-  // La cosa en lápiz de la elegida: se dibuja cuando todo quedó quieto y se borra apenas algo se mueve.
+  // La cosa en lápiz de la elegida: se dibuja apenas la elegida queda quieta en su lugar, sin esperar a las demás,
+  // y se borra si la elegida se mueve.
   // Va derecha aunque la piedra haya quedado girada: se acomoda a lo que ocupa la piedra sobre el piso.
   const cosas = op.cosas || [];
   let dibujo = null, cabe = false, ajuste = 1;
@@ -1015,9 +1016,22 @@
     const a = alas(rocas[elegida]), suma = a[0] + a[1] - 8, nuevo = ajuste * (suma - sobra) / suma;
     if (nuevo >= .35) ajuste = nuevo * .98; else cabe = false;
   }
-  function borrarCosa() { if (dibujo) { dibujo.remove(); dibujo = null; } }
+  let firmaDibujo = '';
+  function borrarCosa() { if (dibujo) { dibujo.remove(); dibujo = null; } firmaDibujo = ''; }
+  // Lo que define dónde va la cosa: si cambia con la elegida quieta, se rehace.
+  const firmaElegida = () => { const p = rocas[elegida]; return [elegida, p.x.toFixed(1), p.y.toFixed(1), p.th.toFixed(3), p.R.toFixed(2), ajuste.toFixed(3), cabe, W].join(); };
+  function elegidaQuieta() {
+    const p = rocas[elegida];
+    if (agarre && agarre.p === p) return false;
+    return p.v === 0 && p.vy === 0 && p.y === 0 && p.f === (op.suelta ? 1 : p.crece) && (op.suelta || p.enLugar);
+  }
+  function verCosa() {
+    if (!elegidaQuieta()) { borrarCosa(); return; }
+    if (!dibujo || firmaDibujo !== firmaElegida()) dibujarCosa();
+  }
   function dibujarCosa() {
     borrarCosa();
+    firmaDibujo = firmaElegida();
     const p = rocas[elegida], c = cosas[elegida];
     if (!c || !cabe) return;
     const s = escalaCosa(p, c) * ajuste;
@@ -1096,8 +1110,8 @@
     let vivo = false;
     for (const p of rocas) {
       const meta = !op.suelta && p.i === elegida ? p.crece : 1;
-      if (Math.abs(meta - p.f) < .004) { if (p.f !== meta) { p.f = meta; talla(p); } continue; }
-      p.f += (meta - p.f) * (1 - Math.exp(-7 * dt)); talla(p); vivo = true;
+      if (Math.abs(meta - p.f) < .015) { if (p.f !== meta) { p.f = meta; talla(p); } continue; }
+      p.f += (meta - p.f) * (1 - Math.exp(-12 * dt)); talla(p); vivo = true;
     }
     return vivo;
   }
@@ -1117,15 +1131,16 @@
   // En reposo se juntan a la izquierda, con el mismo hueco entre una y otra.
   function acomodarse(dt) {
     if (op.suelta || (agarre && agarre.movido)) return false;
-    const hueco = 20 * esc, k = 1 - Math.exp(-5 * dt);
+    const hueco = 20 * esc, k = 1 - Math.exp(-9 * dt);
     let vivo = false, lugar = 0;
     for (const p of rocas) {
       const a = alas(p), meta = lugar + p.izq + a[0];
       lugar += p.izq + p.der + hueco + a[0] + a[1];
+      p.enLugar = false;
       if (p.v !== 0 || p.y !== 0 || p.vy !== 0) continue;
       const falta = meta - p.x;
-      if (Math.abs(falta) < .6) continue;
-      const dx = falta * k;
+      if (Math.abs(falta) < .01) { p.enLugar = true; continue; }
+      const dx = Math.abs(falta) < 3 ? falta : falta * k;
       p.x += dx; p.th += dx / p.R; medirRoca(p); vivo = true;
     }
     if (cabe && lugar - hueco > W) { achicar(lugar - hueco - W); vivo = true; }
@@ -1253,11 +1268,11 @@
     vivas = crecer(dt) || vivas;
     vivas = acomodarse(dt) || vivas;
     ubicar();
-    if (vivas || agarre) requestAnimationFrame(cuadroLecho); else { andando = false; dibujarCosa(); }
+    verCosa();
+    if (vivas || agarre) requestAnimationFrame(cuadroLecho); else andando = false;
   }
   function despertar() {
     if (andando || muestrario || document.hidden) return;
-    borrarCosa();
     andando = true; tPrevio = performance.now(); requestAnimationFrame(cuadroLecho);
   }
   // El carrusel avisa qué trabajo quedó al frente; la piedra de ese trabajo crece.
