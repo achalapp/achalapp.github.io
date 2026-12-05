@@ -173,7 +173,7 @@
    ],
    [
     "Un número y un plazo.",
-    "Al enviar recibe el número del reclamo, el área que lo atiende y en cuántos días hábiles responde, junto con un enlace para seguirlo."
+    "Al enviarlo, el vecino recibe el número del reclamo, el área que lo atiende y en cuántos días hábiles responde, junto con un enlace para seguirlo."
    ],
    [
     "Cada paso, a la vista.",
@@ -185,11 +185,11 @@
    ],
    [
     "La última palabra, del vecino.",
-    "Al cierre, califica la respuesta con un toque. Dentro de los siete días lo puede reabrir, con una foto nueva si hace falta, y vuelve a la bandeja con plazo nuevo."
+    "Cuando se cierra el reclamo, el vecino califica la respuesta con un toque. Dentro de los siete días lo puede reabrir, con una foto nueva si hace falta, y vuelve a la bandeja con plazo nuevo."
    ],
    [
     "Tus categorías, tus plazos.",
-    "Categorías, preguntas, áreas, plazos en días hábiles y qué pide foto se cambian desde el panel y se aplican desde el próximo reclamo."
+    "Categorías, preguntas, áreas, plazos en días hábiles y cuáles piden foto se cambian desde el panel y se aplican desde el próximo reclamo."
    ]
   ],
   "sigue": [
