@@ -81,6 +81,11 @@ class Sitio(unittest.TestCase):
         self.assertNotIn(arriba, versiones)
         self.assertEqual(re.findall(r'<figcaption>([^<]+)', versiones), ['Viaje', 'Panel'])
 
+    def test_71_capacitamos_vale_para_los_cuatro(self):
+        for slug in ('quadra', 'toka', 'bondix', 'reclamapp'):
+            marcha = leer(f'productos/{slug}.html').split('id="t-marcha"')[1].split('</ol>')[0]
+            self.assertIn('<h3>Capacitamos.</h3><p>Enseñamos a usarlo a cada persona de tu equipo.</p>', marcha, slug)
+
 
 if __name__ == '__main__':
     unittest.main()
