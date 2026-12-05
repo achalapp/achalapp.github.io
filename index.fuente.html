@@ -133,6 +133,9 @@
   .lecho.quieto { height: auto; display: flex; align-items: flex-end; gap: 1.25rem; padding-bottom: 8px; }
   .lecho.quieto .piedra { position: relative; transform: none !important; }
   .lecho.quieto .piedra .gira, .lecho.quieto .piedra .sombra { transform: none !important; }
+  /* La cosa en lápiz de la elegida, encima del lecho; no se agarra */
+  .lecho .cosa { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 3; }
+  .cosa .tapa { fill: var(--negro); }
   .foto-piedra { display: block; min-width: 0; min-height: 0; max-width: 100%; max-height: 100%; object-fit: contain; pointer-events: none; }
   .frase .foto-piedra { width: 100%; height: 100%; }
   .plato .foto-piedra { width: 100%; height: 100%; transform: rotate(calc(var(--tilt) * var(--peso, 1) * 1deg)); }
@@ -164,7 +167,21 @@
   /* Cómo trabajamos: cuatro fases, una al lado de la otra; el color lo ponen las piedras */
   .fases { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(2rem, 4vw, 3rem) clamp(1rem, 3vw, 2.5rem); }
   .fases li { display: grid; align-content: start; }
-  .fases li > .foto-piedra { width: auto; height: clamp(88px, 11vw, 140px); object-position: left bottom; margin-bottom: clamp(1rem, 2vw, 1.75rem); }
+  /* Cada piedra es parte de una cosa dibujada en lápiz: lupa, pedestal, paquete, apacheta */
+  .fases .objeto { display: block; width: 100%; max-width: 260px; height: auto; overflow: visible; margin-bottom: clamp(1rem, 2vw, 1.75rem); }
+  .trazo { fill: none; stroke: var(--blanco); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .trazo.fino { stroke-width: 1.3; }
+  .sombra-trazo { fill: none; stroke: rgb(0 0 0 / .28); stroke-width: 3.6; stroke-linecap: round; }
+  .fantasma { opacity: var(--o, 1); }
+  .fantasma path { fill: none; stroke: var(--blanco); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 3.5 4.5; }
+  .suelo { fill: rgb(0 0 0 / .22); }
+  /* Se dibujan al entrar en pantalla; sin JS o con movimiento reducido ya están dibujadas */
+  @media (prefers-reduced-motion: no-preference) {
+    .dibuja .trazo, .dibuja .sombra-trazo { stroke-dasharray: 1 1.2; stroke-dashoffset: 1.05; opacity: 0; transition: stroke-dashoffset 1.1s cubic-bezier(.45, .05, .3, 1) var(--d, 0s), opacity .01s linear var(--d, 0s); }
+    .dibuja.listo .trazo, .dibuja.listo .sombra-trazo { stroke-dashoffset: 0; opacity: 1; }
+    .dibuja .fantasma { opacity: 0; transform: translateY(-8px); transition: opacity .5s ease var(--d, 0s), transform .6s cubic-bezier(.3, 1.4, .5, 1) var(--d, 0s); }
+    .dibuja.listo .fantasma { opacity: var(--o, 1); transform: none; }
+  }
   /* Cada fase es una sola oración en dos tamaños: el verbo grande y su continuación debajo */
   .fases p { margin: 0; }
   .fases strong { display: block; font-size: clamp(2.2rem, 3.9vw, 3.3rem); line-height: 1; font-weight: 600; letter-spacing: -.045em; }
@@ -263,11 +280,86 @@
 
   <section class="seccion s-verde" aria-labelledby="trabajo-t">
     <h2 id="trabajo-t">Cómo trabajamos</h2>
+    <!-- El temblor del lápiz, compartido por todos los dibujos -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <filter id="pulso" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7" result="ruido"/>
+        <feDisplacementMap in="SourceGraphic" in2="ruido" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </svg>
+    <!-- La foto de cada piedra la pone el script en data-foto (x y ancho alto), debajo del dibujo -->
     <ol class="fases" id="fases">
-      <li data-piedra="ambar"><p><strong>Entender</strong> <span>el negocio y la meta.</span></p></li>
-      <li data-piedra="verde"><p><strong>Mostrar</strong> <span>el avance funcionando, cada semana.</span></p></li>
-      <li data-piedra="parda"><p><strong>Entregar</strong> <span>el producto, funcionando.</span></p></li>
-      <li data-piedra="gris"><p><strong>Acompañar</strong> <span>en cada versión que sigue.</span></p></li>
+      <li data-piedra="ambar">
+        <svg class="objeto" viewBox="22 0 200 180" data-foto="40 19 134 109" aria-hidden="true" focusable="false">
+          <ellipse class="suelo" cx="112" cy="171" rx="60" ry="4"/>
+          <g filter="url(#pulso)">
+            <path class="trazo" pathLength="1" style="--d:.1s" d="M104 8 C146 6 182 30 184 70 C186 110 152 138 108 139 C64 140 30 116 28 76 C26 38 58 10 100 8 C110 7.6 116 8.4 121 9.6"/>
+            <path class="trazo fino" pathLength="1" style="--d:.5s" d="M45 44 C58 24 82 15 104 15"/>
+            <path class="trazo" pathLength="1" style="--d:.8s" d="M158 124 L163 129 L204 167 C207 170 212 170 214 167 C217 164 216 160 213 157 L172 118 L167 114"/>
+            <path class="trazo fino" pathLength="1" style="--d:1.1s" d="M183 140 L190 133"/>
+            <path class="trazo fino" pathLength="1" style="--d:1.2s" d="M160 32 C166 38 170 45 172 53"/>
+          </g>
+        </svg>
+        <p><strong>Entender</strong> <span>el negocio y la meta.</span></p>
+      </li>
+      <li data-piedra="verde">
+        <svg class="objeto" viewBox="21 -6 200 180" data-foto="88 11 66 110" aria-hidden="true" focusable="false">
+          <g filter="url(#pulso)">
+            <path class="trazo" pathLength="1" style="--d:.1s" d="M76 117 C100 116.4 140 116.6 166 117.4 L165 124 C140 124.6 100 124.4 77 124 Z"/>
+            <path class="trazo" pathLength="1" style="--d:.45s" d="M84 124.5 L85.5 165"/>
+            <path class="trazo" pathLength="1" style="--d:.5s" d="M158 124.5 L156.5 165"/>
+            <path class="trazo" pathLength="1" style="--d:.7s" d="M76 165.5 C100 164.8 140 165 166 165.6 L167 172 C140 172.6 100 172.4 75 172 Z"/>
+            <path class="trazo fino" pathLength="1" style="--d:.95s" d="M100 134 L100 155"/>
+            <path class="trazo fino" pathLength="1" style="--d:1s" d="M106 133.5 L106 155.5"/>
+            <path class="trazo fino" pathLength="1" style="--d:1.05s" d="M112 134 L112.5 155"/>
+            <path class="trazo fino" pathLength="1" style="--d:1.1s" d="M118 134 L118 155"/>
+            <path class="trazo fino" pathLength="1" style="--d:1.2s" d="M95 151 L123 138"/>
+            <path class="trazo fino" pathLength="1" style="--d:1.3s" d="M131 134 L131 155"/>
+            <path class="trazo fino" pathLength="1" style="--d:1.35s" d="M138 133.5 L138.5 155.5"/>
+            <path class="trazo fino" pathLength="1" style="--d:1.45s" d="M66 24 L76 33"/>
+            <path class="trazo fino" pathLength="1" style="--d:1.5s" d="M58 54 L72 56"/>
+            <path class="trazo fino" pathLength="1" style="--d:1.55s" d="M176 24 L166 33"/>
+            <path class="trazo fino" pathLength="1" style="--d:1.6s" d="M184 54 L170 56"/>
+            <path class="trazo fino" pathLength="1" style="--d:1.65s" d="M121 -3 L121 3"/>
+          </g>
+        </svg>
+        <p><strong>Mostrar</strong> <span>el avance funcionando, cada semana.</span></p>
+      </li>
+      <li data-piedra="parda">
+        <svg class="objeto" viewBox="42 0 200 180" data-foto="66 42 108 125" aria-hidden="true" focusable="false">
+          <ellipse class="suelo" cx="118" cy="170" rx="54" ry="4"/>
+          <path class="sombra-trazo" pathLength="1" style="--d:.1s" d="M121 46 C141 78 143 130 121 166"/>
+          <path class="sombra-trazo" pathLength="1" style="--d:.5s" d="M74 106 C98 119 144 119 168 103"/>
+          <g filter="url(#pulso)">
+            <path class="trazo" pathLength="1" style="--d:.1s" d="M121 44 C141 77 143 130 121 166"/>
+            <path class="trazo" pathLength="1" style="--d:.5s" d="M74 105 C98 118 144 118 168 102"/>
+            <path class="trazo" pathLength="1" style="--d:.9s" d="M121 44 C108 30 92 32 96 42 C99 50 112 48 121 44"/>
+            <path class="trazo" pathLength="1" style="--d:1s" d="M121 44 C132 28 150 30 147 41 C144 50 130 48 121 44"/>
+            <path class="trazo fino" pathLength="1" style="--d:1.1s" d="M120 45 C114 52 110 58 104 62"/>
+            <path class="trazo fino" pathLength="1" style="--d:1.2s" d="M122 44 C150 40 172 36 188 26"/>
+            <path class="trazo" pathLength="1" style="--d:1.35s" d="M186 22 L206 10 L220 34 L200 46 L190 42 Z"/>
+            <path class="trazo fino" pathLength="1" style="--d:1.55s" d="M192 26 C193 24 196 24 196.5 26.5 C197 29 193.5 29.5 192.5 27.5"/>
+            <path class="trazo fino" pathLength="1" style="--d:1.65s" d="M201 31 L212 25"/>
+            <path class="trazo fino" pathLength="1" style="--d:1.75s" d="M204 36 L213 31"/>
+          </g>
+        </svg>
+        <p><strong>Entregar</strong> <span>el producto, funcionando.</span></p>
+      </li>
+      <li data-piedra="gris">
+        <svg class="objeto" viewBox="20 0 200 180" data-foto="64 62 110 116" aria-hidden="true" focusable="false">
+          <ellipse class="suelo" cx="119" cy="177" rx="56" ry="4"/>
+          <g transform="translate(-1 -5)">
+            <g class="fantasma" style="--d:.3s; --o:1"><path filter="url(#pulso)" d="M91 72 C88 60 102 50 121 49.5 C140 49 153 56 151 67 C150 76 139 79 121 79 C104 79 93 78 91 72 Z"/></g>
+            <g class="fantasma" style="--d:.75s; --o:.75"><path filter="url(#pulso)" d="M104 46 C100 36 110 27.5 121 27.5 C133 27.5 141 34 139 42 C138 48.5 129 50 120 50 C112 50 106 49.5 104 46 Z"/></g>
+            <g class="fantasma" style="--d:1.2s; --o:.5"><path filter="url(#pulso)" d="M111 25 C109 18 115 12 122 12 C129 12 133.5 16 132.5 21.5 C131.5 26 127 28 121.5 28 C116 28 112.5 27.5 111 25 Z"/></g>
+          </g>
+          <g filter="url(#pulso)">
+            <path class="trazo fino" pathLength="1" style="--d:1.5s" d="M170 60 C182 46 184 30 176 16"/>
+            <path class="trazo fino" pathLength="1" style="--d:1.8s" d="M170 21 L176 15 L181 22.5"/>
+          </g>
+        </svg>
+        <p><strong>Acompañar</strong> <span>en cada versión que sigue.</span></p>
+      </li>
     </ol>
   </section>
 
@@ -413,14 +505,80 @@
   // Piedra y procedencia: datos buscados. Trabajo: muestra simulada o marcador.
   // Tres productos de marca blanca, como interfaces simuladas.
   const PIEZAS = [
-    { piedra: 'parda', trabajo: 'Quadra', muestra: 'estacionamiento', pagina: 'quadra' },
-    { piedra: 'verde', trabajo: 'Toka', muestra: 'turnero', pagina: 'toka' },
-    { piedra: 'oscura', trabajo: 'Bondix', muestra: 'transporte', pagina: 'bondix' },
+    { piedra: 'parda', trabajo: 'Quadra', muestra: 'estacionamiento', pagina: 'quadra', cosa: 'parquimetro' },
+    { piedra: 'verde', trabajo: 'Toka', muestra: 'turnero', pagina: 'toka', cosa: 'cordon' },
+    { piedra: 'oscura', trabajo: 'Bondix', muestra: 'transporte', pagina: 'bondix', cosa: 'colectivo' },
     // Lo que cada organización necesita: lleva al formulario del cierre.
-    { piedra: 'gris', trabajo: 'A medida', propia: true, ancla: 'contacto' },
+    { piedra: 'gris', trabajo: 'A medida', propia: true, ancla: 'contacto', cosa: 'cinta' },
     // Oculto hasta tener ERP y CMS propios: { piedra: 'gris', trabajo: 'ERP', muestra: 'erp' }, { piedra: 'ambar', trabajo: 'CMS', muestra: 'cms' }
   ];
   const N = PIEZAS.length;
+
+  // La cosa en lápiz que hace de cada piedra su servicio. Coordenadas de un dibujo donde la foto
+  // ocupa `foto` (x y ancho alto) y el piso está en `piso`; el lecho las lleva a la piedra quieta.
+  // Cada trazo: [clase, d, demora en s] o, con `c`, un círculo [clase, 'c', cx, cy, r, demora].
+  const COSAS = {
+    // La piedra estacionada al lado de un parquímetro
+    parquimetro: { foto: [52, 94, 96, 110], piso: 204, trazos: [
+      ['trazo', 'M188 204 L188.6 132', .45],
+      ['trazo', 'M176 132 L201 132 L200 104 C200 92 177 92 176.5 104 Z', .6],
+      ['trazo fino', 'M181 112 C181 101 196 101 196 112 Z', .8],
+      ['trazo fino', 'M188.5 111 L193 104', .95],
+      ['trazo fino', 'M185 123 L192 123', 1.05],
+      ['trazo fino', 'M181 204 L195 204', 1.1]
+    ] },
+    // Esperando su turno detrás de un cordón, con el número recién cortado
+    cordon: { foto: [88, 79, 75, 125], piso: 204, trazos: [
+      ['trazo', 'M40 204 L40.6 146', .1],
+      ['trazo', 'M31 204 C34 200 46 200 50 204', .15],
+      ['trazo', 'M37 146 C37 141 44.5 141 44.5 146 Z', .2],
+      ['trazo', 'M214 204 L213.4 146', .25],
+      ['trazo', 'M205 204 C208 200 219 200 223 204', .3],
+      ['trazo', 'M210 146 C210 141 217.5 141 217.5 146 Z', .35],
+      ['sombra-trazo', 'M41 149 C80 190 170 192 213 149', .45],
+      ['trazo', 'M41 149 C80 190 170 192 213 149', .45],
+      ['tapa', 'M152 86 L180 86 L180 118 L152 118 Z', .8, 'rotate(14 166 104)'],
+      ['trazo', 'M152 87 L152.5 120 L156 117 L159.5 120 L163 117 L166.5 120 L170 117 L173.5 120 L177 117 L180.5 120 L180 87 Z', .8, 'rotate(14 166 104)'],
+      ['trazo', 'M160 95 C164 92 170 93 169 98 C168 103 160 106 159 111 L171 110.5', 1, 'rotate(14 166 104)']
+    ] },
+    // Con ruedas y en movimiento, llegando a la parada
+    colectivo: { foto: [42, 76, 116, 110], piso: 204, trazos: [
+      ['sombra-trazo', 'c', 74, 190, 13.5, .1],
+      ['trazo', 'c', 74, 190, 13.5, .1],
+      ['trazo fino', 'c', 74, 190, 3, .35],
+      ['sombra-trazo', 'c', 128, 190, 13.5, .25],
+      ['trazo', 'c', 128, 190, 13.5, .25],
+      ['trazo fino', 'c', 128, 190, 3, .45],
+      ['trazo fino', 'M14 128 L32 128', .6],
+      ['trazo fino', 'M6 146 L30 146', .65],
+      ['trazo fino', 'M18 164 L36 164', .7],
+      ['trazo', 'M192 204 L192.6 116', .8],
+      ['trazo', 'M192.6 82 C182 82 180 98 180 100 C181 112 205 112 205 99 C205 88 200 82 192.6 82 Z', 1],
+      ['trazo fino', 'M186 104 L186 94 L199 94 L199 104 M186 99 L199 99', 1.2],
+      ['trazo fino', 'M192.6 111 L192.6 116', 1.25]
+    ] },
+    // Medida con una cinta de costura, la punta colgando hasta el piso
+    cinta: { foto: [50, 88, 111, 116], piso: 204, trazos: [
+      ['sombra-trazo', 'M52 134 C80 152 130 154 159 134', .1],
+      ['sombra-trazo', 'M53 146 C80 164 130 166 159 146', .1],
+      ['trazo', 'M52 134 C80 152 130 154 159 134', .1],
+      ['trazo', 'M53 146 C80 164 130 166 159 146', .15],
+      ['trazo fino', 'M66 143 L66 149 M78 148 L78 152 M90 151 L90 157 M102 152.5 L102 156.5 M114 153 L114 159 M126 152 L126 156 M138 149 L138 155 M150 143.5 L150 147.5', .5],
+      ['trazo', 'M159 134 C176 140 180 168 186 196 L190 204', .7],
+      ['trazo', 'M159 146 C168 152 170 176 175 198 L178 206', .75],
+      ['trazo', 'M177 207 L192 205 L193 199', 1],
+      ['trazo fino', 'M172 160 L178 159 M175 172 L181 171 M177 184 L183 183', 1.1]
+    ] }
+  };
+  // Cuánto se sale cada dibujo de su foto por cada lado, para hacerle lugar en el lecho.
+  for (const c of Object.values(COSAS)) {
+    let menor = Infinity, mayor = -Infinity;
+    for (const t of c.trazos) {
+      const xs = t[1] === 'c' ? [t[2] - t[4], t[2] + t[4]] : (t[1].match(/-?\d*\.?\d+/g) || []).filter((_, k) => k % 2 === 0).map(Number);
+      for (const x of xs) { menor = Math.min(menor, x); mayor = Math.max(mayor, x); }
+    }
+    c.alas = [Math.max(0, c.foto[0] - menor), Math.max(0, mayor - c.foto[0] - c.foto[2])];
+  }
 
   const mesa = document.getElementById('mesa');
   const leyenda = document.getElementById('leyenda');
@@ -634,7 +792,24 @@
     e.preventDefault();
   });
 
-  document.querySelectorAll('#fases li').forEach(li => li.prepend(dibujarPiedra(li.dataset.piedra)));
+  // Cada foto entra en su dibujo, debajo de los trazos y arriba de la sombra en el piso.
+  document.querySelectorAll('#fases .objeto').forEach(svg => {
+    const [x, y, w, h] = svg.dataset.foto.split(' ');
+    const img = document.createElementNS('http://www.w3.org/2000/svg', 'image');
+    img.setAttribute('href', FOTOS[svg.closest('li').dataset.piedra].src);
+    img.setAttribute('x', x); img.setAttribute('y', y); img.setAttribute('width', w); img.setAttribute('height', h);
+    img.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    const suelo = svg.querySelector('.suelo');
+    svg.insertBefore(img, suelo ? suelo.nextSibling : svg.firstChild);
+  });
+  // Los trazos se esconden recién con el script andando, y se dibujan cuando la fila entra en pantalla.
+  if ('IntersectionObserver' in window) {
+    const dibujos = document.querySelectorAll('#fases .objeto');
+    const vista = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('listo'); vista.unobserve(e.target); }
+    }), { threshold: .45 });
+    dibujos.forEach(s => { s.classList.add('dibuja'); vista.observe(s); });
+  }
   // La pila crece de a una: cada piedra se apoya en la anterior, a su proporción. De abajo hacia arriba.
   const PILA = [
     { src: 'piedras/piedra-25-hd.webp', w: 1000, h: 676 },
@@ -819,6 +994,64 @@
   });
   let elegida = 0, muestrario = quieto.matches;
   let W = 0, pisoY = 0, esc = 1, andando = false, tPrevio = 0, agarre = null;
+
+  // La cosa en lápiz de la elegida: se dibuja cuando todo quedó quieto y se borra apenas algo se mueve.
+  // Va derecha aunque la piedra haya quedado girada: se acomoda a lo que ocupa la piedra sobre el piso.
+  const cosas = op.cosas || [];
+  let dibujo = null, cabe = false, ajuste = 1;
+  const escalaCosa = (p, c) => 2 * p.roca.ax * p.R / c.foto[2];
+  const alas = p => {
+    const c = cosas[p.i];
+    if (!c || !cabe || p.i !== elegida) return [0, 0];
+    const s = escalaCosa(p, c) * ajuste;
+    return [c.alas[0] * s + 4, c.alas[1] * s + 4];
+  };
+  // Se le hace lugar de entrada. Si la fila no entra en el lecho (pantallas angostas), lo de afuera
+  // de la piedra se achica hasta un tercio; si ni así entra, se queda sin cosa hasta que cambie la elegida o el ancho.
+  function medirCabe() { cabe = !!cosas[elegida]; ajuste = 1; }
+  function achicar(sobra) {
+    const a = alas(rocas[elegida]), suma = a[0] + a[1] - 8, nuevo = ajuste * (suma - sobra) / suma;
+    if (nuevo >= .35) ajuste = nuevo * .98; else cabe = false;
+  }
+  function borrarCosa() { if (dibujo) { dibujo.remove(); dibujo = null; } }
+  function dibujarCosa() {
+    borrarCosa();
+    const p = rocas[elegida], c = cosas[elegida];
+    if (!c || !cabe) return;
+    const s = escalaCosa(p, c) * ajuste;
+    let izq, der, arriba, abajo;
+    if (muestrario) {
+      const cx = p.el.offsetLeft + p.caja / 2, cy = p.el.offsetTop + p.caja / 2;
+      izq = cx - p.roca.ax * p.R; der = cx + p.roca.ax * p.R; arriba = cy - p.roca.ay * p.R; abajo = cy + p.roca.ay * p.R;
+    } else { izq = p.x - p.izq; der = p.x + p.der; abajo = pisoY - p.y; arriba = abajo - p.abajo - p.arriba; }
+    // Lo que cae sobre la foto se estira a la piedra; lo de afuera sigue a escala desde su borde.
+    const [fx, fy, fw] = c.foto, fd = fx + fw, piso = c.piso;
+    const X = x => x < fx ? izq - (fx - x) * s : x > fd ? der + (x - fd) * s : izq + (x - fx) / fw * (der - izq);
+    const Y = y => y < fy ? arriba - (fy - y) * s : y > piso ? abajo + (y - piso) * s : arriba + (y - fy) / (piso - fy) * (abajo - arriba);
+    const llevar = d => d.replace(/(-?\d*\.?\d+)[ ,]+(-?\d*\.?\d+)/g, (_, x, y) => X(+x).toFixed(1) + ' ' + Y(+y).toFixed(1));
+    const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), g = document.createElementNS(ns, 'g');
+    svg.setAttribute('class', 'cosa dibuja'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
+    g.setAttribute('filter', 'url(#pulso)');
+    for (const t of c.trazos) {
+      const circulo = t[1] === 'c', el = document.createElementNS(ns, circulo ? 'circle' : 'path');
+      if (circulo) { el.setAttribute('cx', X(t[2]).toFixed(1)); el.setAttribute('cy', Y(t[3]).toFixed(1)); el.setAttribute('r', (t[4] * s).toFixed(1)); }
+      else el.setAttribute('d', llevar(t[1]));
+      el.setAttribute('class', t[0]); el.setAttribute('pathLength', '1');
+      el.style.setProperty('--d', (circulo ? t[5] : t[2]) + 's');
+      const giro = !circulo && t[3] && t[3].match(/rotate\(([-\d.]+) ([-\d.]+) ([-\d.]+)\)/);
+      if (giro) el.setAttribute('transform', 'rotate(' + giro[1] + ' ' + X(+giro[2]).toFixed(1) + ' ' + Y(+giro[3]).toFixed(1) + ')');
+      g.appendChild(el);
+    }
+    svg.appendChild(g);
+    lecho.appendChild(svg);
+    dibujo = svg;
+    requestAnimationFrame(() => requestAnimationFrame(() => svg.classList.add('listo')));
+  }
+  // Con movimiento reducido las piedras van en fila: el lugar de la cosa es margen de la elegida.
+  function margenes() {
+    for (const p of rocas) { const a = muestrario ? alas(p) : [0, 0]; p.el.style.marginLeft = a[0] ? a[0] + 'px' : ''; p.el.style.marginRight = a[1] ? a[1] + 'px' : ''; }
+    if (muestrario && cabe && lecho.scrollWidth > lecho.clientWidth + 1) { achicar(lecho.scrollWidth - lecho.clientWidth); margenes(); }
+  }
   const GRAV = 2600, RODAR = 1700, FRENO = 1.5, ROCE = 55, AGARRE = 240, REBOTE = .45, VMAX = 2600, METRO = 1000, PULIDO = 5;
 
   function extremos(p, th) {
@@ -885,14 +1118,15 @@
     const hueco = 20 * esc, k = 1 - Math.exp(-3 * dt);
     let vivo = false, lugar = 0;
     for (const p of rocas) {
-      const meta = lugar + p.izq;
-      lugar += p.izq + p.der + hueco;
+      const a = alas(p), meta = lugar + p.izq + a[0];
+      lugar += p.izq + p.der + hueco + a[0] + a[1];
       if (p.v !== 0 || p.y !== 0 || p.vy !== 0) continue;
       const falta = meta - p.x;
       if (Math.abs(falta) < .6) continue;
       const dx = falta * k;
       p.x += dx; p.th += dx / p.R; medirRoca(p); vivo = true;
     }
+    if (cabe && lugar - hueco > W) { achicar(lugar - hueco - W); vivo = true; }
     return vivo;
   }
   function chocar() {
@@ -1015,17 +1249,19 @@
     vivas = crecer(dt) || vivas;
     vivas = acomodarse(dt) || vivas;
     ubicar();
-    if (vivas || agarre) requestAnimationFrame(cuadroLecho); else andando = false;
+    if (vivas || agarre) requestAnimationFrame(cuadroLecho); else { andando = false; dibujarCosa(); }
   }
   function despertar() {
     if (andando || muestrario || document.hidden) return;
+    borrarCosa();
     andando = true; tPrevio = performance.now(); requestAnimationFrame(cuadroLecho);
   }
   // El carrusel avisa qué trabajo quedó al frente; la piedra de ese trabajo crece.
   const marcar = i => {
     elegida = i;
     rocas.forEach(p => { if (p.i === i) p.el.setAttribute('aria-current', 'true'); else p.el.removeAttribute('aria-current'); p.el.tabIndex = p.i === i ? 0 : -1; });
-    if (muestrario) for (const p of rocas) { p.f = p.i === elegida ? p.crece : 1; talla(p); }
+    medirCabe();
+    if (muestrario) { for (const p of rocas) { p.f = p.i === elegida ? p.crece : 1; talla(p); } margenes(); dibujarCosa(); }
     despertar();
   };
   function tirar(p) {
@@ -1092,18 +1328,19 @@
         p.v = 0; p.y = 0; p.vy = 0; p.f = p.i === elegida ? p.crece : 1; talla(p);
         p.el.style.transform = ''; p.gira.style.transform = ''; p.sombra.style.transform = ''; p.sombra.style.opacity = '';
       }
-    } else { acomodar(false); ubicar(); despertar(); }
+      margenes(); dibujarCosa();
+    } else { margenes(); acomodar(false); ubicar(); despertar(); }
   }
   if (quieto.addEventListener) quieto.addEventListener('change', () => ponerModo(quieto.matches));
   let anchoLecho = 0;
   window.addEventListener('resize', () => {
     if (lecho.clientWidth === anchoLecho) return;
     anchoLecho = lecho.clientWidth;
-    acomodar(false);
-    if (!muestrario) { ubicar(); despertar(); }
+    acomodar(false); medirCabe();
+    if (!muestrario) { ubicar(); despertar(); } else { margenes(); dibujarCosa(); }
   });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) despertar(); });
-  acomodar(true);
+  acomodar(true); medirCabe();
   // Cada piedra arranca apoyada en su lado estable: el giro que deja su centro más bajo,
   // hasta un cuarto de vuelta para que la luz de la foto siga viniendo de arriba.
   function estable(p) {
@@ -1165,7 +1402,7 @@
   return { marcar };
   }
 
-  const lechoTrabajos = crearLecho(document.getElementById('lecho'), PIEZAS.map(p => p.piedra), { nombres: PIEZAS.map(p => p.trabajo), elegir: i => irA(i), mover: n => mover(n) });
+  const lechoTrabajos = crearLecho(document.getElementById('lecho'), PIEZAS.map(p => p.piedra), { nombres: PIEZAS.map(p => p.trabajo), cosas: PIEZAS.map(p => COSAS[p.cosa]), elegir: i => irA(i), mover: n => mover(n) });
   marcarPiedra = lechoTrabajos.marcar;
   // El cierre: las mismas piedras de las pilas, sueltas sobre su piso, para jugar.
   [['p25', 0, [320, 216]], ['p23', 1, [300, 118]], ['p14', 2, [167, 250]]].forEach(([clave, k, tope]) => { FOTOS[clave] = { src: PILA[k].src, w: PILA[k].w, h: PILA[k].h, tope }; });
