@@ -3,7 +3,7 @@
   "incluido": [
    [
     "Nosotros lo hacemos andar.",
-    "Alojamos, vigilamos y respaldamos el servicio todos los días. Copia continua en un segundo proveedor, copia completa cada noche y una restauración de prueba cada mes."
+    "Lo alojamos, lo monitoreamos y hacemos copias todos los días. Copia continua en un segundo proveedor, copia completa cada noche y una restauración de prueba cada mes."
    ],
    [
     "Mejora continua.",
@@ -25,7 +25,7 @@
    ],
    [
     "Capacitamos.",
-    "Formamos a quienes administran y a quienes operan en la calle o en el mostrador."
+    "Enseñamos a usarlo a quienes lo administran y a quienes trabajan en la calle o en el mostrador."
    ],
    [
     "Acompañamos.",
@@ -40,7 +40,7 @@
    "Con tu marca, en tu dominio.",
    "Tu nombre, tu logo y tus colores. Los cambiás desde el panel y se ven al instante."
   ],
-  "datos": "Queda separada de las de los demás clientes. La información es tuya, la descargás completa cuando la necesitás y definís cuánto tiempo se guarda."
+  "datos": "Tu información queda separada de la de los demás clientes. La información es tuya, la descargás completa cuando quieras y definís cuánto tiempo se guarda."
  },
  "quadra": {
   "titulo": "Quadra: estacionamiento medido para tu ciudad",
@@ -55,15 +55,15 @@
    ],
    [
     "Una app para conductores, con tu marca.",
-    "Ubica el auto en la cuadra, muestra la tarifa y el horario de ese lugar, cuenta el tiempo y avisa antes del corte. Quien está de paso paga escaneando el QR del cartel, desde el navegador."
+    "Ubica el auto en la cuadra, muestra la tarifa y el horario de ese lugar, cuenta el tiempo y avisa antes de que se termine. Quien está de paso paga escaneando el QR del cartel, desde el navegador."
    ],
    [
     "Control en la calle.",
-    "Tus inspectores tipean la patente y saben al instante si pagó. Con poca señal, el control se guarda y se verifica al volver."
+    "Tus inspectores tipean la patente y saben al instante si pagó. Con poca señal, el control se guarda y se verifica cuando vuelve la señal."
    ],
    [
     "Las reglas, en tus manos.",
-    "Zonas, tarifas, horarios y tolerancia se cambian desde el panel y valen desde el próximo estacionamiento."
+    "Zonas, tarifas, horarios y tolerancia se cambian desde el panel y se aplican desde el próximo estacionamiento."
    ],
    [
     "El día, en números.",
@@ -89,7 +89,7 @@
   "reciben": [
    [
     "Turno con un QR.",
-    "Quien llega escanea el QR del local o toca la tablet de la entrada y tiene su número en segundos, con el lugar en la fila y la espera estimada."
+    "Quien llega escanea el QR del local o toca la tablet de la entrada y tiene su número en segundos, con su lugar en la fila y la espera estimada."
    ],
    [
     "El llamado, en la pantalla y en el teléfono.",
@@ -105,7 +105,7 @@
    ],
    [
     "Cómo viene el día.",
-    "Espera media, espera por hora del día y resultado de cada llamado, por puesto."
+    "Espera promedio, espera según la hora y resultado de cada llamado, por puesto."
    ],
    [
     "Todas tus sedes, un solo panel.",
@@ -116,13 +116,13 @@
    "Arrancás con una sede y sumás las demás cuando quieras.",
    "Cuando lo necesites, se suman pantallas y tótems provistos por nosotros, entrada con CiDi para tu equipo y reportes a medida."
   ],
-  "datos_extra": "Cada turno funciona con un código: tu base guarda la operación y cada persona se queda con sus datos."
+  "datos_extra": "Para sacar turno alcanza con un código: los datos de cada persona quedan con ella."
  },
  "bondix": {
   "titulo": "Bondix: app de colectivos para tu ciudad",
   "descripcion": "Bondix es la app de colectivos y transporte público de tu ciudad. Paradas cercanas, horarios, viajes de punta a punta y la tarjeta, con el nombre de tu ciudad.",
   "frase": "es la app de transporte de tu ciudad.",
-  "entrada": "Todas las líneas, todos los modos y la tarjeta, con el nombre de tu ciudad. La red se mantiene al día con vos.",
+  "entrada": "Todas las líneas, todos los modos y la tarjeta, con el nombre de tu ciudad. Mantenemos la red al día con vos.",
   "otro": "La app de transporte de la ciudad, con todas sus líneas y sus modos.",
   "reciben": [
    [
@@ -139,7 +139,7 @@
    ],
    [
     "Anda con poca señal.",
-    "Después de la primera visita, horarios, viajes y mapa siguen disponibles en el teléfono, también fuera de señal."
+    "Después de la primera visita, horarios, viajes y mapa siguen en el teléfono, también sin señal."
    ],
    [
     "La tarjeta de la ciudad.",
@@ -151,14 +151,14 @@
    ],
    [
     "Tu panel.",
-    "La configuración de la app se cambia ahí y se aplica al instante."
+    "Desde tu panel cambiás la configuración de la app y se aplica al instante."
    ]
   ],
   "sigue": [
    "Arrancás con el colectivo y sumás cada modo que tenga la ciudad.",
    "Cuando haya una fuente oficial, se suman las llegadas en vivo desde el GPS de la flota y el saldo de la tarjeta."
   ],
-  "datos_extra": "La ubicación de cada pasajero se usa en su propio teléfono."
+  "datos_extra": "La ubicación de cada pasajero queda en su teléfono."
  },
  "reclamapp": {
   "titulo": "ReclamApp: reclamos municipales con seguimiento",
@@ -169,7 +169,7 @@
   "reciben": [
    [
     "Un aviso desde la calle.",
-    "Desde el navegador del teléfono, el vecino elige qué pasa, marca el lugar en el mapa y suma hasta tres fotos. Con poca señal, el reclamo se guarda y sale solo al volver."
+    "Desde el navegador del teléfono, el vecino elige qué problema hay, marca el lugar en el mapa y suma hasta tres fotos. Con poca señal, el reclamo se guarda y se envía solo cuando vuelve la señal."
    ],
    [
     "Un número y un plazo.",
@@ -189,7 +189,7 @@
    ],
    [
     "Tus categorías, tus plazos.",
-    "Categorías, preguntas, áreas, plazos en días hábiles y qué pide foto se cambian desde el panel y valen desde el próximo reclamo."
+    "Categorías, preguntas, áreas, plazos en días hábiles y qué pide foto se cambian desde el panel y se aplican desde el próximo reclamo."
    ]
   ],
   "sigue": [
