@@ -767,7 +767,9 @@
 
   let entran = false, ancho = 360, margen = 16;
   // cuánto se corrió la tira para centrar la ficha activa, sin pasarse de los bordes
-  const corrida = p => Math.max(0, Math.min(N * paso - (paso - ancho) + 2 * margen - mesa.clientWidth, margen + p * paso + ancho / 2 - mesa.clientWidth / 2));
+  // El ancho de la mesa se mide en medir(): leerlo en cada cuadro, después de mover las fichas, obliga a recalcular el layout.
+  let anchoTira = 0;
+  const corrida = p => Math.max(0, Math.min(N * paso - (paso - ancho) + 2 * margen - anchoTira, margen + p * paso + ancho / 2 - anchoTira / 2));
   let paso = 400, pos = 0, vel = 0, destino = null, modo = 'quieto', cuadro = 0, activa = -1;
   const tope = N - 1;
   const cerca = () => Math.max(0, Math.min(tope, Math.round(pos)));
@@ -777,7 +779,8 @@
     paso = w + parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hueco')) || w + 24;
     paso = w + (parseFloat(getComputedStyle(mesa).getPropertyValue('--hueco')) || 24);
     ancho = w; margen = parseFloat(getComputedStyle(document.querySelector('.muestrario-cab')).paddingLeft) || 16;
-    entran = mesa.clientWidth >= N * paso;
+    anchoTira = mesa.clientWidth;
+    entran = anchoTira >= N * paso;
     // Si entran todas, la diagonal queda fija y la mesa mide lo que sube; si no, la elegida queda al medio.
     mesa.style.height = (fichas[0].offsetHeight + 48 + (entran ? (N - 1) : 0.6) * ancho * .22) + 'px';
     pintar();
@@ -785,9 +788,10 @@
 
   let tiltPuesto = '0';
   function pintar() {
+    const c = corrida(pos);
     for (let i = 0; i < N; i++) {
       const a = Math.abs(i - pos), f = fichas[i];
-      const d = (margen + i * paso + ancho / 2 - corrida(pos) - mesa.clientWidth / 2) / paso;
+      const d = (margen + i * paso + ancho / 2 - c - anchoTira / 2) / paso;
       const e = 1 - 0.1 * Math.min(a, 1);
       f.style.transform = 'translate(-50%,-50%) translate(' + (d * paso).toFixed(1) + 'px,' + (-(i - (entran ? (N - 1) / 2 : pos)) * ancho * .22).toFixed(1) + 'px) scale(' + e.toFixed(3) + ')';
       f.style.zIndex = Math.round(100 - a * 10);
@@ -1257,17 +1261,28 @@
       const a = alas(p), meta = lugar + p.izq + a[0];
       lugar += p.izq + p.der + hueco + a[0] + a[1];
       p.enLugar = false;
-      if (p.v !== 0 || p.y !== 0 || p.vy !== 0) continue;
-      // Quieta pero torcida (una alargada que dejó de rodar a medio camino): se acuesta sobre su lado más chato.
-      const d = .03, mas = extremos(p, p.th + d)[0], menos = extremos(p, p.th - d)[0];
-      if (Math.min(mas, menos) < p.abajo - .3) { p.th += mas < menos ? d : -d; medirRoca(p); vivo = true; continue; }
+      if (p.v !== 0 || p.y !== 0 || p.vy !== 0) { p.chato = undefined; continue; }
+      // Va a su lugar y, a la vez, se acuesta sobre su lado más chato (una alargada que dejó de rodar torcida):
+      // llega derecha, en un solo movimiento.
       const falta = meta - p.x;
-      if (Math.abs(falta) < .01) { p.enLugar = true; continue; }
-      const dx = Math.abs(falta) < 3 ? falta : falta * k;
-      p.x += dx; p.th += dx / p.R; medirRoca(p); vivo = true;
+      if (p.chato === undefined) p.chato = masChato(p);
+      const giro = p.chato - p.th;
+      if (Math.abs(falta) < .01 && Math.abs(giro) <= .003) { p.enLugar = true; continue; }
+      if (Math.abs(falta) >= .01) p.x += Math.abs(falta) < 3 ? falta : falta * k;
+      if (Math.abs(giro) > .003) p.th += Math.abs(giro) < .01 ? giro : giro * k;
+      medirRoca(p); vivo = true;
     }
     if (cabe && lugar - hueco > W) { achicar(lugar - hueco - W); vivo = true; }
     return vivo;
+  }
+  // El giro más cercano que deja la piedra más baja (apoyada en su lado más chato); si ya lo está, el mismo.
+  function masChato(p) {
+    let mejor = p.th, menor = extremos(p, p.th)[0] - .3;
+    for (let a = .04; a <= 1.6; a += .04) for (const t of [p.th + a, p.th - a]) {
+      const ab = extremos(p, t)[0] + a * .5;   // girar más cuesta un poco: gana el lado chato más cercano
+      if (ab < menor) { menor = ab; mejor = t; }
+    }
+    return mejor;
   }
   function chocar() {
     for (let pasada = 0; pasada < 4; pasada++) {
