@@ -1,0 +1,1323 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{estudio}} — laboratorio de servicios digitales, Córdoba</title>
+<meta name="description" content="{{estudio}}, laboratorio de servicios digitales en Córdoba: estrategia, diseño, web, móvil, ingeniería y marca.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="piezas/piezas.css">
+<style>
+  :root {
+    --negro: #111111;
+    --blanco: #ffffff;
+    --verde: #0b4f3a;
+
+    --sans: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+
+    --gutter: clamp(16px, 4vw, 48px);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    background-color: var(--negro);
+    color: var(--blanco);
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--blanco); color: var(--negro); }
+  :focus-visible { outline: 3px solid var(--blanco); outline-offset: 3px; border-radius: 4px; }
+
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .salto {
+    position: absolute; left: var(--gutter); top: -4rem;
+    background: var(--blanco); color: var(--negro); padding: .6rem .9rem; border-radius: 6px; z-index: 10;
+  }
+  .salto:focus { top: .75rem; }
+
+  /* ---------- Encabezado ---------- */
+  .cabecera {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 1.1rem var(--gutter);
+  }
+  .marca { display: inline-flex; align-items: center; gap: .5rem; font-weight: 600; font-size: 1.25rem; letter-spacing: -.01em; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: clamp(2rem, 6vw, 5rem) var(--gutter) clamp(2.5rem, 6vw, 5rem); }
+  .frase {
+    margin: 0; max-width: 16ch;
+    font-size: clamp(2.5rem, 8vw, 7rem); line-height: .96; letter-spacing: -.045em; font-weight: 600;
+    text-wrap: balance; overflow-wrap: anywhere;
+  }
+  .quien { text-decoration: underline; text-decoration-thickness: .07em; text-underline-offset: .12em; }
+  .somos { margin: clamp(1.5rem, 3vw, 2.5rem) 0 0; max-width: 24ch; font-size: clamp(1.5rem, 3.2vw, 2.5rem); line-height: 1.08; letter-spacing: -.03em; font-weight: 400; }
+
+  /* ---------- Muestrario: fichas planas sobre negro ---------- */
+  :root { --cw: clamp(272px, calc(100vw - 48px), 400px); --hueco: clamp(10px, 3vw, 32px); --ch: calc((var(--cw) - 20px) * 340 / 358 + 96px); }
+  .muestrario { padding: clamp(3rem, 8vw, 8rem) 0 clamp(3rem, 7vw, 6rem); overflow: hidden; }
+  .muestrario :focus-visible { outline-color: #fff; }
+  .muestrario-cab { padding: 0 var(--gutter); }
+  .muestrario-cab h2 { margin: 0; font-size: clamp(2.4rem, 9vw, 7rem); line-height: 1; font-weight: 600; letter-spacing: -.04em; }
+  .mesa {
+    /* las fichas van en diagonal: cada una más arriba que la anterior */
+    --subida: calc(var(--cw) * .22);
+    position: relative; height: calc(var(--ch) + 48px + 2 * var(--subida)); margin-top: clamp(1.5rem, 4vw, 3rem);
+    touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; --tilt: 0;
+  }
+  .mesa.arrastrando { cursor: grabbing; }
+  .mesa:focus-visible { outline: none; }
+  .mesa:focus-visible .ficha[aria-hidden="false"] { outline: 3px solid var(--blanco); outline-offset: 5px; }
+
+  .ficha {
+    position: absolute; left: 50%; top: 50%; width: var(--cw); height: var(--ch);
+    display: flex; flex-direction: column; padding: 10px;
+    background: var(--blanco); color: var(--negro); border-radius: 22px;
+    box-shadow: 0 30px 60px -30px rgb(0 0 0 / .7);
+    will-change: transform, opacity;
+  }
+  .plato { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; flex: none; width: 52px; height: 52px; }
+  .escena { flex: none; height: calc((var(--cw) - 20px) * 340 / 358); border-radius: 14px; overflow: hidden; background: #fff; pointer-events: none; display: grid; align-content: start; }
+  .escena .ss-cursor { display: none !important; }
+  /* A medida: tres pantallas en abanico */
+  .abanico { position: relative; height: 100%; min-height: 100%; background: #111; }
+  .escena:has(.abanico) { align-content: stretch; background: #111; }
+  .abanico img { position: absolute; left: 50%; top: 14%; width: 34%; border-radius: 12px; box-shadow: 0 12px 28px -10px rgb(0 0 0 / .7);
+    transform: translateX(-50%) rotate(0deg); transform-origin: 50% 140%; transition: transform .9s cubic-bezier(.3, 1.3, .45, 1) calc((var(--k) + 1) * 80ms); }
+  .abanico.abierto img { transform: translateX(calc(-50% + var(--k) * 62%)) rotate(calc(var(--k) * 9deg)); }
+  .abanico img:nth-child(2) { z-index: 2; }
+
+  /* El formulario del cierre */
+  .formulario { display: grid; gap: 1.1rem 1.5rem; max-width: 880px; margin: clamp(1.5rem, 4vw, 2.5rem) 0 0; }
+  @media (min-width: 760px) { .formulario { grid-template-columns: 1fr 1fr; } .formulario .entera { grid-column: 1 / -1; } }
+  .formulario label { display: grid; gap: .45rem; font-size: 1rem; font-weight: 600; }
+  .formulario input, .formulario textarea { font: inherit; font-size: 1.15rem; font-weight: 400; color: var(--blanco); background: rgb(255 255 255 / .06);
+    border: 1px solid rgb(255 255 255 / .2); border-radius: 12px; padding: .85rem 1rem; outline: none; transition: border-color .15s, background .15s; }
+  .formulario textarea { min-height: 8.5rem; resize: vertical; line-height: 1.4; }
+  .formulario input:focus-visible, .formulario textarea:focus-visible { border-color: var(--blanco); background: rgb(255 255 255 / .1); box-shadow: 0 0 0 3px rgb(255 255 255 / .18); }
+  .formulario ::placeholder { color: rgb(255 255 255 / .45); }
+  .formulario button { justify-self: start; font: inherit; font-size: 1.15rem; font-weight: 600; color: var(--negro); background: var(--blanco); border: 0; border-radius: 999px; padding: .9rem 1.7rem; cursor: pointer; transition: transform .1s; }
+  .formulario button:active { transform: scale(.98); }
+  .formulario button:focus-visible { outline: 3px solid var(--blanco); outline-offset: 3px; }
+  .formulario .listo { grid-column: 1 / -1; margin: 0; font-size: 1.25rem; }
+  .formulario + .mail { margin-top: clamp(2rem, 5vw, 3.5rem); }
+  .vacia { flex: none; height: calc((var(--cw) - 20px) * 340 / 358); border-radius: 12px; display: grid; place-items: center; background: rgb(255 255 255 / .14); }
+  .ficha-pie { margin-top: auto; height: 76px; padding: 0 10px 0 6px; overflow: hidden; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .8rem; }
+  .ficha[aria-hidden="false"] { cursor: pointer; }
+  .ficha-enlace { color: inherit; text-decoration: none; }
+  .ficha[aria-hidden="false"]:hover .ficha-enlace { text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .15em; }
+  .ficha-pie .ficha-enlace, .ficha-pie strong { font-size: clamp(1.15rem, 4.6vw, 1.4rem); line-height: 1.05; font-weight: 600; letter-spacing: -.02em; }
+  .ficha-pie span { font-size: 1rem; white-space: nowrap; }
+
+  /* El control: las piedras de los trabajos sobre un piso, con gravedad. La elegida es la más grande. */
+  .lecho { position: relative; height: var(--alto, 220px); margin: 0 var(--gutter); touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  .lecho::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgb(255 255 255 / .22); pointer-events: none; }
+  .piedra { position: absolute; left: 0; top: 0; z-index: 2; padding: 0; margin: 0; border: 0; background: none; border-radius: 50%; cursor: pointer; touch-action: pan-y; will-change: transform; -webkit-tap-highlight-color: transparent; }
+  .lecho.agarrado .piedra { cursor: grabbing; }
+  .piedra:focus-visible { outline: 2px solid var(--blanco); outline-offset: -6px; }
+  .piedra .gira { display: block; width: 100%; height: 100%; }
+  .roca { position: relative; display: block; width: 100%; height: 100%; }
+  .roca img { position: absolute; left: 50%; top: 50%; display: block; transform: translate(-50%, -50%); -webkit-user-drag: none; pointer-events: none; }
+  .piedra .sombra { position: absolute; left: 50%; top: 50%; z-index: -1; width: 70%; height: 12px; margin-left: -35%; border-radius: 50%; background: rgb(0 0 0 / .6); filter: blur(4px); pointer-events: none; }
+  .piedra .roca img { filter: grayscale(1); transition: filter .6s ease; }
+  .piedra[aria-current="true"] .roca img { filter: none; }
+  /* Movimiento reducido: quietas, en fila */
+  .lecho.quieto { height: auto; display: flex; align-items: flex-end; gap: 1.25rem; padding-bottom: 8px; }
+  .lecho.quieto .piedra { position: relative; transform: none !important; }
+  .lecho.quieto .piedra .gira, .lecho.quieto .piedra .sombra { transform: none !important; }
+  .foto-piedra { display: block; min-width: 0; min-height: 0; max-width: 100%; max-height: 100%; object-fit: contain; pointer-events: none; }
+  .frase .foto-piedra { width: 100%; height: 100%; }
+  .plato .foto-piedra { width: 100%; height: 100%; transform: rotate(calc(var(--tilt) * var(--peso, 1) * 1deg)); }
+  /* La activa en color, las demás en blanco y negro; lo mismo la piedra al pie de cada ficha */
+  .ficha .plato .foto-piedra { filter: grayscale(1); transition: filter .6s ease; }
+  .ficha[aria-hidden="false"] .plato .foto-piedra { filter: none; }
+
+
+
+  /* ---------- Secciones: negro, y blanco donde hay que frenar ---------- */
+  .seccion { padding: clamp(3.5rem, 9vw, 8rem) var(--gutter); }
+  .seccion h2 {
+    margin: 0 0 clamp(2rem, 5vw, 4rem); max-width: 16ch;
+    font-size: clamp(2.4rem, 7.5vw, 6.5rem); line-height: .96; font-weight: 600; letter-spacing: -.045em;
+    text-wrap: balance; overflow-wrap: anywhere;
+  }
+  .s-blanco { background: var(--blanco); color: var(--negro); }
+  .s-blanco :focus-visible { outline-color: var(--negro); }
+
+  .s-verde { background: var(--verde); color: var(--blanco); }
+
+
+  /* Servicios: el título en blanco y una grilla de color a sangre */
+  /* Servicios: uno por renglón, grandes, sobre blanco */
+  .servicios { list-style: none; margin: 0; padding: 0; display: grid; column-gap: clamp(2rem, 5vw, 5rem); border-bottom: 2px solid var(--negro); }
+  .servicios li { border-top: 2px solid var(--negro); padding: clamp(1rem, 2vw, 1.6rem) 0 clamp(1.1rem, 2.2vw, 1.8rem); font-size: clamp(1.9rem, 4.4vw, 3.8rem); line-height: 1; font-weight: 600; letter-spacing: -.045em; }
+  @media (min-width: 760px) { .servicios { grid-template-columns: 1fr 1fr; } }
+
+  /* Cómo trabajamos: cuatro fases, una al lado de la otra; el color lo ponen las piedras */
+  .fases { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(2rem, 4vw, 3rem) clamp(1rem, 3vw, 2.5rem); }
+  .fases li { display: grid; align-content: start; }
+  .fases li > .foto-piedra { width: auto; height: clamp(88px, 11vw, 140px); object-position: left bottom; margin-bottom: clamp(1rem, 2vw, 1.75rem); }
+  /* Cada fase es una sola oración en dos tamaños: el verbo grande y su continuación debajo */
+  .fases p { margin: 0; }
+  .fases strong { display: block; font-size: clamp(2.2rem, 3.9vw, 3.3rem); line-height: 1; font-weight: 600; letter-spacing: -.045em; }
+  .fases span { display: block; margin-top: .5em; max-width: 18ch; font-size: clamp(1.3rem, 2.3vw, 1.9rem); line-height: 1.15; font-weight: 400; letter-spacing: -.02em; }
+  .fases { grid-template-columns: 1fr 1fr; }
+  @media (min-width: 1000px) { .fases { grid-template-columns: repeat(4, 1fr); } }
+
+  /* Todas las reglas pesan lo mismo; la fecha va al tamaño de las reglas, en el peso liviano */
+
+  /* ---------- Cierre ---------- */
+  .cierre { display: flex; flex-direction: column; padding: clamp(3.5rem, 9vw, 8rem) var(--gutter) clamp(2.5rem, 5vw, 4rem); }
+  .cierre .mail { margin: 0; font-size: clamp(2.6rem, 8.5vw, 7rem); line-height: .98; font-weight: 400; letter-spacing: -.045em; overflow-wrap: anywhere; }
+  .cierre .mail a { color: inherit; text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .12em; }
+  /* El pie: una mesa con piedras de verdad, que se levantan y se apilan */
+  .mesa-fin { position: relative; height: clamp(400px, 58vh, 600px); margin: auto 0 clamp(1.5rem, 4vw, 3rem); touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; overflow: visible; }
+  .mesa-fin.agarrando { cursor: grabbing; }
+  @media (max-width: 720px) { .mesa-fin { height: 340px; margin-top: clamp(1rem, 3vw, 2rem); } }
+  .mesa-fin::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgb(255 255 255 / .22); }
+  .mesa-fin img { position: absolute; left: 0; top: 0; display: block; transform-origin: 0 0; pointer-events: none; will-change: transform; filter: drop-shadow(0 8px 8px rgb(0 0 0 / .5)); }
+  .cierre .pila { --base: clamp(130px, 14vw, 200px); }
+
+  /* De un proceso a todos: la pila que crece */
+  .crecen { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto; column-gap: clamp(28px, 4vw, 56px); }
+  /* Cada columna ocupa las dos filas: las pilas apoyadas en el mismo piso, los textos arrancando a la misma altura */
+  .crecen li { grid-row: span 2; display: grid; grid-template-rows: subgrid; font-size: clamp(1.5rem, 2.8vw, 2.4rem); line-height: 1.05; letter-spacing: -.035em; font-weight: 600; }
+  .crecen li > .pila { align-self: end; }
+  .crecen li > span:last-child { margin-top: clamp(22px, 2.4vw, 36px); max-width: 15ch; }
+  .pila { --base: clamp(150px, 20vw, 290px); position: relative; display: block; width: var(--base); height: var(--alto-pila, calc(var(--base) * .7)); }
+  .pila::after { content: ""; position: absolute; left: calc(var(--base) * .08); bottom: -6px; width: calc(var(--base) * .84); height: 14px; border-radius: 50%; background: rgb(0 0 0 / .32); filter: blur(6px); z-index: 0; }
+  /* El script ubica cada piedra: apoyada en la de abajo según la silueta de las dos */
+  .pila .pd { position: absolute; left: 0; bottom: 0; z-index: 1; display: block; width: calc(var(--base) * var(--w)); }
+  .pila .pd + .pd { filter: drop-shadow(0 3px 2px rgb(0 0 0 / .35)); }
+  .cierre .pila::after { background: rgb(0 0 0 / .8); }
+  /* Las piedras caen y se apilan, de a una, cuando la pila aparece */
+  .por-caer .pd { opacity: 0; }
+  .por-caer .pila::after { opacity: 0; transition: opacity .4s ease .5s; }
+  .cae .pila::after { opacity: 1; }
+  .cae .pd { animation: caer .55s var(--retraso, 0s) both; }
+  @keyframes caer {
+    0% { opacity: 1; transform: translateY(-70vh); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+    62% { transform: translateY(0); animation-timing-function: cubic-bezier(0, .55, .45, 1); }
+    76% { transform: translateY(-5%); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+    88% { transform: translateY(0); animation-timing-function: cubic-bezier(0, .55, .45, 1); }
+    94% { transform: translateY(-1%); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @media (max-width: 720px) { .crecen { column-gap: 14px; } .crecen li { font-size: 1.1rem; line-height: 1.1; letter-spacing: -.02em; } .crecen .pila { --base: calc((100vw - 2 * var(--gutter) - 28px) / 3); } .crecen li > span:last-child { margin-top: 16px; } }
+  @media (min-width: 760px) { .cierre { min-height: 75vh; } }
+  .cierre h2 { margin: 0 0 .2em; font-size: clamp(2.6rem, 8.5vw, 7rem); line-height: .98; font-weight: 600; letter-spacing: -.045em; overflow-wrap: anywhere; text-wrap: balance; max-width: 14ch; }
+  .cierre .linea { margin: 0; font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.2; letter-spacing: -.02em; font-weight: 400; max-width: 40ch; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+    }
+</style>
+</head>
+<body>
+<a class="salto" href="#muestrario">Ir a los trabajos</a>
+
+<header class="cabecera">
+  <span class="marca">{{estudio}}</span>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="frase">
+    <h1 class="frase" id="frase">Pensamos, diseñamos y construimos tu producto digital.</h1>
+    <p class="somos">{{estudio}}, laboratorio de servicios digitales.</p>
+  </section>
+
+  <section class="muestrario" id="muestrario" aria-roledescription="carrusel" aria-labelledby="muestrario-t">
+    <div class="muestrario-cab">
+      <h2 id="muestrario-t">Trabajos</h2>
+    </div>
+
+    <p id="muestrario-ayuda" class="sr">Se pasa de trabajo arrastrando, con las flechas o eligiendo una piedra. Enter abre el trabajo elegido.</p>
+    <div class="mesa" id="mesa" tabindex="0" role="group" aria-label="Trabajos" aria-describedby="muestrario-ayuda"></div>
+
+    <div class="lecho" id="lecho" role="group" aria-label="Elegir trabajo"></div>
+    <p class="sr" id="leyenda" aria-live="polite" aria-atomic="true"></p>
+  </section>
+
+  <section class="seccion s-blanco servicios-s" aria-labelledby="servicios-t">
+    <h2 id="servicios-t">Productos digitales, de la idea al lanzamiento.</h2>
+    <ul class="servicios">
+      <li>Estrategia e investigación</li>
+      <li>Diseño de producto</li>
+      <li>Web</li>
+      <li>Móvil</li>
+      <li>Ingeniería</li>
+      <li>Marca</li>
+      <li>Sistemas de diseño</li>
+      <li>Movimiento</li>
+    </ul>
+  </section>
+
+  <section class="seccion s-verde" aria-labelledby="trabajo-t">
+    <h2 id="trabajo-t">Cómo trabajamos</h2>
+    <ol class="fases" id="fases">
+      <li data-piedra="ambar"><p><strong>Entender</strong> <span>el negocio y la meta.</span></p></li>
+      <li data-piedra="verde"><p><strong>Mostrar</strong> <span>el avance funcionando, cada semana.</span></p></li>
+      <li data-piedra="parda"><p><strong>Entregar</strong> <span>el producto, funcionando.</span></p></li>
+      <li data-piedra="gris"><p><strong>Acompañar</strong> <span>en cada versión que sigue.</span></p></li>
+    </ol>
+  </section>
+
+  <section class="seccion s-blanco" aria-labelledby="crece-t">
+    <h2 id="crece-t">De un producto a todos.</h2>
+    <ol class="crecen">
+      <li><span class="pila" data-pila="1" aria-hidden="true"></span><span id="crece-1">Primero, un producto: el que más falta te hace.</span></li>
+      <li><span class="pila" data-pila="2" aria-hidden="true"></span><span>Cuando anda, el siguiente, sobre la misma base.</span></li>
+      <li><span class="pila" data-pila="3" aria-hidden="true"></span><span id="crece-3">Con los años, es tu sistema.</span></li>
+    </ol>
+  </section>
+
+
+  <section class="cierre" aria-labelledby="cierre-t">
+    <h2 id="cierre-t">¿Nos juntamos?</h2>
+    <form class="formulario" id="contacto" novalidate>
+      <label>Nombre <input id="f-nombre" name="nombre" autocomplete="name" required></label>
+      <label>Organización <input id="f-org" name="organizacion" autocomplete="organization"></label>
+      <label>Email <input name="email" type="email" autocomplete="email" required></label>
+      <label>Teléfono <input name="telefono" type="tel" autocomplete="tel"></label>
+      <label class="entera">Qué necesitás <textarea name="mensaje" required placeholder="El servicio que querés tener funcionando"></textarea></label>
+      <button type="submit">Enviar</button>
+      <p class="listo" id="f-listo" role="status" hidden></p>
+    </form>
+    <p class="mail"><a href="mailto:">[mail]</a></p>
+    <div class="mesa-fin" id="mesa-fin" aria-hidden="true"></div>
+    <p class="linea">[teléfono] · Córdoba · [razón social y CUIT]</p>
+  </section>
+</main>
+
+<script src="vendor/matter.min.js"></script>
+<script src="piezas/piezas.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  /* ================= Parámetro de URL ================= */
+
+  const MAX = 60;
+  const MENORES = new Set(['de', 'del', 'la', 'las', 'los', 'el', 'y', 'e', 'en', 'a']);
+  const ENTIDADES = {
+    f: ['municipalidad', 'comuna', 'secretaria', 'subsecretaria', 'direccion', 'intendencia', 'provincia',
+        'legislatura', 'agencia', 'universidad', 'cooperativa', 'camara', 'defensoria', 'fiscalia', 'empresa',
+        'fundacion', 'jefatura', 'policia', 'ciudad', 'administracion', 'oficina', 'comision', 'junta',
+        'escuela', 'biblioteca', 'comunidad', 'asociacion', 'federacion', 'mutual'],
+    m: ['municipio', 'gobierno', 'ministerio', 'concejo', 'consejo', 'tribunal', 'ente', 'instituto',
+        'departamento', 'banco', 'hospital', 'centro', 'poder', 'honorable', 'colegio', 'club', 'equipo',
+        'area', 'registro', 'juzgado', 'sindicato', 'consorcio', 'parque', 'museo', 'archivo', 'directorio']
+  };
+  const ARTICULOS = { la: 'A la', el: 'Al', las: 'A las', los: 'A los' };
+
+  const sinTildes = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
+  function limpiar(crudo) {
+    if (typeof crudo !== 'string') return '';
+    let t = crudo.normalize('NFC')
+      .replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .replace(/[\s.,:;!¡¿?]+$/u, '');
+    const letras = Array.from(t);
+    if (letras.length > MAX) {
+      let corte = letras.slice(0, MAX).join('');
+      const esp = corte.lastIndexOf(' ');
+      if (esp > MAX * 0.5) corte = corte.slice(0, esp);
+      t = corte.replace(/[\s.,:;]+$/u, '').replace(/\s+(de|del|la|las|los|el|y|e|en|a)$/iu, '') + '…';
+    }
+    if (t && t === t.toLowerCase()) {
+      t = t.split(' ').map((p, i) =>
+        (i > 0 && MENORES.has(p)) ? p : p.charAt(0).toLocaleUpperCase('es') + p.slice(1)).join(' ');
+    }
+    return t;
+  }
+
+  /* Devuelve { tipo: 'nadie' | 'persona' | 'entidad', saludo, nombre } */
+  function destinatario(crudo) {
+    const nombre = limpiar(crudo);
+    if (!nombre) return { tipo: 'nadie', saludo: 'Hola', nombre: '' };
+
+    const palabras = nombre.split(' ');
+    const primera = sinTildes(palabras[0]);
+
+    if (palabras.length > 1 && ARTICULOS[primera]) {
+      return { tipo: 'entidad', saludo: ARTICULOS[primera], nombre: palabras.slice(1).join(' ') };
+    }
+    // "Secretaria" sola puede ser un cargo; como entidad viene con "de".
+    const ambigua = primera === 'secretaria' && palabras.length === 1;
+    if (!ambigua) {
+      if (ENTIDADES.f.includes(primera)) return { tipo: 'entidad', saludo: 'A la', nombre };
+      if (ENTIDADES.m.includes(primera)) return { tipo: 'entidad', saludo: 'Al', nombre };
+    }
+    return { tipo: 'persona', saludo: 'Hola', nombre };
+  }
+
+  const frase = document.getElementById('frase');
+
+  function tramo(texto, clase) {
+    if (!clase) return document.createTextNode(texto);
+    const s = document.createElement('span');
+    s.className = clase;
+    s.textContent = texto;
+    return s;
+  }
+
+  function escribirFrase(crudo) {
+    const d = destinatario(crudo);
+    // Lo único que cambia con el destinatario: el nombre, el artículo y el trato (tu / su).
+    if (d.tipo === 'nadie') frase.replaceChildren(tramo('Pensamos, diseñamos y construimos tu producto digital.'));
+    else if (d.tipo === 'persona') frase.replaceChildren(tramo(d.nombre, 'quien'), tramo(d.nombre.endsWith('…') ? ' pensamos, diseñamos y construimos tu producto digital.' : ': pensamos, diseñamos y construimos tu producto digital.'));
+    else frase.replaceChildren(tramo(d.saludo + ' '), tramo(d.nombre, 'quien'), tramo(': pensamos, diseñamos y construimos tu producto digital.'));
+    const cierre = document.getElementById('cierre-t');
+    if (d.tipo === 'nadie') cierre.replaceChildren(tramo('¿Nos juntamos?'));
+    else if (d.tipo === 'persona') cierre.replaceChildren(tramo(d.nombre, 'quien'), tramo(', ¿nos juntamos?'));
+    else cierre.replaceChildren(tramo(d.nombre, 'quien'), tramo(': ¿nos juntamos?'));
+    document.title = d.tipo === 'nadie'
+      ? '{{estudio}} — laboratorio de servicios digitales, Córdoba'
+      : '{{estudio}} — para ' + d.nombre;
+    return d;
+  }
+
+  /* ================= Piedras ================= */
+
+  // Recortes en alta definición de la foto del dueño, copiados de ../piedras/. `tope` es el tamaño máximo
+  // en px CSS que cada una aguanta nítida en pantalla retina (max_css_px_retina de su indice.json).
+  const FOTOS = {
+    parda: { src: 'piedras/piedra-03-hd.webp', w: 866, h: 1000, tope: [433, 500] },
+    verde: { src: 'piedras/piedra-07-hd.webp', w: 604, h: 1000, tope: [302, 500] },
+    gris:  { src: 'piedras/piedra-02-hd.webp', w: 950, h: 1000, tope: [475, 500] },
+    ambar: { src: 'piedras/piedra-04-hd.webp', w: 1000, h: 816, tope: [500, 408] },
+    oscura: { src: 'piedras/piedra-13-hd.webp', w: 949, h: 1000, tope: [474, 500] }
+  };
+  function dibujarPiedra(clave) {
+    const f = FOTOS[clave], img = document.createElement('img');
+    img.src = f.src; img.width = f.w; img.height = f.h;
+    img.alt = ''; img.decoding = 'async'; img.draggable = false;
+    img.className = 'foto-piedra';
+    img.style.maxWidth = 'min(100%, ' + f.tope[0] + 'px)';
+    img.style.maxHeight = 'min(100%, ' + f.tope[1] + 'px)';
+    return img;
+  }
+
+  /* ================= Muestrario ================= */
+
+  // Piedra y procedencia: datos buscados. Trabajo: muestra simulada o marcador.
+  // Tres productos de marca blanca, como interfaces simuladas.
+  const PIEZAS = [
+    { piedra: 'parda', trabajo: 'Quadra', muestra: 'estacionamiento', pagina: 'quadra' },
+    { piedra: 'verde', trabajo: 'Toka', muestra: 'turnero', pagina: 'toka' },
+    { piedra: 'oscura', trabajo: 'Bondix', muestra: 'transporte', pagina: 'bondix' },
+    // Lo que cada organización necesita: lleva al formulario del cierre.
+    { piedra: 'gris', trabajo: 'A medida', propia: true, ancla: 'contacto' },
+    // Oculto hasta tener ERP y CMS propios: { piedra: 'gris', trabajo: 'ERP', muestra: 'erp' }, { piedra: 'ambar', trabajo: 'CMS', muestra: 'cms' }
+  ];
+  const N = PIEZAS.length;
+
+  const mesa = document.getElementById('mesa');
+  const leyenda = document.getElementById('leyenda');
+  const quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function nodo(tag, clase, texto) {
+    const n = document.createElement(tag);
+    if (clase) n.className = clase;
+    if (texto != null) n.textContent = texto;
+    return n;
+  }
+  function plato(p, i, mini) {
+    const d = nodo('span', 'plato');
+    d.style.setProperty('--peso', (i % 2 ? -1 : 1) * (0.6 + (i % 3) * 0.3));
+    d.appendChild(dibujarPiedra(p.piedra));
+    return d;
+  }
+
+  // La página de cada producto; el destinatario del enlace sigue con la visita.
+  const dePagina = p => p.ancla ? '#' + p.ancla : 'productos/' + p.pagina + '.html' + (new URLSearchParams(location.search).get('para') ? location.search : '');
+  const abrir = i => {
+    const p = PIEZAS[i];
+    if (!p.ancla) { location.href = dePagina(p); return; }
+    document.getElementById(p.ancla).closest('section').scrollIntoView({ behavior: quieto.matches ? 'auto' : 'smooth' });
+    setTimeout(() => document.getElementById('f-nombre').focus({ preventScroll: true }), quieto.matches ? 0 : 600);
+  };
+
+  const fichas = PIEZAS.map((p, i) => {
+    const f = nodo('article', 'ficha');
+    f.dataset.i = i;
+    const pie = nodo('div', 'ficha-pie');
+    let cuerpo;
+    if (window.PiezasTrabajos) {
+      cuerpo = nodo('div', 'escena');
+      cuerpo.setAttribute('aria-hidden', 'true');
+    } else {
+      cuerpo = nodo('div', 'vacia');
+    }
+    const piedra = plato(p, i, true);
+    piedra.setAttribute('aria-hidden', 'true');
+    const enlace = nodo('a', 'ficha-enlace', p.trabajo);
+    enlace.href = dePagina(p);
+    enlace.tabIndex = -1;
+    pie.append(piedra, enlace);
+    f.append(cuerpo, pie);
+    mesa.appendChild(f);
+    return f;
+  });
+
+  // A medida: las pantallas reales de los tres productos, que se abren en abanico.
+  const PANTALLAS = ['productos/capturas/quadra/conductor-sesion-claro.webp', 'productos/capturas/toka/telefono-turno-claro.webp', 'productos/capturas/bondix/inicio-claro.webp'];
+  function abanico(hueco) {
+    if (!hueco.firstChild) {
+      const a = nodo('div', 'abanico');
+      PANTALLAS.forEach((src, k) => { const im = nodo('img'); im.src = src; im.alt = ''; im.decoding = 'async'; im.style.setProperty('--k', k - 1); a.appendChild(im); });
+      hueco.appendChild(a);
+    }
+    const a = hueco.firstChild;
+    a.classList.remove('abierto'); void a.offsetWidth;
+    requestAnimationFrame(() => a.classList.add('abierto'));
+  }
+
+  // Las muestras quedan montadas; al llegar a una, se vuelve a montar para que se reproduzca.
+  const quitar = [];
+  function montar(i) {
+    const p = PIEZAS[i], hueco = fichas[i].querySelector('.escena');
+    if (!hueco) return;
+    if (p.propia) { abanico(hueco); return; }
+    if (quitar[i]) quitar[i]();
+    quitar[i] = window.PiezasTrabajos.montar(hueco, p.muestra);
+  }
+
+  let marcarPiedra = () => {};
+
+  let entran = false, ancho = 360, margen = 16;
+  // cuánto se corrió la tira para centrar la ficha activa, sin pasarse de los bordes
+  const corrida = p => Math.max(0, Math.min(N * paso - (paso - ancho) + 2 * margen - mesa.clientWidth, margen + p * paso + ancho / 2 - mesa.clientWidth / 2));
+  let paso = 400, pos = 0, vel = 0, destino = null, modo = 'quieto', cuadro = 0, activa = -1;
+  const tope = N - 1;
+  const cerca = () => Math.max(0, Math.min(tope, Math.round(pos)));
+
+  function medir() {
+    const w = fichas[0].offsetWidth || 360;
+    paso = w + parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hueco')) || w + 24;
+    paso = w + (parseFloat(getComputedStyle(mesa).getPropertyValue('--hueco')) || 24);
+    ancho = w; margen = parseFloat(getComputedStyle(document.querySelector('.muestrario-cab')).paddingLeft) || 16;
+    entran = mesa.clientWidth >= N * paso;
+    // Si entran todas, la diagonal queda fija y la mesa mide lo que sube; si no, la elegida queda al medio.
+    mesa.style.height = (fichas[0].offsetHeight + 48 + (entran ? (N - 1) : 0.6) * ancho * .22) + 'px';
+    pintar();
+  }
+
+  function pintar() {
+    for (let i = 0; i < N; i++) {
+      const a = Math.abs(i - pos), f = fichas[i];
+      const d = (margen + i * paso + ancho / 2 - corrida(pos) - mesa.clientWidth / 2) / paso;
+      const e = 1 - 0.1 * Math.min(a, 1);
+      f.style.transform = 'translate(-50%,-50%) translate(' + (d * paso).toFixed(1) + 'px,' + (-(i - (entran ? (N - 1) / 2 : pos)) * ancho * .22).toFixed(1) + 'px) scale(' + e.toFixed(3) + ')';
+      f.style.zIndex = Math.round(100 - a * 10);
+    }
+    mesa.style.setProperty('--tilt', Math.max(-16, Math.min(16, vel * 90)).toFixed(2));
+    const i = cerca();
+    if (i !== activa) activar(i);
+  }
+
+  function activar(i) {
+    const antes = activa;
+    activa = i;
+    const p = PIEZAS[i];
+    fichas.forEach((f, k) => f.setAttribute('aria-hidden', k === i ? 'false' : 'true'));
+    marcarPiedra(i);
+    leyenda.textContent = 'Trabajo ' + (i + 1) + ' de ' + N + ': ' + p.trabajo + '.';
+    if (antes !== -1 && !quieto.matches) montar(i);
+  }
+
+  function tic() {
+    cuadro = 0;
+    if (modo === 'inercia') {
+      pos += vel; vel *= 0.94;
+      if (pos < 0 || pos > tope || Math.abs(vel) < 0.004) { destino = cerca(); modo = 'asentar'; }
+    } else if (modo === 'asentar') {
+      const d = destino - pos;
+      if (Math.abs(d) < 0.001) { pos = destino; vel = 0; modo = 'quieto'; destino = null; }
+      else { vel = d * 0.16; pos += vel; }
+    }
+    pintar();
+    if (modo === 'inercia' || modo === 'asentar') cuadro = requestAnimationFrame(tic);
+  }
+  function andar() { if (!cuadro) cuadro = requestAnimationFrame(tic); }
+
+  function irA(i) {
+    i = Math.max(0, Math.min(tope, i));
+    if (quieto.matches) { pos = i; vel = 0; destino = null; modo = 'quieto'; pintar(); return; }
+    destino = i; modo = 'asentar'; andar();
+  }
+  const mover = n => irA((destino != null ? destino : cerca()) + n);
+
+  /* --- puntero (mouse, touch, lápiz) --- */
+  let toque = null;
+  mesa.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const f = e.target.closest ? e.target.closest('.ficha') : null;
+    toque = { id: e.pointerId, x0: e.clientX, x: e.clientX, t: e.timeStamp, p0: pos, movido: false, ficha: f ? +f.dataset.i : -1, v: 0 };
+    if (!quieto.matches) { modo = 'arrastre'; destino = null; vel = 0; }
+  });
+  mesa.addEventListener('pointermove', e => {
+    if (!toque || e.pointerId !== toque.id) return;
+    const dx = e.clientX - toque.x0;
+    if (!toque.movido) {
+      if (Math.abs(dx) < 6) return;
+      toque.movido = true;
+      mesa.classList.add('arrastrando');
+      try { mesa.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    if (quieto.matches) return;
+    const dt = Math.max(1, e.timeStamp - toque.t);
+    toque.v = toque.v * 0.6 + (-(e.clientX - toque.x) / paso / dt * 16.7) * 0.4;
+    toque.x = e.clientX; toque.t = e.timeStamp;
+    let p = toque.p0 - dx / paso;
+    // pasado el borde, la tira se resiste
+    if (p < 0) p *= 0.35; else if (p > tope) p = tope + (p - tope) * 0.35;
+    pos = p; vel = toque.v;
+    pintar();
+  });
+  function soltar(e) {
+    if (!toque || e.pointerId !== toque.id) return;
+    const t = toque; toque = null;
+    mesa.classList.remove('arrastrando');
+    if (e.type === 'pointercancel') { if (!quieto.matches) irA(cerca()); return; }
+    if (!t.movido) {
+      modo = 'quieto';
+      if (t.ficha === activa) abrir(activa);
+      else if (t.ficha >= 0) irA(t.ficha);
+      return;
+    }
+    const dx = e.clientX - t.x0;
+    if (quieto.matches) { if (Math.abs(dx) > 40) mover(dx < 0 ? 1 : -1); return; }
+    vel = (e.timeStamp - t.t > 90) ? 0 : Math.max(-0.12, Math.min(0.12, t.v));
+    modo = 'inercia';
+    andar();
+  }
+  mesa.addEventListener('pointerup', soltar);
+  mesa.addEventListener('pointercancel', soltar);
+
+  // trackpad: solo el gesto horizontal; el vertical sigue siendo scroll de página
+  let ruedaFin = 0;
+  mesa.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    if (quieto.matches) return;
+    cancelAnimationFrame(cuadro); cuadro = 0; modo = 'quieto'; destino = null;
+    const d = e.deltaX / paso * 0.6;
+    pos = Math.max(-0.2, Math.min(tope + 0.2, pos + d)); vel = Math.max(-0.1, Math.min(0.1, d));
+    pintar();
+    clearTimeout(ruedaFin);
+    ruedaFin = setTimeout(() => irA(cerca()), 90);
+  }, { passive: false });
+
+  /* --- teclado --- */
+  mesa.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    switch (e.key) {
+      case 'ArrowRight': mover(1); break;
+      case 'ArrowLeft': mover(-1); break;
+      case 'Home': irA(0); break;
+      case 'End': irA(tope); break;
+      case 'Enter': abrir(activa); break;
+      case ' ': case 'Spacebar': montar(activa); break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+
+  document.querySelectorAll('#fases li').forEach(li => li.prepend(dibujarPiedra(li.dataset.piedra)));
+  // La pila crece de a una: cada piedra se apoya en la anterior, a su proporción. De abajo hacia arriba.
+  const PILA = [
+    { src: 'piedras/piedra-25-hd.webp', w: 1000, h: 676 },
+    { src: 'piedras/piedra-23-hd.webp', w: 1000, h: 392 },
+    { src: 'piedras/piedra-14-hd.webp', w: 667, h: 1000 }
+  ];
+  // La silueta de cada foto: dónde empieza y termina la piedra en cada columna, y su centro de peso.
+  function silueta(img) {
+    const W = 120, H = Math.max(1, Math.round(W * img.naturalHeight / img.naturalWidth));
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d'); g.drawImage(img, 0, 0, W, H);
+    const d = g.getImageData(0, 0, W, H).data, arriba = [], abajo = [];
+    let sx = 0, n = 0;
+    for (let x = 0; x < W; x++) {
+      arriba[x] = abajo[x] = null;
+      for (let y = 0; y < H; y++) if (d[(y * W + x) * 4 + 3] > 140) {
+        if (arriba[x] === null) arriba[x] = y / H;
+        abajo[x] = (y + 1) / H; sx += x; n++;
+      }
+    }
+    return { W, arriba, abajo, cx: n ? (sx / n + .5) / W : .5 };
+  }
+  // Una piedra suelta descansa sobre el lado que deja su centro de peso más bajo.
+  // Se prueba cada giro sobre la silueta chica y se dibuja la foto entera ya girada.
+  const acostadas = new Map();
+  function acostada(src) {
+    if (acostadas.has(src)) return acostadas.get(src);
+    const hecho = new Promise((ok, mal) => {
+      const foto = new Image();
+      foto.onload = () => {
+        const N = 120, h0 = Math.max(1, Math.round(N * foto.naturalHeight / foto.naturalWidth));
+        const c = document.createElement('canvas'); c.width = N; c.height = h0;
+        const g = c.getContext('2d'); g.drawImage(foto, 0, 0, N, h0);
+        const d = g.getImageData(0, 0, N, h0).data, pts = [];
+        let mx = 0, my = 0;
+        for (let y = 0; y < h0; y++) for (let x = 0; x < N; x++) if (d[(y * N + x) * 4 + 3] > 140) { pts.push(x, y); mx += x; my += y; }
+        const n = pts.length / 2;
+        if (!n) return ok(src);
+        mx /= n; my /= n;
+        let mejor = 0, menor = Infinity;
+        // Hasta un cuarto de vuelta: más que eso deja la luz de la foto viniendo de abajo.
+        for (let grados = -100; grados <= 100; grados += 2) {
+          const a = grados * Math.PI / 180, co = Math.cos(a), si = Math.sin(a);
+          let piso = -Infinity;
+          for (let i = 0; i < pts.length; i += 2) piso = Math.max(piso, (pts[i] - mx) * si + (pts[i + 1] - my) * co);
+          const nota = piso + Math.abs(grados) * .03;   // girar cuesta: se gira solo si asienta bastante mejor
+          if (nota < menor) { menor = nota; mejor = a; }
+        }
+        // La foto entera, girada, recortada a la piedra.
+        const W = foto.naturalWidth, H = foto.naturalHeight, D = Math.ceil(Math.hypot(W, H));
+        const t = document.createElement('canvas'); t.width = t.height = D;
+        const tg = t.getContext('2d');
+        tg.translate(D / 2, D / 2); tg.rotate(mejor); tg.drawImage(foto, -W / 2, -H / 2);
+        const td = tg.getImageData(0, 0, D, D).data;
+        let x0 = D, y0 = D, x1 = 0, y1 = 0;
+        for (let y = 0; y < D; y += 2) for (let x = 0; x < D; x += 2) if (td[(y * D + x) * 4 + 3] > 10) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+        const r = document.createElement('canvas'); r.width = x1 - x0 + 2; r.height = y1 - y0 + 2;
+        r.getContext('2d').drawImage(t, -x0, -y0);
+        ok(r.toDataURL('image/webp', .92));
+      };
+      foto.onerror = mal;
+      foto.src = src;
+    });
+    acostadas.set(src, hecho);
+    return hecho;
+  }
+  // Cada piedra va con su centro de peso sobre el punto más alto de la de abajo, y baja hasta tocarla.
+  function apilar(el) {
+    const imgs = [...el.querySelectorAll('.pd')];
+    if (!imgs.length || imgs.some(i => !i._s)) return;
+    const base = el.clientWidth, puestas = [];
+    imgs.forEach((img, k) => {
+      const s = img._s, w = base * +img.style.getPropertyValue('--w'), h = w * img.naturalHeight / img.naturalWidth;
+      let x = 0, y = 0;
+      if (k) {
+        const abajo = puestas[k - 1], sa = abajo.s;
+        let cima = 0, mejor = Infinity;
+        sa.arriba.forEach((a, c) => { if (a !== null && a < mejor) { mejor = a; cima = c; } });
+        x = abajo.x + (cima + .5) / sa.W * abajo.w - s.cx * w;
+        y = -Infinity;
+        for (let c = 0; c < s.W; c++) {
+          if (s.abajo[c] === null) continue;
+          const X = x + (c + .5) / s.W * w, pie = (1 - s.abajo[c]) * h;
+          for (const q of puestas) {
+            const lc = Math.floor((X - q.x) / q.w * q.s.W);
+            if (lc < 0 || lc >= q.s.W || q.s.arriba[lc] === null) continue;
+            y = Math.max(y, q.y + (1 - q.s.arriba[lc]) * q.h - pie);
+          }
+        }
+        if (y === -Infinity) y = abajo.y + abajo.h;
+        // Asentada: se hunde un poco en la de abajo, como una piedra que encontró su lugar.
+        y -= Math.min(abajo.h, h) * .09;
+      }
+      puestas.push({ s, x, y, w, h });
+    });
+    const izq = Math.min(0, ...puestas.map(q => q.x));
+    puestas.forEach((q, k) => { imgs[k].style.left = (q.x - izq) + 'px'; imgs[k].style.bottom = q.y + 'px'; });
+    el.style.setProperty('--alto-pila', Math.ceil(Math.max(...puestas.map(q => q.y + q.h))) + 'px');
+  }
+  const pilas = [...document.querySelectorAll('.pila')];
+  pilas.forEach(el => {
+    const anchos = [1, .8, .52];
+    for (let k = 0; k < +el.dataset.pila; k++) {
+      const f = PILA[k], img = document.createElement('img');
+      img.className = 'pd'; img.alt = ''; img.draggable = false;
+      img.style.setProperty('--w', anchos[k]);
+      el.appendChild(img);
+      acostada(f.src).then(src => { img.src = src; return img.decode(); }).catch(() => {}).then(() => { if (img.naturalWidth) { img._s = silueta(img); apilar(el); } });
+    }
+  });
+  window.addEventListener('resize', () => pilas.forEach(apilar));
+
+
+  // Cada grupo de pilas cae cuando entra en pantalla; dentro del grupo, una piedra después de la otra.
+  if (!quieto.matches && 'IntersectionObserver' in window) {
+    const grupos = [document.querySelector('.crecen')];
+    const ver = new IntersectionObserver(entradas => entradas.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('cae'); ver.unobserve(e.target);
+    }), { threshold: .35 });
+    grupos.forEach(g => {
+      g.querySelectorAll('.pd').forEach((img, n) => img.style.setProperty('--retraso', (n * .12).toFixed(2) + 's'));
+      g.classList.add('por-caer'); ver.observe(g);
+    });
+  }
+
+  window.addEventListener('resize', medir);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir);
+
+  /* ================= el lecho: las piedras ruedan, chocan y caen ================= */
+  // Piedras sobre un piso. En Trabajos, tocar una elige su trabajo y tocar la elegida la tira;
+  // en el cierre (op.suelta) no hay elegida: tocar cualquiera la tira.
+  function crearLecho(lecho, claves, op) {
+  const N = claves.length;
+  const rng = seed => () => {
+    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+  const PUNTOS = 72, CAJA = 2.5;
+  const recorte = rel => 'polygon(' + rel.map(q => (50 + q[0] / CAJA * 100).toFixed(2) + '% ' + (50 + q[1] / CAJA * 100).toFixed(2) + '%').join(',') + ')';
+  function ovalo(ax, ay, n) {
+    const pts = [];
+    for (let i = 0; i < PUNTOS; i++) {
+      const f = i / PUNTOS * Math.PI * 2, c = Math.cos(f), d = Math.sin(f);
+      pts.push([ax * Math.sign(c) * Math.pow(Math.abs(c), 2 / n), ay * Math.sign(d) * Math.pow(Math.abs(d), 2 / n)]);
+    }
+    return pts;
+  }
+  function crearRoca(clave, rho) {
+    const foto = FOTOS[clave], mayor = Math.max(foto.w, foto.h), ax = foto.w / mayor, ay = foto.h / mayor;
+    const el = nodo('span', 'roca'), img = document.createElement('img');
+    img.src = foto.src; img.alt = ''; img.draggable = false; img.decoding = 'async';
+    img.style.width = ax * 2 / CAJA * 100 + '%';
+    img.style.height = ay * 2 / CAJA * 100 + '%';
+    el.appendChild(img);
+    const roca = { el, rel: null, ax, ay, casco: null, max: Math.max(foto.tope[0], foto.tope[1]), poner(r) {
+      // Con su contorno facetado (el cierre), choca con sus caras reales y no se gasta.
+      if (roca.casco) { el.style.clipPath = ''; return (roca.rel = roca.casco); }
+      roca.rel = ovalo(ax * .98, ay * .98, 3.4 - 1.4 * r);
+      el.style.clipPath = r > .7 ? recorte(ovalo(ax, ay, 2 + (1 - r) * 10)) : '';
+      return roca.rel;
+    } };
+    roca.poner(rho);
+    return roca;
+  }
+
+  const REPOSO = op.reposo || 96;   // lado mayor de cada piedra quieta; la elegida crece hasta donde su foto se ve nítida
+  const rocas = claves.map((clave, i) => {
+    // Redondez del contorno con que choca: 0 casi rectángulo, 1 elipse. En el cierre, la de cada foto.
+    const azar = rng(1009 * (i + 3)), rho0 = op.redondez ? op.redondez[i] : .1 + azar() * .2, roca = crearRoca(clave, rho0);
+    const btn = nodo('button', 'piedra');
+    btn.type = 'button'; btn.dataset.i = i; btn.tabIndex = -1;
+    if (op.nombres) btn.setAttribute('aria-label', op.nombres[i]); else btn.setAttribute('aria-hidden', 'true');
+    const sombra = nodo('span', 'sombra'), gira = nodo('span', 'gira');
+    gira.appendChild(roca.el);
+    btn.append(sombra, gira);
+    lecho.appendChild(btn);
+    return { i, roca, f: 1, el: btn, gira, sombra, R0: REPOSO / 2, crece: Math.max(1.25, Math.min(1.7, roca.max / REPOSO)),
+      rho0, rho: rho0, rhoDib: -1, rodo: 0, R: 0, pts: [], caja: 0, x: 0, v: 0, th: azar() * 6.28, y: 0, vy: 0, abajo: 0, der: 0, izq: 0, m: 1 };
+  });
+  let elegida = 0, muestrario = quieto.matches;
+  let W = 0, pisoY = 0, esc = 1, andando = false, tPrevio = 0, agarre = null;
+  const GRAV = 2600, RODAR = 1700, FRENO = 1.5, ROCE = 55, AGARRE = 240, REBOTE = .45, VMAX = 2600, METRO = 1000, PULIDO = 5;
+
+  function extremos(p, th) {
+    const c = Math.cos(th), s = Math.sin(th);
+    let ab = 0, de = 0, iz = 0, ar = 0;
+    for (const q of p.pts) {
+      const x = q[0] * c - q[1] * s, y = q[0] * s + q[1] * c;
+      if (y > ab) ab = y; if (x > de) de = x; if (-x > iz) iz = -x; if (-y > ar) ar = -y;
+    }
+    return [ab, de, iz, ar];
+  }
+  function medirRoca(p) { const e = extremos(p, p.th); p.abajo = e[0]; p.der = e[1]; p.izq = e[2]; p.arriba = e[3]; }
+  // En el cierre una piedra se puede apoyar sobre otra: el piso de cada una es la más alta que tiene abajo.
+  const cima = q => q.y + q.abajo + q.arriba;
+  function soporte(p) {
+    let h = 0, sobre = null;
+    if (!op.suelta) return { h, sobre };
+    for (const q of rocas) {
+      if (q === p || (agarre && agarre.p === q && agarre.movido)) continue;
+      if (p.x < q.x - q.izq * .85 || p.x > q.x + q.der * .85) continue;
+      const t = cima(q) - 10;   // se asienta: las caras de arriba de una piedra no son una tabla
+      if (t <= p.y + 6 && t > h) { h = t; sobre = q; }
+    }
+    return { h, sobre };
+  }
+  // Rodar gasta las aristas: la forma se rehace cuando la redondez cambió lo bastante para verse.
+  function pulir(p, forzar) {
+    p.rho = p.rho0 + (1 - p.rho0) * (1 - Math.exp(-(p.rodo / METRO) / PULIDO));
+    if (!forzar && Math.abs(p.rho - p.rhoDib) < .012) return;
+    p.rhoDib = p.rho;
+    p.pts = p.roca.poner(p.rho).map(q => [q[0] * p.R, q[1] * p.R]);
+    medirRoca(p);
+  }
+  function talla(p) {
+    p.R = p.R0 * esc * p.f; p.caja = Math.ceil(p.R * CAJA); p.m = p.R * p.R;
+    p.el.style.width = p.el.style.height = p.caja + 'px';
+    pulir(p, true);
+  }
+  function crecer(dt) {
+    let vivo = false;
+    for (const p of rocas) {
+      const meta = !op.suelta && p.i === elegida ? p.crece : 1;
+      if (Math.abs(meta - p.f) < .004) { if (p.f !== meta) { p.f = meta; talla(p); } continue; }
+      p.f += (meta - p.f) * (1 - Math.exp(-7 * dt)); talla(p); vivo = true;
+    }
+    return vivo;
+  }
+  function acomodar(primera) {
+    const ancho = lecho.clientWidth, previo = W;
+    esc = Math.max(.6, Math.min(1, ancho / 700));
+    W = ancho;
+    let tope = 0;
+    for (const p of rocas) tope = Math.max(tope, p.R0 * esc * p.crece * 2.2);
+    const alto = Math.round(op.suelta ? tope * 2.1 + 30 : tope + 30);
+    lecho.style.setProperty('--alto', alto + 'px');
+    pisoY = alto - 2;
+    for (const p of rocas) talla(p);
+    if (primera || !previo) rocas.forEach((p, i) => { p.x = Math.min(W, 420) * (i + .5) / N; });
+    else for (const p of rocas) p.x *= W / previo;
+  }
+  // En reposo se juntan a la izquierda, con el mismo hueco entre una y otra.
+  function acomodarse(dt) {
+    if (op.suelta || (agarre && agarre.movido)) return false;
+    const hueco = 20 * esc, k = 1 - Math.exp(-3 * dt);
+    let vivo = false, lugar = 0;
+    for (const p of rocas) {
+      const meta = lugar + p.izq;
+      lugar += p.izq + p.der + hueco;
+      if (p.v !== 0 || p.y !== 0 || p.vy !== 0) continue;
+      const falta = meta - p.x;
+      if (Math.abs(falta) < .6) continue;
+      const dx = falta * k;
+      p.x += dx; p.th += dx / p.R; medirRoca(p); vivo = true;
+    }
+    return vivo;
+  }
+  function chocar() {
+    for (let pasada = 0; pasada < 4; pasada++) {
+      const orden = op.suelta ? [...rocas].sort((u, w) => u.x - w.x) : rocas;
+      for (let i = 0; i < N - 1; i++) {
+        const a = orden[i], b = orden[i + 1], d = b.x - a.x, hace = a.der + b.izq + 3;
+        if (d >= hace) continue;
+        if (op.suelta && (a.y >= cima(b) - 8 || b.y >= cima(a) - 8)) continue;   // una arriba de la otra: no se empujan
+        const falta = hace - d;
+        const fa = agarre && agarre.p === a && agarre.movido, fb = agarre && agarre.p === b && agarre.movido;
+        const ma = fa ? 1e9 : a.m, mb = fb ? 1e9 : b.m, ka = fa ? 0 : fb ? 1 : mb / (ma + mb);
+        a.x -= falta * ka; b.x += falta * (1 - ka);
+        const rel = a.v - b.v;
+        if (rel > 0) {
+          const total = ma + mb, pm = ma * a.v + mb * b.v;
+          if (!fa) a.v = (pm - mb * REBOTE * rel) / total;
+          if (!fb) b.v = (pm + ma * REBOTE * rel) / total;
+          if (rel > 90) {
+            const salto = Math.min(rel * .13, 300);
+            if (!fa && a.y === 0) a.vy = salto * (mb / total + .3);
+            if (!fb && b.y === 0) b.vy = salto * (ma / total + .3);
+          }
+        }
+      }
+      for (const p of rocas) {
+        if (p.x - p.izq < 0) { p.x = p.izq; if (p.v < 0) p.v = -p.v * REBOTE; }
+        else if (p.x + p.der > W) { p.x = W - p.der; if (p.v > 0) p.v = -p.v * REBOTE; }
+      }
+    }
+  }
+  function pasoLecho(dt) {
+    let vivo = false;
+    const e = .02;
+    for (const p of rocas) {
+      if (agarre && agarre.p === p && agarre.movido) {
+        const destino = agarre.x0 + (agarre.px - agarre.px0), dx = destino - p.x;
+        p.x = destino;
+        if (op.suelta) {
+          // Levantada: sigue a la mano en las dos direcciones, sin rodar.
+          const y = Math.max(0, Math.min(pisoY - p.abajo - p.arriba, agarre.y0 + (agarre.py - agarre.py0))), dy = y - p.y;
+          p.y = y; p.vy = p.vy * .55 + (dy / dt) * .45; p.dormida = false;
+        } else { p.th += dx / p.R; p.rodo += Math.abs(dx) / esc; }
+        p.v = p.v * .55 + (dx / dt) * .45;
+        if (Math.abs(p.v) > VMAX) p.v = Math.sign(p.v) * VMAX;
+        vivo = true; pulir(p); medirRoca(p);
+        continue;
+      }
+      const apoyo = soporte(p), s0 = apoyo.h;
+      if (p.dormida && p.y > s0 + .5) p.dormida = false;   // le sacaron la de abajo
+      if (p.dormida) { if (Math.abs(p.v) < 30) p.v = 0; else { p.dormida = false; p.calma = 0; } }
+      if (p.dormida && op.facetas && Math.abs(p.w || 0) > .5) p.dormida = false;
+      if (p.dormida) {
+      } else if (op.facetas && p.y <= s0 + .01 && p.vy === 0) {
+        // Facetada en el piso: no rueda; se vuelca de cara en cara y cada golpe le saca fuerza.
+        p.y = s0;
+        const pend = (extremos(p, p.th + e)[0] - extremos(p, p.th - e)[0]) / (2 * e);
+        p.w = (p.w || 0) - (RODAR * pend / p.R) / Math.max(p.abajo, 1) * dt;
+        if (p.v) { p.w += (p.v / Math.max(p.abajo, 1) - p.w) * Math.min(1, 6 * dt); p.v *= Math.exp(-10 * dt); if (Math.abs(p.v) < 5) p.v = 0; }
+        p.w *= Math.exp(-3.2 * dt);
+        const antes = p.abajo, giro = p.w * dt;
+        p.th += giro; medirRoca(p);
+        p.x += giro * antes;
+        if (apoyo.sobre && Math.abs(p.x - apoyo.sobre.x) > (p.x > apoyo.sobre.x ? apoyo.sobre.der : apoyo.sobre.izq) * .8) p.x += Math.sign(p.x - apoyo.sobre.x) * 60 * dt;
+        if (Math.abs(p.w) < .35 && Math.abs(pend) < .06) { p.calma = (p.calma || 0) + dt; if (p.calma > .25) { p.dormida = true; p.w = 0; p.v = 0; } } else { p.calma = 0; vivo = true; }
+      } else if (p.y <= s0 + .01 && p.vy === 0) {
+        p.y = s0;
+        // Apoyada muy corrida sobre otra, se resbala hacia afuera.
+        if (apoyo.sobre && Math.abs(p.x - apoyo.sobre.x) > (p.x > apoyo.sobre.x ? apoyo.sobre.der : apoyo.sobre.izq) * .8) p.v += Math.sign(p.x - apoyo.sobre.x) * 900 * dt;
+        // Una piedra que no es redonda busca apoyarse en su lado más chato.
+        const pend = (extremos(p, p.th + e)[0] - extremos(p, p.th - e)[0]) / (2 * e), ac = -RODAR * pend / p.R;
+        // Parada sobre una punta no se queda: cualquier temblor la vuelca.
+        const g2 = .3, abM = extremos(p, p.th - g2)[0], abP = extremos(p, p.th + g2)[0];
+        if (op.suelta && p.abajo > abM + .5 && p.abajo > abP + .5 && Math.abs(p.v) < 40) p.v += (abP < abM ? 1 : -1) * 120;
+        // Se duerme recién cuando está quieta y bien apoyada.
+        if (Math.abs(p.v) < 30 && (!op.suelta || Math.abs(pend) < .04)) { p.calma = (p.calma || 0) + dt; if (p.calma > .3) { p.dormida = true; p.v = 0; } } else p.calma = 0;
+        p.v += ac * dt;
+        p.v *= Math.exp(-FRENO * dt);
+        const roce = ROCE * dt;
+        // El roce frena el deslizamiento, pero no sostiene una piedra con el peso afuera del apoyo: esa rueda.
+        if (Math.abs(p.v) <= roce * 1.5 + Math.abs(ac) * dt && Math.abs(ac) < (op.suelta ? 25 : AGARRE)) p.v = 0;
+        else p.v -= Math.sign(p.v) * Math.min(roce, Math.abs(p.v));
+        // Trabada contra la pared o contra otra, con el peso afuera: gira sobre su apoyo hasta asentarse.
+        if (op.suelta && Math.abs(ac) >= 25 && Math.abs(p.v) < 20) { p.th -= Math.sign(pend) * Math.min(2.5, Math.abs(ac) / 120) * dt; medirRoca(p); vivo = true; }
+      } else {
+        p.vy -= (op.suelta ? GRAV * 1.35 : GRAV) * dt; p.y += p.vy * dt;   // en el cierre, más pesadas
+        if (op.facetas) { p.th += (p.w || 0) * dt; medirRoca(p); }
+        if (p.y <= s0) { p.y = s0; p.vy = -p.vy * (op.facetas ? .18 : .28); if (Math.abs(p.vy) < 60) p.vy = 0; if (op.facetas) p.w = (p.w || 0) * .5; }
+      }
+      if (Math.abs(p.v) > VMAX) p.v = Math.sign(p.v) * VMAX;
+      if (p.v !== 0) {
+        const dx = p.v * dt;
+        p.x += dx; if (!op.facetas) p.th += dx / p.R;
+        if (p.y === 0) { p.rodo += Math.abs(dx) / esc; pulir(p); }
+        medirRoca(p);
+      }
+      if (p.v !== 0 || p.y > s0 + .01 || p.vy !== 0) vivo = true;
+    }
+    chocar();
+    return vivo;
+  }
+  function ubicar() {
+    for (const p of rocas) {
+      const cy = pisoY - p.abajo - p.y;
+      p.el.style.transform = `translate3d(${(p.x - p.caja / 2).toFixed(1)}px,${(cy - p.caja / 2).toFixed(1)}px,0)`;
+      p.gira.style.transform = `rotate(${p.th.toFixed(3)}rad)`;
+      if (op.suelta) p.el.style.zIndex = agarre && agarre.p === p ? 9 : 2 + Math.round(p.y / 40);
+      const k = 1 / (1 + p.y / 70);
+      p.sombra.style.transform = `translate3d(0,${(p.abajo + p.y - 6).toFixed(1)}px,0) scale(${k.toFixed(2)})`;
+      p.sombra.style.opacity = (.35 + .65 * k).toFixed(2);
+    }
+  }
+  function cuadroLecho(t) {
+    if (muestrario) { andando = false; return; }
+    let dt = (t - tPrevio) / 1000; tPrevio = t;
+    if (!(dt > 0)) dt = 1 / 60;
+    if (dt > 1 / 30) dt = 1 / 30;
+    let vivas = pasoLecho(dt / 2);
+    vivas = pasoLecho(dt / 2) || vivas;
+    vivas = crecer(dt) || vivas;
+    vivas = acomodarse(dt) || vivas;
+    ubicar();
+    if (vivas || agarre) requestAnimationFrame(cuadroLecho); else andando = false;
+  }
+  function despertar() {
+    if (andando || muestrario || document.hidden) return;
+    andando = true; tPrevio = performance.now(); requestAnimationFrame(cuadroLecho);
+  }
+  // El carrusel avisa qué trabajo quedó al frente; la piedra de ese trabajo crece.
+  const marcar = i => {
+    elegida = i;
+    rocas.forEach(p => { if (p.i === i) p.el.setAttribute('aria-current', 'true'); else p.el.removeAttribute('aria-current'); p.el.tabIndex = p.i === i ? 0 : -1; });
+    if (muestrario) for (const p of rocas) { p.f = p.i === elegida ? p.crece : 1; talla(p); }
+    despertar();
+  };
+  function tirar(p) {
+    const dir = Math.random() < .5 ? -1 : 1;
+    p.dormida = false; p.calma = 0;
+    p.v += dir * (800 + Math.random() * 500);
+    p.vy = 260 + Math.random() * 160; p.y = Math.max(p.y, .01);
+    if (op.facetas) p.w = p.v / p.R * .8;
+    despertar();
+  }
+  lecho.addEventListener('pointerdown', ev => {
+    if (muestrario || agarre || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+    const btn = ev.target.closest('.piedra');
+    if (!btn) return;
+    const rect = lecho.getBoundingClientRect(), px = ev.clientX - rect.left, p = rocas[+btn.dataset.i];
+    const py = rect.bottom - ev.clientY;
+    agarre = { id: ev.pointerId, px0: px, px, py0: py, py, movido: false, p, x0: p.x, y0: p.y, izq: rect.left, abajo: rect.bottom };
+    try { lecho.setPointerCapture(ev.pointerId); } catch (_) {}
+    despertar();
+  });
+  lecho.addEventListener('pointermove', ev => {
+    if (!agarre || ev.pointerId !== agarre.id) return;
+    agarre.px = ev.clientX - agarre.izq; agarre.py = agarre.abajo - ev.clientY;
+    if (!agarre.movido && Math.hypot(agarre.px - agarre.px0, op.suelta ? agarre.py - agarre.py0 : 0) > 6) {
+      agarre.movido = true; agarre.px0 = agarre.px; agarre.py0 = agarre.py; agarre.y0 = agarre.p.y; agarre.p.vy = 0;
+      lecho.classList.add('agarrado');
+    }
+  });
+  function soltarPiedra(ev, cancelado) {
+    if (!agarre || ev.pointerId !== agarre.id) return;
+    const a = agarre; agarre = null;
+    lecho.classList.remove('agarrado');
+    try { lecho.releasePointerCapture(ev.pointerId); } catch (_) {}
+    // En el cierre, soltada queda donde está: cae derecho, sin seguir de largo.
+    if (op.suelta && a.movido) { a.p.v *= .1; a.p.vy = Math.min(0, a.p.vy) * .3; }
+    // Tocar una piedra elige su trabajo; tocar la elegida la tira.
+    if (!a.movido && !cancelado) { if (!op.suelta && a.p.i !== elegida) op.elegir(a.p.i); else tirar(a.p); }
+    despertar();
+  }
+  lecho.addEventListener('pointerup', ev => soltarPiedra(ev, false));
+  lecho.addEventListener('pointercancel', ev => soltarPiedra(ev, true));
+  lecho.addEventListener('click', ev => {
+    const btn = ev.target.closest('.piedra');
+    if (!btn) return;
+    const p = rocas[+btn.dataset.i];
+    if (muestrario) { if (!op.suelta) op.elegir(p.i); return; }
+    if (ev.detail !== 0) return;   // los toques ya se resolvieron en pointerup
+    if (op.suelta || p.i === elegida) tirar(p); else op.elegir(p.i);
+  });
+  lecho.addEventListener('keydown', ev => {
+    const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[ev.key];
+    if (!k || op.suelta) return;
+    ev.preventDefault();
+    op.mover(k);
+    requestAnimationFrame(() => rocas[Math.max(0, Math.min(N - 1, elegida + k))].el.focus({ preventScroll: true }));
+  });
+  // Con movimiento reducido las piedras quedan quietas, en fila.
+  function ponerModo(m) {
+    muestrario = m;
+    lecho.classList.toggle('quieto', m);
+    if (m) {
+      agarre = null;
+      for (const p of rocas) {
+        p.v = 0; p.y = 0; p.vy = 0; p.f = p.i === elegida ? p.crece : 1; talla(p);
+        p.el.style.transform = ''; p.gira.style.transform = ''; p.sombra.style.transform = ''; p.sombra.style.opacity = '';
+      }
+    } else { acomodar(false); ubicar(); despertar(); }
+  }
+  if (quieto.addEventListener) quieto.addEventListener('change', () => ponerModo(quieto.matches));
+  let anchoLecho = 0;
+  window.addEventListener('resize', () => {
+    if (lecho.clientWidth === anchoLecho) return;
+    anchoLecho = lecho.clientWidth;
+    acomodar(false);
+    if (!muestrario) { ubicar(); despertar(); }
+  });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) despertar(); });
+  acomodar(true);
+  // Cada piedra arranca apoyada en su lado estable: el giro que deja su centro más bajo,
+  // hasta un cuarto de vuelta para que la luz de la foto siga viniendo de arriba.
+  function estable(p) {
+    let mejor = 0, menor = Infinity;
+    for (let g = -100; g <= 100; g += 2) {
+      const a = g * Math.PI / 180, nota = extremos(p, a)[0] / p.R + Math.abs(g) * .0004;
+      if (nota < menor) { menor = nota; mejor = a; }
+    }
+    p.th = mejor; medirRoca(p);
+  }
+  rocas.forEach(estable);
+  // El contorno facetado de cada foto: la envolvente de la silueta, reducida a pocas caras.
+  function casco(im, roca) {
+    const W = 120, H = Math.max(1, Math.round(W * im.naturalHeight / im.naturalWidth));
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d'); g.drawImage(im, 0, 0, W, H);
+    const d = g.getImageData(0, 0, W, H).data, pts = [];
+    for (let y = 0; y < H; y++) {
+      let a = -1, b = -1;
+      for (let x = 0; x < W; x++) if (d[(y * W + x) * 4 + 3] > 140) { if (a < 0) a = x; b = x; }
+      if (a >= 0) pts.push([a, y], [b + 1, y], [a, y + 1], [b + 1, y + 1]);
+    }
+    pts.sort((u, v) => u[0] - v[0] || u[1] - v[1]);
+    const cruz = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const abajo = [], arriba = [];
+    for (const q of pts) { while (abajo.length > 1 && cruz(abajo[abajo.length - 2], abajo[abajo.length - 1], q) <= 0) abajo.pop(); abajo.push(q); }
+    for (let i = pts.length - 1; i >= 0; i--) { const q = pts[i]; while (arriba.length > 1 && cruz(arriba[arriba.length - 2], arriba[arriba.length - 1], q) <= 0) arriba.pop(); arriba.push(q); }
+    let poli = abajo.slice(0, -1).concat(arriba.slice(0, -1));
+    // Se sacan los vértices que menos aportan hasta quedar con unas diez caras.
+    const area = (a, b, c2) => Math.abs(cruz(a, b, c2)) / 2;
+    while (poli.length > 10) {
+      let menor = Infinity, k = 0;
+      poli.forEach((q, i) => { const t = area(poli[(i + poli.length - 1) % poli.length], q, poli[(i + 1) % poli.length]); if (t < menor) { menor = t; k = i; } });
+      poli.splice(k, 1);
+    }
+    return poli.map(([x, y]) => [(x / W - .5) * 2 * roca.ax, (y / H - .5) * 2 * roca.ay]);
+  }
+  if (op.facetas) rocas.forEach(p => {
+    const im = new Image();
+    im.onload = () => { p.roca.casco = casco(im, p.roca); talla(p); estable(p); ubicar(); };
+    im.src = FOTOS[claves[p.i]].src;
+  });
+  anchoLecho = lecho.clientWidth;
+  ponerModo(muestrario);
+  if (muestrario) return { marcar };
+  if (!op.suelta) { rocas[N - 1].v = 520; rocas[0].v = -200; ubicar(); despertar(); }
+  else {
+    // El cierre: caen de a una, desde arriba, cuando el piso aparece en pantalla.
+    lecho.style.visibility = 'hidden';
+    const ver = new IntersectionObserver(e => {
+      if (!e[0].isIntersecting) return;
+      ver.disconnect();
+      rocas.forEach((p, i) => { p.y = 90 + i * 70; p.vy = 0; p.v = (i - 1) * 60; p.dormida = false; });
+      lecho.style.visibility = '';
+      ubicar(); despertar();
+    }, { threshold: .6 });
+    ver.observe(lecho);
+  }
+  return { marcar };
+  }
+
+  const lechoTrabajos = crearLecho(document.getElementById('lecho'), PIEZAS.map(p => p.piedra), { nombres: PIEZAS.map(p => p.trabajo), elegir: i => irA(i), mover: n => mover(n) });
+  marcarPiedra = lechoTrabajos.marcar;
+  // El cierre: las mismas piedras de las pilas, sueltas sobre su piso, para jugar.
+  [['p25', 0, [320, 216]], ['p23', 1, [300, 118]], ['p14', 2, [167, 250]]].forEach(([clave, k, tope]) => { FOTOS[clave] = { src: PILA[k].src, w: PILA[k].w, h: PILA[k].h, tope }; });
+
+  /* ================= El pie: piedras de verdad para jugar ================= */
+  // Cuerpos rígidos (Matter.js) con el contorno facetado de cada foto: caen, se vuelcan sobre sus caras,
+  // se levantan con la mano, se sueltan donde uno quiere y se apilan.
+  const mesaFin = document.getElementById('mesa-fin');
+  if (mesaFin && window.Matter) {
+    const { Engine, Bodies, Body, Composite, Mouse, MouseConstraint, Events, Vertices, Sleeping, Query } = window.Matter;
+    const motor = Engine.create({ enableSleeping: true, positionIterations: 14, velocityIterations: 10 });
+    motor.gravity.y = 1.3;
+    const anchos = [1.05, .85, .62];
+    const piezasFin = [];
+    let piso = null, izq = null, der = null, corriendo = false, previoFin = 0, quietoDesde = 0;
+    // La envolvente de la silueta, reducida a pocas caras (en fracciones del ancho y alto de la foto).
+    function contorno(im) {
+      const W = 140, H = Math.max(1, Math.round(W * im.naturalHeight / im.naturalWidth));
+      const c = document.createElement('canvas'); c.width = W; c.height = H;
+      const g = c.getContext('2d'); g.drawImage(im, 0, 0, W, H);
+      const d = g.getImageData(0, 0, W, H).data, pts = [];
+      for (let y = 0; y < H; y++) {
+        let a = -1, b = -1;
+        for (let x = 0; x < W; x++) if (d[(y * W + x) * 4 + 3] > 140) { if (a < 0) a = x; b = x; }
+        if (a >= 0) pts.push([a, y], [b + 1, y], [a, y + 1], [b + 1, y + 1]);
+      }
+      pts.sort((u, v) => u[0] - v[0] || u[1] - v[1]);
+      const cruz = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+      const lo = [], hi = [];
+      for (const q of pts) { while (lo.length > 1 && cruz(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+      for (let i = pts.length - 1; i >= 0; i--) { const q = pts[i]; while (hi.length > 1 && cruz(hi[hi.length - 2], hi[hi.length - 1], q) <= 0) hi.pop(); hi.push(q); }
+      let poli = lo.slice(0, -1).concat(hi.slice(0, -1));
+      while (poli.length > 12) {
+        let menor = Infinity, k = 0;
+        poli.forEach((q, i) => { const t = Math.abs(cruz(poli[(i + poli.length - 1) % poli.length], q, poli[(i + 1) % poli.length])); if (t < menor) { menor = t; k = i; } });
+        poli.splice(k, 1);
+      }
+      return poli.map(([x, y]) => [x / W, y / H]);
+    }
+    const cargar = src => new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
+    function bordes() {
+      const W = mesaFin.clientWidth, H = mesaFin.clientHeight;
+      const nuevos = [Bodies.rectangle(W / 2, H + 40, W * 4, 80, { isStatic: true, friction: 1 }),
+        Bodies.rectangle(-40, H / 2 - 600, 80, H + 1600, { isStatic: true, friction: .2 }),
+        Bodies.rectangle(W + 40, H / 2 - 600, 80, H + 1600, { isStatic: true, friction: .2 })];
+      if (piso) Composite.remove(motor.world, [piso, izq, der]);
+      [piso, izq, der] = nuevos;
+      Composite.add(motor.world, nuevos);
+    }
+    function pintarFin() {
+      for (const p of piezasFin) {
+        const b = p.cuerpo;
+        p.el.style.transform = `translate(${b.position.x.toFixed(1)}px,${b.position.y.toFixed(1)}px) rotate(${b.angle.toFixed(4)}rad) translate(${(-p.c.x).toFixed(1)}px,${(-p.c.y).toFixed(1)}px)`;
+      }
+    }
+    function pasoFin(t) {
+      const dt = 1000 / 120;
+      let falta = Math.min(100, t - previoFin); previoFin = t;
+      while (falta > 0) { Engine.update(motor, dt); falta -= dt; }
+      pintarFin();
+      const quietas = piezasFin.every(p => p.cuerpo.isSleeping) && !agarreFin.body;
+      if (!quietas) quietoDesde = t;
+      if (t - quietoDesde > 800) { corriendo = false; return; }
+      requestAnimationFrame(pasoFin);
+    }
+    function correr() { if (corriendo) return; corriendo = true; previoFin = quietoDesde = performance.now(); requestAnimationFrame(pasoFin); }
+    const raton = Mouse.create(mesaFin);
+    ['wheel', 'mousewheel', 'DOMMouseScroll'].forEach(n => mesaFin.removeEventListener(n, raton.mousewheel));
+    const agarreFin = MouseConstraint.create(motor, { mouse: raton, constraint: { stiffness: .18, damping: .12, angularStiffness: 0 } });
+    Composite.add(motor.world, agarreFin);
+    // Tocar una piedra sin arrastrarla la hace saltar.
+    let toque = null;
+    Events.on(agarreFin, 'mousedown', () => {
+      const cuerpos = piezasFin.map(p => p.cuerpo), en = Query.point(cuerpos, raton.position)[0];
+      toque = en ? { cuerpo: en, x: raton.position.x, y: raton.position.y, t: performance.now() } : null;
+      piezasFin.forEach(p => Sleeping.set(p.cuerpo, false));
+      mesaFin.classList.add('agarrando');
+      correr();
+    });
+    Events.on(agarreFin, 'mouseup', () => {
+      mesaFin.classList.remove('agarrando');
+      if (toque && performance.now() - toque.t < 260 && Math.hypot(raton.position.x - toque.x, raton.position.y - toque.y) < 6) {
+        Body.setVelocity(toque.cuerpo, { x: (Math.random() - .5) * 3, y: -7 - Math.random() * 2 });
+        Body.setAngularVelocity(toque.cuerpo, (Math.random() - .5) * .18);
+      }
+      toque = null;
+      correr();
+    });
+    Promise.all(PILA.map(f => cargar(f.src))).then(ims => {
+      if (ims.some(i => !i)) return;
+      bordes();
+      const W = mesaFin.clientWidth, H = mesaFin.clientHeight, base = Math.max(120, Math.min(230, W * .3));
+      ims.forEach((im, k) => {
+        const w = base * anchos[k], h = w * im.naturalHeight / im.naturalWidth;
+        const casco = contorno(im).map(([u, v]) => ({ x: u * w, y: v * h }));
+        const c = Vertices.centre(casco);
+        const cuerpo = Bodies.fromVertices(0, 0, [casco], { friction: 1, frictionStatic: 4, frictionAir: .03, restitution: 0, density: .0025, slop: .02 });
+        const el = document.createElement('img');
+        el.src = im.src; el.alt = ''; el.draggable = false; el.decoding = 'async';
+        el.style.width = w + 'px'; el.style.height = h + 'px'; el.style.visibility = 'hidden';
+        mesaFin.appendChild(el);
+        piezasFin.push({ cuerpo, el, c, w, h });
+      });
+      // Arrancan apiladas, de la más ancha a la más chica: cada una baja suave sobre la anterior.
+      const x0 = base * .8;
+      function poner(k, encima) {
+        const p = piezasFin[k], b = p.cuerpo, alto = b.bounds.max.y - b.bounds.min.y;
+        Body.setPosition(b, { x: x0, y: encima - alto / 2 - (quieto.matches ? 1 : 50) });
+        Body.setAngle(b, 0);
+        Composite.add(motor.world, b);
+        p.el.style.visibility = '';
+        pintarFin(); correr();
+        if (k + 1 < piezasFin.length) setTimeout(() => poner(k + 1, b.bounds.min.y + 3), quieto.matches ? 0 : 650);
+      }
+      const ver = new IntersectionObserver(e => {
+        if (!e[0].isIntersecting) return;
+        ver.disconnect();
+        poner(0, H);
+      }, { threshold: .5 });
+      ver.observe(mesaFin);
+      let anchoMesa = W;
+      window.addEventListener('resize', () => { if (mesaFin.clientWidth !== anchoMesa) { anchoMesa = mesaFin.clientWidth; bordes(); correr(); } });
+    });
+  }
+
+  /* ================= El formulario ================= */
+  // Sin servidor propio todavía: arma el email con lo escrito y abre el correo de quien escribe.
+  const formulario = document.getElementById('contacto');
+  if (formulario) {
+    const MAIL = '';   // [mail] del estudio
+    const quien = new URLSearchParams(location.search).get('para');
+    if (quien) document.getElementById('f-org').value = limpiar(quien);
+    formulario.addEventListener('submit', ev => {
+      ev.preventDefault();
+      const campos = [...formulario.elements].filter(c => c.required);
+      const falta = campos.find(c => !c.value.trim() || !c.checkValidity());
+      if (falta) { falta.focus(); falta.reportValidity(); return; }
+      const d = Object.fromEntries(new FormData(formulario));
+      const cuerpo = `${d.mensaje}\n\n${d.nombre}${d.organizacion ? ', ' + d.organizacion : ''}\n${d.email}${d.telefono ? ' · ' + d.telefono : ''}`;
+      location.href = `mailto:${MAIL}?subject=${encodeURIComponent('Consulta desde el sitio')}&body=${encodeURIComponent(cuerpo)}`;
+      const listo = document.getElementById('f-listo');
+      listo.hidden = false;
+      listo.textContent = 'Se abrió tu correo con el mensaje listo para mandar.';
+    });
+  }
+
+  /* ================= Arranque ================= */
+
+  const consulta = new URLSearchParams(window.location.search);
+  escribirFrase(consulta.get('para'));
+  PIEZAS.forEach((p, i) => montar(i));
+  medir();
+})();
+</script>
+</body>
+</html>

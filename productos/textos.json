@@ -1,0 +1,157 @@
+{
+ "_comun": {
+  "incluido": [
+   [
+    "Nosotros lo hacemos andar.",
+    "Alojamos, vigilamos y respaldamos el servicio todos los días. Copia continua en un segundo proveedor, copia completa cada noche y una restauración de prueba cada mes."
+   ],
+   [
+    "Mejora continua.",
+    "Cada novedad del producto llega a tu servicio apenas sale, incluida en el abono. Las pantallas se actualizan solas en cada teléfono y en cada computadora."
+   ],
+   [
+    "Un equipo del otro lado.",
+    "Las personas que construyen {nombre} son las que te atienden. Soporte por el canal que elijas y una reunión periódica para revisar cómo viene el servicio y qué conviene sumar."
+   ]
+  ],
+  "marcha": [
+   [
+    "Relevamos.",
+    "Conocemos tu operación y armamos con vos el alcance y la fecha de arranque."
+   ],
+   [
+    "Configuramos.",
+    "Cargamos tu marca, tu dominio y tus datos, y te lo mostramos funcionando."
+   ],
+   [
+    "Capacitamos.",
+    "Formamos a quienes administran y a quienes operan en la calle o en el mostrador."
+   ],
+   [
+    "Acompañamos.",
+    "Seguimos de cerca las primeras semanas y ajustamos con vos."
+   ],
+   [
+    "Medimos.",
+    "Cada mes te mandamos un resumen de uso."
+   ]
+  ],
+  "marca": [
+   "Con tu marca, en tu dominio.",
+   "Tu nombre, tu logo y tus colores. Los cambiás desde el panel y valen en el acto."
+  ],
+  "datos": "Queda separada de las de los demás clientes. La información es tuya, la descargás completa cuando la necesitás y definís cuánto tiempo se guarda."
+ },
+ "quadra": {
+  "frase": "cobra el estacionamiento de tu ciudad.",
+  "entrada": "Cada cuadra, cada patente y cada pago en un solo sistema, con tu marca. Lo recaudado entra directo a tu cuenta.",
+  "otro": "El estacionamiento en la calle, cobrado y controlado desde el teléfono.",
+  "reciben": [
+   [
+    "Lo recaudado, en tu cuenta.",
+    "Los conductores pagan con Mercado Pago y cobrás en el momento. Cada estacionamiento se cobra una vez y deja su comprobante."
+   ],
+   [
+    "Una app para conductores, con tu marca.",
+    "Ubica el auto en la cuadra, muestra la tarifa y el horario de ese lugar, cuenta el tiempo y avisa antes del corte. Quien está de paso paga escaneando el QR del cartel, desde el navegador."
+   ],
+   [
+    "Control en la calle.",
+    "Tus inspectores tipean la patente y saben en el acto si pagó. Con poca señal, el control se guarda y se verifica al volver."
+   ],
+   [
+    "Las reglas, en tus manos.",
+    "Zonas, tarifas, horarios y tolerancia se cambian desde el panel y valen desde el próximo estacionamiento."
+   ],
+   [
+    "El día, en números.",
+    "Al abrir el panel: autos estacionados ahora, lo recaudado, las cargas, los controles impagos, los autos por hora y las cuadras más usadas."
+   ],
+   [
+    "Tu ciudad, en el mapa.",
+    "Lo armamos con tus zonas y tus calles."
+   ]
+  ],
+  "sigue": [
+   "Arrancás con el centro y sumás barrios desde el panel.",
+   "Cuando lo necesites, se suman actas digitales conectadas al juzgado de faltas, comercios de carga, estacionar por WhatsApp, liquidación a cooperativas y entrada con CiDi para tu equipo."
+  ],
+  "datos_extra": "Patentes, ubicaciones y movimientos quedan en esa base, y cada conductor recupera su cuenta con su email."
+ },
+ "toka": {
+  "frase": "ordena la atención en cada una de tus sedes.",
+  "entrada": "Turno desde el QR, llamado en la pantalla y en el teléfono, y cada atención medida. Con tu marca.",
+  "otro": "La atención al público, ordenada y medida, en cada sede.",
+  "reciben": [
+   [
+    "Turno con un QR.",
+    "Quien llega escanea el QR del local o toca la tablet de la entrada y tiene su número en segundos, con el lugar en la fila y la espera estimada."
+   ],
+   [
+    "El llamado, en la pantalla y en el teléfono.",
+    "Cualquier TV con navegador pasa a ser la pantalla del local, y el llamado aparece en el acto y llega como aviso al teléfono de la persona."
+   ],
+   [
+    "El puesto de atención.",
+    "Cada puesto llama, rellama, deriva y cierra la atención con un toque. El historial del día queda en el puesto."
+   ],
+   [
+    "Tu atención, a tu medida.",
+    "Los tipos de atención y los puestos de cada sede se configuran desde el panel y valen en el acto."
+   ],
+   [
+    "Cómo viene el día.",
+    "Espera media, espera por hora del día y resultado de cada llamado, por puesto."
+   ],
+   [
+    "Todas tus sedes, un solo panel.",
+    "Cada sede tiene su dirección, su fila y su configuración, y vos las ves todas juntas."
+   ]
+  ],
+  "sigue": [
+   "Arrancás con una sede y sumás las demás cuando quieras.",
+   "Cuando lo necesites, se suman pantallas y tótems provistos por nosotros, entrada con CiDi para tu equipo y reportes a medida."
+  ],
+  "datos_extra": "Cada turno funciona con un código: tu base guarda la operación y cada persona se queda con sus datos."
+ },
+ "bondix": {
+  "frase": "es la app de transporte de tu ciudad.",
+  "entrada": "Todas las líneas, todos los modos y la tarjeta, con el nombre de tu ciudad. La red se mantiene al día con vos.",
+  "otro": "La app de transporte de la ciudad, con todas sus líneas y sus modos.",
+  "reciben": [
+   [
+    "Paradas cercanas.",
+    "Apenas se abre, muestra las líneas que pasan cerca, hacia dónde van y en cuántos minutos sale la próxima. A cualquier hora del día."
+   ],
+   [
+    "Viajes de punta a punta.",
+    "Cuánto se camina, qué línea tomar, dónde subir, dónde bajar y a qué hora se llega."
+   ],
+   [
+    "Todos los modos de la ciudad.",
+    "Colectivo, trolebús, tren, bicis públicas, taxi y remís, cada uno con lo que la ciudad tiene publicado."
+   ],
+   [
+    "Anda con poca señal.",
+    "Después de la primera visita, horarios, viajes y mapa siguen disponibles en el teléfono, también fuera de señal."
+   ],
+   [
+    "La tarjeta de la ciudad.",
+    "Boleto vigente y dónde cargar, en la misma app."
+   ],
+   [
+    "La red, siempre al día.",
+    "Cargamos los datos de tu red, los validamos y guardamos cada versión. Te avisamos cuando conviene renovarlos."
+   ],
+   [
+    "Tu panel.",
+    "La configuración de la app se cambia ahí y vale en el acto."
+   ]
+  ],
+  "sigue": [
+   "Arrancás con el colectivo y sumás cada modo que tenga la ciudad.",
+   "Cuando haya una fuente oficial, se suman las llegadas en vivo desde el GPS de la flota y el saldo de la tarjeta."
+  ],
+  "datos_extra": "La ubicación de cada pasajero se usa en su propio teléfono."
+ }
+}

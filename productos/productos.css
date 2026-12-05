@@ -1,0 +1,82 @@
+:root { --negro: #111111; --blanco: #ffffff; --verde: #0b4f3a; --gutter: clamp(16px, 4vw, 48px); --sans: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--sans); font-size: 1.0625rem; line-height: 1.45; background: var(--negro); color: var(--blanco); overflow-x: hidden; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+a { color: inherit; }
+.cabecera { padding: 1.1rem var(--gutter); }
+.marca { font-weight: 600; font-size: 1.25rem; letter-spacing: -.01em; text-decoration: none; }
+
+/* La portada del producto: la frase y la pantalla andando */
+.hero { display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: center; padding: clamp(2rem, 5vw, 4rem) var(--gutter) clamp(3.5rem, 8vw, 7rem); }
+@media (min-width: 960px) { .hero { grid-template-columns: 1.15fr 1fr; } }
+.piedra { display: block; width: auto; height: clamp(72px, 9vw, 120px); margin-bottom: clamp(1rem, 2vw, 1.75rem); }
+.hero h1 { margin: 0; max-width: 15ch; font-size: clamp(2.4rem, 6vw, 5.4rem); line-height: .98; letter-spacing: -.045em; font-weight: 600; text-wrap: balance; }
+.entrada { margin: clamp(1.25rem, 2.5vw, 2rem) 0 0; max-width: 30ch; font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.2; letter-spacing: -.02em; font-weight: 400; }
+.pantalla { background: var(--blanco); color: var(--negro); border-radius: 22px; padding: 10px; max-width: 520px; width: 100%; justify-self: center; box-shadow: 0 30px 60px -30px rgb(0 0 0 / .7); }
+.escena { border-radius: 14px; overflow: hidden; aspect-ratio: 358 / 340; display: grid; align-content: start; }
+.escena .ss-cursor { display: none !important; }
+
+/* Bandas */
+.banda { padding: clamp(3.5rem, 9vw, 8rem) var(--gutter); }
+.banda h2 { margin: 0 0 clamp(2rem, 5vw, 4rem); max-width: 16ch; font-size: clamp(2.4rem, 7vw, 6rem); line-height: .96; letter-spacing: -.045em; font-weight: 600; text-wrap: balance; }
+.blanca { background: var(--blanco); color: var(--negro); }
+
+h3 { margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.02; letter-spacing: -.035em; font-weight: 600; text-wrap: balance; }
+li p { margin: .7em 0 0; font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.35; font-weight: 400; max-width: 34ch; }
+
+/* Lo que recibís: una cosa por renglón, la frase grande y el detalle al lado */
+.tejas { list-style: none; margin: 0; padding: 0; }
+.tejas li { display: grid; gap: .6rem clamp(2rem, 6vw, 6rem); padding: clamp(1.5rem, 3vw, 2.5rem) 0; border-top: 2px solid var(--negro); align-items: baseline; }
+.tejas li:last-child { border-bottom: 2px solid var(--negro); }
+.tejas h3 { font-size: clamp(1.9rem, 4vw, 3.4rem); line-height: 1; letter-spacing: -.045em; }
+.tejas p { margin: 0; font-size: clamp(1.15rem, 1.6vw, 1.45rem); line-height: 1.3; max-width: 36ch; }
+@media (min-width: 900px) { .tejas li { grid-template-columns: 1.2fr 1fr; } }
+
+/* Incluido: dos columnas sobre blanco */
+.incluido { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 5vw, 5rem); }
+@media (min-width: 760px) { .incluido { grid-template-columns: 1fr 1fr; } }
+
+/* Puesta en marcha: una fase al lado de la otra */
+.marcha { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem); grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.marcha h3 { font-size: clamp(1.4rem, 2vw, 1.9rem); }
+
+/* Los otros productos */
+.otros { display: grid; grid-template-columns: 1fr 1fr; }
+.otros { background: var(--blanco); color: var(--negro); padding: 0 var(--gutter); column-gap: clamp(2rem, 5vw, 5rem); }
+.otros a { display: grid; align-content: end; gap: .4rem; padding: clamp(28px, 4vw, 56px) 0; text-decoration: none; }
+.otros img { height: clamp(56px, 6vw, 84px); width: auto; margin-bottom: .6rem; }
+.otros b { font-size: clamp(2rem, 4.6vw, 4rem); line-height: 1; letter-spacing: -.045em; font-weight: 600; }
+.otros span { font-size: clamp(1.1rem, 1.8vw, 1.5rem); line-height: 1.2; max-width: 26ch; }
+.otros a:hover b { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; }
+@media (max-width: 600px) { .otros { grid-template-columns: 1fr; } }
+
+/* Cierre */
+.cierre { padding: clamp(3.5rem, 9vw, 8rem) var(--gutter) clamp(2.5rem, 5vw, 4rem); }
+.cierre h2 { margin: 0 0 .2em; font-size: clamp(2.6rem, 8.5vw, 7rem); line-height: .98; letter-spacing: -.045em; font-weight: 600; }
+.cierre .mail { margin: 0; font-size: clamp(2.6rem, 8.5vw, 7rem); line-height: .98; letter-spacing: -.045em; }
+.cierre .mail a { text-decoration-thickness: .05em; text-underline-offset: .12em; }
+.cierre .linea { margin: clamp(2rem, 5vw, 4rem) 0 0; font-size: clamp(1.1rem, 1.8vw, 1.5rem); }
+
+/* Todas sus pantallas: los teléfonos en fila, lo grande debajo */
+.versiones { padding-top: 0; }
+.versiones-cab { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.versiones-cab h2 { margin: 0; }
+.modo { display: inline-flex; padding: 4px; gap: 4px; border-radius: 999px; background: rgb(255 255 255 / .1); }
+.modo button { font: inherit; font-size: 1rem; font-weight: 600; color: inherit; background: none; border: 0; border-radius: 999px; padding: .55rem 1.1rem; cursor: pointer; }
+.modo button[aria-pressed="true"] { background: var(--blanco); color: var(--negro); }
+.telefonos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: clamp(1.5rem, 2.5vw, 2.25rem) clamp(1rem, 2vw, 1.75rem); }
+@media (max-width: 600px) { .telefonos { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; } }
+.telefonos figure { scroll-snap-align: start; }
+.grandes { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); margin-top: clamp(2rem, 4vw, 3.5rem); }
+@media (min-width: 900px) { .grandes { grid-template-columns: 1fr 1fr; } .grandes .pantalla-tv, .grandes figure:only-child, .grandes .ancha { grid-column: 1 / -1; } }
+.versiones figure { margin: 0; }
+.versiones img { display: block; width: 100%; height: auto; border-radius: 22px; box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 30px 60px -30px rgb(0 0 0 / .8); background: #222; }
+.pantalla-telefono img { aspect-ratio: 390 / 844; border-radius: 28px; }
+.pantalla-escritorio img { border-radius: 14px; }
+.pantalla-tv img { border-radius: 10px; }
+.versiones figcaption { margin-top: .8rem; font-size: clamp(1.05rem, 1.4vw, 1.25rem); font-weight: 600; letter-spacing: -.02em; }
+
+/* Portada con la pantalla real del producto, en un teléfono */
+.portada-telefono { justify-self: center; width: min(100%, 250px); }
+.portada-telefono img { display: block; width: 100%; height: auto; border-radius: 34px; box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 40px 80px -30px rgb(0 0 0 / .9); }
