@@ -1456,6 +1456,8 @@ Error generating stack: `+s.message+`
     ['wheel', 'mousewheel', 'DOMMouseScroll'].forEach(n => mesaFin.removeEventListener(n, raton.mousewheel));
     const agarreFin = MouseConstraint.create(motor, { mouse: raton, constraint: { stiffness: .18, damping: .12, angularStiffness: 0 } });
     Composite.add(motor.world, agarreFin);
+    // Matter procesa el ratón dentro de Engine.update: con el motor parado (piedras quietas) nunca ve el clic.
+    ['mousedown', 'touchstart'].forEach(n => mesaFin.addEventListener(n, () => { piezasFin.forEach(p => Sleeping.set(p.cuerpo, false)); correr(); }, { capture: true, passive: true }));
     // Tocar una piedra sin arrastrarla la hace saltar.
     let toque = null;
     Events.on(agarreFin, 'mousedown', () => {
