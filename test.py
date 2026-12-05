@@ -74,6 +74,13 @@ class Sitio(unittest.TestCase):
             self.assertEqual(incluido.count('La información'), 0, slug)
             self.assertIn('Es tuya: la descargás completa cuando quieras', incluido)
 
+    def test_70_bondix_no_repite_la_pantalla_de_arriba(self):
+        pagina = leer('productos/bondix.html')
+        arriba = re.search(r'<div class="portada-telefono"><img src="([^"]+)"', pagina).group(1)
+        versiones = pagina.split('id="t-pantallas"')[1].split('</section>')[0]
+        self.assertNotIn(arriba, versiones)
+        self.assertEqual(re.findall(r'<figcaption>([^<]+)', versiones), ['Viaje', 'Panel'])
+
 
 if __name__ == '__main__':
     unittest.main()

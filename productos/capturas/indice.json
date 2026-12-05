@@ -50,11 +50,6 @@
   ],
   "bondix": [
     {
-      "archivo": "bondix/inicio-claro.webp",
-      "superficie": "Cerca tuyo",
-      "formato": "telefono"
-    },
-    {
       "archivo": "bondix/viaje-claro.webp",
       "superficie": "Viaje",
       "formato": "telefono"
