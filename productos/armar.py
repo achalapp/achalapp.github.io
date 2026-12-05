@@ -63,20 +63,10 @@ def leer(slug):
     return dict(nombre=n, titulo=t['titulo'], descripcion=t['descripcion'], frase=t['frase'], entrada=t['entrada'], reciben=t['reciben'], 
                 incluido=incluido, marcha=c['marcha'], otros=otros)
 
-# Las pantallas que se muestran: una de demo por cada versión del producto. Las demás capturas quedan fuera.
-DEMO = {
-    'quadra': ['App del conductor', 'Pago por QR', 'Inspector', 'Panel'],
-    'toka':   ['Turno en el teléfono', 'Tablet de la entrada', 'Puesto de atención', 'Pantalla del local', 'Panel'],
-    'bondix': ['Cerca tuyo', 'Viaje', 'Panel'],
-    'reclamapp': ['Reclamar', 'Seguimiento', 'Bandeja', 'Panel'],
-}
-
 def pantallas(slug):
-    # Cada versión del producto, en su pantalla clara.
+    # Cada versión del producto: las pantallas de capturas/indice.json, en su orden.
     e = html.escape
-    claras = [c for c in CAPTURAS.get(slug, []) if c['modo'] == 'claro' and c['superficie'] in DEMO[slug]]
-    faltan = set(DEMO[slug]) - {c['superficie'] for c in claras}
-    if faltan: raise SystemExit(f'{slug}: faltan capturas de {sorted(faltan)}')
+    claras = CAPTURAS[slug]
     def figura(c):
         w, h = seo.medidas(aqui / 'capturas' / c['archivo'])
         return (f'      <figure class="pantalla-{c["formato"]}"><img src="capturas/{c["archivo"]}" alt="{e(NOMBRES[slug])}: {e(c["superficie"])}" width="{w}" height="{h}" loading="lazy" decoding="async"><figcaption>{e(c["superficie"])}</figcaption></figure>')

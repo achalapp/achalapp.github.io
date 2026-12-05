@@ -1,322 +1,90 @@
 {
   "quadra": [
     {
-      "archivo": "quadra/conductor-alta-claro.webp",
-      "superficie": "Alta del conductor",
-      "formato": "telefono",
-      "modo": "claro"
-    },
-    {
-      "archivo": "quadra/conductor-alta-oscuro.webp",
-      "superficie": "Alta del conductor",
-      "formato": "telefono",
-      "modo": "oscuro"
-    },
-    {
       "archivo": "quadra/conductor-inicio-claro.webp",
       "superficie": "App del conductor",
-      "formato": "telefono",
-      "modo": "claro"
-    },
-    {
-      "archivo": "quadra/conductor-inicio-oscuro.webp",
-      "superficie": "App del conductor",
-      "formato": "telefono",
-      "modo": "oscuro"
-    },
-    {
-      "archivo": "quadra/conductor-confirmar-claro.webp",
-      "superficie": "Confirmar antes de estacionar",
-      "formato": "telefono",
-      "modo": "claro"
-    },
-    {
-      "archivo": "quadra/conductor-confirmar-oscuro.webp",
-      "superficie": "Confirmar antes de estacionar",
-      "formato": "telefono",
-      "modo": "oscuro"
-    },
-    {
-      "archivo": "quadra/conductor-sesion-claro.webp",
-      "superficie": "Estacionamiento en curso",
-      "formato": "telefono",
-      "modo": "claro"
-    },
-    {
-      "archivo": "quadra/conductor-sesion-oscuro.webp",
-      "superficie": "Estacionamiento en curso",
-      "formato": "telefono",
-      "modo": "oscuro"
-    },
-    {
-      "archivo": "quadra/conductor-recibo-claro.webp",
-      "superficie": "Recibo del conductor",
-      "formato": "telefono",
-      "modo": "claro"
-    },
-    {
-      "archivo": "quadra/conductor-recibo-oscuro.webp",
-      "superficie": "Recibo del conductor",
-      "formato": "telefono",
-      "modo": "oscuro"
+      "formato": "telefono"
     },
     {
       "archivo": "quadra/pagar-claro.webp",
       "superficie": "Pago por QR",
-      "formato": "telefono",
-      "modo": "claro"
-    },
-    {
-      "archivo": "quadra/pagar-oscuro.webp",
-      "superficie": "Pago por QR",
-      "formato": "telefono",
-      "modo": "oscuro"
+      "formato": "telefono"
     },
     {
       "archivo": "quadra/inspector-claro.webp",
       "superficie": "Inspector",
-      "formato": "telefono",
-      "modo": "claro"
-    },
-    {
-      "archivo": "quadra/inspector-oscuro.webp",
-      "superficie": "Inspector",
-      "formato": "telefono",
-      "modo": "oscuro"
+      "formato": "telefono"
     },
     {
       "archivo": "quadra/operador-claro.webp",
       "superficie": "Panel",
-      "formato": "escritorio",
-      "modo": "claro"
-    },
-    {
-      "archivo": "quadra/operador-oscuro.webp",
-      "superficie": "Panel",
-      "formato": "escritorio",
-      "modo": "oscuro"
+      "formato": "escritorio"
     }
   ],
   "toka": [
     {
-      "archivo": "toka/telefono-elegir-claro.webp",
-      "superficie": "Sacar turno",
-      "formato": "telefono",
-      "modo": "claro"
-    },
-    {
-      "archivo": "toka/telefono-elegir-oscuro.webp",
-      "superficie": "Sacar turno",
-      "formato": "telefono",
-      "modo": "oscuro"
-    },
-    {
       "archivo": "toka/telefono-turno-claro.webp",
       "superficie": "Turno en el teléfono",
-      "formato": "telefono",
-      "modo": "claro"
-    },
-    {
-      "archivo": "toka/telefono-turno-oscuro.webp",
-      "superficie": "Turno en el teléfono",
-      "formato": "telefono",
-      "modo": "oscuro"
-    },
-    {
-      "archivo": "toka/telefono-llamado-claro.webp",
-      "superficie": "Te llaman",
-      "formato": "telefono",
-      "modo": "claro"
-    },
-    {
-      "archivo": "toka/telefono-llamado-oscuro.webp",
-      "superficie": "Te llaman",
-      "formato": "telefono",
-      "modo": "oscuro"
+      "formato": "telefono"
     },
     {
       "archivo": "toka/entrada-claro.webp",
       "superficie": "Tablet de la entrada",
-      "formato": "escritorio",
-      "modo": "claro"
-    },
-    {
-      "archivo": "toka/entrada-oscuro.webp",
-      "superficie": "Tablet de la entrada",
-      "formato": "escritorio",
-      "modo": "oscuro"
+      "formato": "escritorio"
     },
     {
       "archivo": "toka/puesto-claro.webp",
       "superficie": "Puesto de atención",
-      "formato": "escritorio",
-      "modo": "claro"
-    },
-    {
-      "archivo": "toka/puesto-oscuro.webp",
-      "superficie": "Puesto de atención",
-      "formato": "escritorio",
-      "modo": "oscuro"
+      "formato": "escritorio"
     },
     {
       "archivo": "toka/pantalla-claro.webp",
       "superficie": "Pantalla del local",
-      "formato": "tv",
-      "modo": "claro"
-    },
-    {
-      "archivo": "toka/pantalla-oscuro.webp",
-      "superficie": "Pantalla del local",
-      "formato": "tv",
-      "modo": "oscuro"
+      "formato": "tv"
     },
     {
       "archivo": "toka/panel-claro.webp",
       "superficie": "Panel",
-      "formato": "escritorio",
-      "modo": "claro"
-    },
-    {
-      "archivo": "toka/panel-oscuro.webp",
-      "superficie": "Panel",
-      "formato": "escritorio",
-      "modo": "oscuro"
+      "formato": "escritorio"
     }
   ],
   "bondix": [
     {
       "archivo": "bondix/inicio-claro.webp",
       "superficie": "Cerca tuyo",
-      "formato": "telefono",
-      "modo": "claro"
-    },
-    {
-      "archivo": "bondix/inicio-oscuro.webp",
-      "superficie": "Cerca tuyo",
-      "formato": "telefono",
-      "modo": "oscuro"
-    },
-    {
-      "archivo": "bondix/linea-claro.webp",
-      "superficie": "Línea",
-      "formato": "telefono",
-      "modo": "claro"
-    },
-    {
-      "archivo": "bondix/linea-oscuro.webp",
-      "superficie": "Línea",
-      "formato": "telefono",
-      "modo": "oscuro"
+      "formato": "telefono"
     },
     {
       "archivo": "bondix/viaje-claro.webp",
       "superficie": "Viaje",
-      "formato": "telefono",
-      "modo": "claro"
-    },
-    {
-      "archivo": "bondix/viaje-oscuro.webp",
-      "superficie": "Viaje",
-      "formato": "telefono",
-      "modo": "oscuro"
-    },
-    {
-      "archivo": "bondix/viaje-pasos-claro.webp",
-      "superficie": "Viaje paso a paso",
-      "formato": "telefono",
-      "modo": "claro"
-    },
-    {
-      "archivo": "bondix/viaje-pasos-oscuro.webp",
-      "superficie": "Viaje paso a paso",
-      "formato": "telefono",
-      "modo": "oscuro"
+      "formato": "telefono"
     },
     {
       "archivo": "bondix/panel-claro.webp",
       "superficie": "Panel",
-      "formato": "escritorio",
-      "modo": "claro"
-    },
-    {
-      "archivo": "bondix/panel-oscuro.webp",
-      "superficie": "Panel",
-      "formato": "escritorio",
-      "modo": "oscuro"
+      "formato": "escritorio"
     }
   ],
   "reclamapp": [
     {
       "archivo": "reclamapp/reclamar-claro.webp",
       "superficie": "Reclamar",
-      "formato": "telefono",
-      "modo": "claro"
-    },
-    {
-      "archivo": "reclamapp/reclamar-oscuro.webp",
-      "superficie": "Reclamar",
-      "formato": "telefono",
-      "modo": "oscuro"
-    },
-    {
-      "archivo": "reclamapp/donde-claro.webp",
-      "superficie": "Dónde",
-      "formato": "telefono",
-      "modo": "claro"
-    },
-    {
-      "archivo": "reclamapp/donde-oscuro.webp",
-      "superficie": "Dónde",
-      "formato": "telefono",
-      "modo": "oscuro"
-    },
-    {
-      "archivo": "reclamapp/enviado-claro.webp",
-      "superficie": "Enviado",
-      "formato": "telefono",
-      "modo": "claro"
-    },
-    {
-      "archivo": "reclamapp/enviado-oscuro.webp",
-      "superficie": "Enviado",
-      "formato": "telefono",
-      "modo": "oscuro"
+      "formato": "telefono"
     },
     {
       "archivo": "reclamapp/seguimiento-claro.webp",
       "superficie": "Seguimiento",
-      "formato": "telefono",
-      "modo": "claro"
-    },
-    {
-      "archivo": "reclamapp/seguimiento-oscuro.webp",
-      "superficie": "Seguimiento",
-      "formato": "telefono",
-      "modo": "oscuro"
+      "formato": "telefono"
     },
     {
       "archivo": "reclamapp/bandeja-claro.webp",
       "superficie": "Bandeja",
-      "formato": "escritorio",
-      "modo": "claro"
-    },
-    {
-      "archivo": "reclamapp/bandeja-oscuro.webp",
-      "superficie": "Bandeja",
-      "formato": "escritorio",
-      "modo": "oscuro"
+      "formato": "escritorio"
     },
     {
       "archivo": "reclamapp/panel-claro.webp",
       "superficie": "Panel",
-      "formato": "escritorio",
-      "modo": "claro"
-    },
-    {
-      "archivo": "reclamapp/panel-oscuro.webp",
-      "superficie": "Panel",
-      "formato": "escritorio",
-      "modo": "oscuro"
+      "formato": "escritorio"
     }
   ]
 }
