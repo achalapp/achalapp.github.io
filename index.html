@@ -1215,6 +1215,8 @@ Error generating stack: `+s.message+`
   });
   let elegida = 0, muestrario = quieto.matches;
   let W = 0, pisoY = 0, esc = 1, andando = false, tPrevio = 0, agarre = null;
+  // Desde que se suelta, cuánto pasó: una piedra que sigue rodando un rato largo se frena de a poco.
+  let tSuelta = 0;
 
   // La cosa en lápiz de la elegida: se dibuja cuando todo quedó quieto y se borra apenas algo se mueve.
   // Va derecha aunque la piedra haya quedado girada: se acomoda a lo que ocupa la piedra sobre el piso.
@@ -1336,7 +1338,7 @@ Error generating stack: `+s.message+`
   // En reposo se juntan a la izquierda, con el mismo hueco entre una y otra.
   function acomodarse(dt) {
     if (op.suelta || (agarre && agarre.movido)) return false;
-    const hueco = 20 * esc, k = 1 - Math.exp(-3 * dt);
+    const hueco = 20 * esc, k = 1 - Math.exp(-5 * dt);
     let vivo = false, lugar = 0;
     for (const p of rocas) {
       const a = alas(p), meta = lugar + p.izq + a[0];
@@ -1437,6 +1439,8 @@ Error generating stack: `+s.message+`
         if (op.facetas) { p.th += (p.w || 0) * dt; medirRoca(p); }
         if (p.y <= s0) { p.y = s0; p.vy = -p.vy * (op.facetas ? .18 : .28); if (Math.abs(p.vy) < 60) p.vy = 0; if (op.facetas) p.w = (p.w || 0) * .5; }
       }
+      // Pasado un segundo y medio de soltarla, roce extra: nada queda rodando ni balanceándose a la vista.
+      if (!agarre && performance.now() - tSuelta > 1500) { p.v *= Math.exp(-5 * dt); if (p.w) p.w *= Math.exp(-5 * dt); if (Math.abs(p.v) < 12) p.v = 0; }
       if (Math.abs(p.v) > VMAX) p.v = Math.sign(p.v) * VMAX;
       if (p.v !== 0) {
         const dx = p.v * dt;
@@ -1513,7 +1517,7 @@ Error generating stack: `+s.message+`
   });
   function soltarPiedra(ev, cancelado) {
     if (!agarre || ev.pointerId !== agarre.id) return;
-    const a = agarre; agarre = null;
+    const a = agarre; agarre = null; tSuelta = performance.now();
     lecho.classList.remove('agarrado');
     try { lecho.releasePointerCapture(ev.pointerId); } catch (_) {}
     // En el cierre, soltada queda donde está: cae derecho, sin seguir de largo.
@@ -1544,7 +1548,7 @@ Error generating stack: `+s.message+`
     muestrario = m;
     lecho.classList.toggle('quieto', m);
     if (m) {
-      agarre = null;
+      agarre = null; tSuelta = performance.now();
       for (const p of rocas) {
         p.v = 0; p.y = 0; p.vy = 0; p.f = p.i === elegida ? p.crece : 1; talla(p);
         p.el.style.transform = ''; p.gira.style.transform = ''; p.sombra.style.transform = ''; p.sombra.style.opacity = '';
