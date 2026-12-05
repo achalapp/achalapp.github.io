@@ -31,7 +31,7 @@ def foto(m):
     datos = base64.b64encode((aqui / m.group(1)).read_bytes()).decode('ascii')
     return "'data:image/" + m.group(2) + ";base64," + datos + "'"
 html, n_fotos = re.subn(r"'(piedras/[^'/]+\.(png|webp))'", foto, html)
-assert n_fotos == 11, n_fotos
+assert n_fotos == 13, n_fotos
 # Las que caen en el pie al tocar: las 26 de la colección, chicas (el pie las pide por número).
 for hd in sorted((aqui / 'piedras').glob('piedra-??-hd.webp')):
     seo.piedra('piedras/' + hd.name, 'chica')

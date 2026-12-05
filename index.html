@@ -563,11 +563,13 @@
     p07: { src: 'piedras/web/piedra-07.webp', w: 601, h: 1000, tope: [300, 500] },
     p08: { src: 'piedras/web/piedra-08.webp', w: 937, h: 1000, tope: [468, 500] },
     p10: { src: 'piedras/web/piedra-10.webp', w: 1000, h: 592, tope: [500, 296] },
+    p14: { src: 'piedras/web/piedra-14.webp', w: 666, h: 1000, tope: [333, 500] },
     p17: { src: 'piedras/web/piedra-17.webp', w: 941, h: 1000, tope: [470, 500] },
     p19: { src: 'piedras/web/piedra-19.webp', w: 470, h: 1000, tope: [235, 500] },
     p20: { src: 'piedras/web/piedra-20.webp', w: 950, h: 1000, tope: [475, 500] },
     p23: { src: 'piedras/web/piedra-23.webp', w: 1000, h: 387, tope: [500, 193] },
     p24: { src: 'piedras/web/piedra-24.webp', w: 994, h: 1000, tope: [497, 500] },
+    p25: { src: 'piedras/web/piedra-25.webp', w: 1000, h: 677, tope: [500, 338] },
     p26: { src: 'piedras/web/piedra-26.webp', w: 945, h: 1000, tope: [472, 500] }
   };
   function dibujarPiedra(clave) {
@@ -939,7 +941,7 @@
   const PILAS = [
     [['p23', 1]],
     [['p23', 1], ['p20', .6]],
-    [['p23', 1], ['p20', .6], ['p19', .5], ['p07', .42], ['p17', .36]]
+    [['p23', 1], ['p20', .6], ['p07', .5], ['p19', .24], ['p17', .32]]
   ];
   // La silueta de cada foto: dónde empieza y termina la piedra en cada columna, y su centro de peso.
   function silueta(img) {
@@ -975,14 +977,19 @@
         if (!n) return ok(src);
         mx /= n; my /= n;
         let mejor = 0, menor = Infinity;
-        // Hasta un cuarto de vuelta: más que eso deja la luz de la foto viniendo de abajo.
-        for (let grados = -100; grados <= 100; grados += 2) {
+        // El equilibrio estable (centro de peso en un mínimo) más cercano a como se sacó la foto, sin pasar de un
+        // cuarto de vuelta: la sombra de la foto queda abajo o de costado, nunca arriba.
+        const alto = [];
+        for (let grados = -90; grados <= 90; grados++) {
           const a = grados * Math.PI / 180, co = Math.cos(a), si = Math.sin(a);
           let piso = -Infinity;
           for (let i = 0; i < pts.length; i += 2) piso = Math.max(piso, (pts[i] - mx) * si + (pts[i + 1] - my) * co);
-          const nota = piso + Math.abs(grados) * .03;   // girar cuesta: se gira solo si asienta bastante mejor
-          if (nota < menor) { menor = nota; mejor = a; }
+          alto.push(piso);
         }
+        let i0 = null;
+        for (let i = 1; i < alto.length - 1; i++) if (alto[i] <= alto[i - 1] && alto[i] <= alto[i + 1] && (i0 === null || Math.abs(i - 90) < Math.abs(i0 - 90))) i0 = i;
+        if (i0 === null) i0 = alto.indexOf(Math.min(...alto));
+        mejor = (i0 - 90) * Math.PI / 180; menor = alto[i0];
         // La foto entera, girada, recortada a la piedra.
         const W = foto.naturalWidth, H = foto.naturalHeight, D = Math.ceil(Math.hypot(W, H));
         const t = document.createElement('canvas'); t.width = t.height = D;
@@ -1275,14 +1282,10 @@
     if (cabe && lugar - hueco > W) { achicar(lugar - hueco - W); vivo = true; }
     return vivo;
   }
-  // El giro más cercano que deja la piedra más baja (apoyada en su lado más chato); si ya lo está, el mismo.
+  // A qué giro va al quedar quieta: su reposo (ver reposo), por el camino más corto desde como quedó.
   function masChato(p) {
-    let mejor = p.th, menor = extremos(p, p.th)[0] - .3;
-    for (let a = .04; a <= 1.6; a += .04) for (const t of [p.th + a, p.th - a]) {
-      const ab = extremos(p, t)[0] + a * .5;   // girar más cuesta un poco: gana el lado chato más cercano
-      if (ab < menor) { menor = ab; mejor = t; }
-    }
-    return mejor;
+    const r = reposo(p), vuelta = 2 * Math.PI;
+    return r + vuelta * Math.round((p.th - r) / vuelta);
   }
   function chocar() {
     for (let pasada = 0; pasada < 4; pasada++) {
@@ -1500,15 +1503,31 @@
   acomodar(true); medirCabe();
   // Cada piedra arranca apoyada en su lado estable: el giro que deja su centro más bajo,
   // hasta un cuarto de vuelta para que la luz de la foto siga viniendo de arriba.
-  function estable(p) {
-    let mejor = 0, menor = Infinity;
-    for (let g = -100; g <= 100; g += 2) {
-      const a = g * Math.PI / 180, nota = extremos(p, a)[0] / p.R + Math.abs(g) * .0004;
-      if (nota < menor) { menor = nota; mejor = a; }
+  function estable(p) { p.th = reposo(p); medirRoca(p); }
+  // Cómo descansa: en el equilibrio estable (centro de peso en un mínimo) más cercano a como se sacó la foto,
+  // sin pasar de un cuarto de vuelta: la sombra de la foto queda abajo o de costado, nunca arriba.
+  function reposo(p) {
+    const cm = p.roca.cm ? [p.roca.cm[0] * p.R, p.roca.cm[1] * p.R] : [0, 0], alto = [];
+    for (let g = -90; g <= 90; g++) {
+      const a = g * Math.PI / 180;
+      alto.push(extremos(p, a)[0] - (cm[0] * Math.sin(a) + cm[1] * Math.cos(a)));
     }
-    p.th = mejor; medirRoca(p);
+    let mejor = null;
+    for (let i = 1; i < alto.length - 1; i++) if (alto[i] <= alto[i - 1] && alto[i] <= alto[i + 1] && (mejor === null || Math.abs(i - 90) < Math.abs(mejor - 90))) mejor = i;
+    if (mejor === null) mejor = alto.indexOf(Math.min(...alto));
+    return (mejor - 90) * Math.PI / 180;
   }
   rocas.forEach(estable);
+  // El centro de peso de la silueta, en las mismas medidas que el contorno.
+  function centroDePeso(im, roca) {
+    const W = 80, H = Math.max(1, Math.round(W * im.naturalHeight / im.naturalWidth));
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d'); g.drawImage(im, 0, 0, W, H);
+    const d = g.getImageData(0, 0, W, H).data;
+    let sx = 0, sy = 0, n = 0;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (d[(y * W + x) * 4 + 3] > 140) { sx += x + .5; sy += y + .5; n++; }
+    return n ? [(sx / n / W - .5) * 2 * roca.ax, (sy / n / H - .5) * 2 * roca.ay] : [0, 0];
+  }
   // El contorno facetado de cada foto: la envolvente de la silueta, reducida a pocas caras.
   function casco(im, roca) {
     const W = 120, H = Math.max(1, Math.round(W * im.naturalHeight / im.naturalWidth));
@@ -1526,18 +1545,23 @@
     for (const q of pts) { while (abajo.length > 1 && cruz(abajo[abajo.length - 2], abajo[abajo.length - 1], q) <= 0) abajo.pop(); abajo.push(q); }
     for (let i = pts.length - 1; i >= 0; i--) { const q = pts[i]; while (arriba.length > 1 && cruz(arriba[arriba.length - 2], arriba[arriba.length - 1], q) <= 0) arriba.pop(); arriba.push(q); }
     let poli = abajo.slice(0, -1).concat(arriba.slice(0, -1));
-    // Se sacan los vértices que menos aportan hasta quedar con unas diez caras.
+    // Se sacan los vértices que menos aportan hasta quedar con unas treinta caras: con menos, la envolvente inventa
+    // bases chatas que la piedra no tiene y la deja parada sobre una punta.
     const area = (a, b, c2) => Math.abs(cruz(a, b, c2)) / 2;
-    while (poli.length > 10) {
+    while (poli.length > 30) {
       let menor = Infinity, k = 0;
       poli.forEach((q, i) => { const t = area(poli[(i + poli.length - 1) % poli.length], q, poli[(i + 1) % poli.length]); if (t < menor) { menor = t; k = i; } });
       poli.splice(k, 1);
     }
     return poli.map(([x, y]) => [(x / W - .5) * 2 * roca.ax, (y / H - .5) * 2 * roca.ay]);
   }
-  if (op.facetas) rocas.forEach(p => {
+  // Cada piedra choca con su contorno de verdad (la envolvente de la foto) y sabe dónde tiene el centro de peso.
+  rocas.forEach(p => {
     const im = new Image();
-    im.onload = () => { p.roca.casco = casco(im, p.roca); talla(p); estable(p); ubicar(); };
+    im.onload = () => {
+      p.roca.casco = casco(im, p.roca); p.roca.cm = centroDePeso(im, p.roca);
+      talla(p); estable(p); p.chato = undefined; ubicar();
+    };
     im.src = FOTOS[claves[p.i]].src;
   });
   anchoLecho = lecho.clientWidth;
@@ -1605,6 +1629,13 @@
       Events.on(m, 'beforeSolve', e => {
         const d = g * .001 * e.delta * e.delta, f = Math.exp(-rodar * e.delta / 1000), vistos = new Set();
         for (const b of Composite.allBodies(m.world)) if (!b.isStatic && !b.isSleeping) b.positionPrev.y -= d;
+        // Una piedra que va rodando dada vuelta (la sombra de la foto arriba) tiende a enderezarse: un lastre leve,
+        // solo mientras se mueve y nadie la tiene agarrada; lo que ya está quieto no se toca.
+        if (rodar) for (const b of Composite.allBodies(m.world)) {
+          if (b.isStatic || b.isSleeping || b.speed < .25 || (m.agarrada && m.agarrada() === b)) continue;
+          const giro = Math.atan2(Math.sin(b.angle), Math.cos(b.angle));
+          if (Math.abs(giro) > Math.PI / 2) b.anglePrev += Math.sign(giro) * .012 * e.delta / 8.33;
+        }
         if (rodar) for (const p of m.pairs.list) if (p.isActive) for (const b of [p.bodyA, p.bodyB]) {
           if (b.isStatic || b.isSleeping || vistos.has(b)) continue;
           vistos.add(b); b.anglePrev = b.angle - (b.angle - b.anglePrev) * f;
@@ -1683,7 +1714,8 @@
     // La pila de entrada se arma antes de mostrarla: cada piedra se asienta despacio sobre la anterior, probando
     // giros y corrimientos, y vale solo si después aguanta con el peso de verdad. Se reparte en cuadros para no trabar.
     async function buscarPila(fotos, W, H, base) {
-      const giros = k => k === 2 ? [0, -.1, .1, -.2, .2, 1.57, -1.57] : [0, -.1, .1, -.2, .2];
+      // Hasta ~45° de como se sacó la foto: más que eso deja la sombra de la foto arriba.
+      const giros = () => [0, -.1, .1, -.2, .2, -.35, .35, -.6, .6, -.8, .8];
       const corridos = k => k ? [0, -.06, .06, -.12, .12, -.18, .18].map(u => u * base) : [0];
       let marca = performance.now();
       const respiro = async () => { if (performance.now() - marca > 8) { await new Promise(r => setTimeout(r, 0)); marca = performance.now(); } };
@@ -1719,6 +1751,7 @@
     const raton = Mouse.create(mesaFin);
     ['wheel', 'mousewheel', 'DOMMouseScroll'].forEach(n => mesaFin.removeEventListener(n, raton.mousewheel));
     const agarreFin = MouseConstraint.create(motor, { mouse: raton, constraint: { stiffness: .5, damping: .1, angularStiffness: 0 } });
+    motor.agarrada = () => agarreFin.body;
     Composite.add(motor.world, agarreFin);
     // Matter procesa el ratón dentro de Engine.update: con el motor parado (piedras quietas) nunca ve el clic.
     // Despierta solo lo que la mano toca; lo demás se despierta si algo lo empuja.
@@ -1819,10 +1852,10 @@
         correr();
       }, 350);
     }
-    // La pila de entrada, con piedras que no son de ningún producto; las que se suman al tocar son las 26 de la colección,
+    // La pila de entrada: granito gris, el cilindro azul y el cuarzo rosa arriba. Las que se suman al tocar son las 26 de la colección,
     // chicas, en un orden mezclado y sin repetir hasta pasar por todas.
-    const PIE = ['p10', 'p08', 'p24'].map(k => FOTOS[k]);
-    const resto = Array.from({ length: 26 }, (_, k) => k + 1).filter(n => ![10, 8, 24].includes(n));
+    const PIE_N = [25, 23, 14], PIE = PIE_N.map(n => FOTOS['p' + String(n).padStart(2, '0')]);
+    const resto = Array.from({ length: 26 }, (_, k) => k + 1).filter(n => !PIE_N.includes(n));
     for (let i = resto.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [resto[i], resto[j]] = [resto[j], resto[i]]; }
     const PIEDRAS_FIN = PIE.map(f => f.src).concat(resto.map(n => 'piedras/chica/piedra-' + String(n).padStart(2, '0') + '.webp'));
     Promise.all(PIE.map(f => cargar(f.src))).then(async ims => {
