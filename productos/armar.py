@@ -124,7 +124,6 @@ def pagina(slug, d):
   </nav>
   <section class="cierre" aria-labelledby="cierre-t">
     <h2 id="cierre-t">¿Nos juntamos?</h2>
-    <p class="mail"><a href="../#contacto" data-interno>Contanos qué necesitás</a></p>
     <p class="linea">Córdoba, Argentina</p>
   </section>
 </main>

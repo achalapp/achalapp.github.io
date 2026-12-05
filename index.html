@@ -219,6 +219,7 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
     }
+.formulario[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -282,7 +283,7 @@
 
   <section class="cierre" aria-labelledby="cierre-t">
     <h2 id="cierre-t">¿Nos juntamos?</h2>
-    <form class="formulario" id="contacto" novalidate>
+    <form class="formulario" id="contacto" novalidate hidden>
       <label>Nombre <input id="f-nombre" name="nombre" autocomplete="name" required></label>
       <label>Organización <input id="f-org" name="organizacion" autocomplete="organization"></label>
       <label>Email <input name="email" type="email" autocomplete="email" required></label>
@@ -1515,6 +1516,8 @@ Error generating stack: `+s.message+`
   const formulario = document.getElementById('contacto');
   if (formulario) {
     const MAIL = '';   // [mail] del estudio
+    // Sin el mail del estudio el formulario no tiene a dónde mandar: queda oculto.
+    formulario.hidden = !MAIL;
     const quien = new URLSearchParams(location.search).get('para');
     if (quien) document.getElementById('f-org').value = limpiar(quien);
     formulario.addEventListener('submit', ev => {
