@@ -43,8 +43,10 @@
   "datos": "Queda separada de las de los demás clientes. La información es tuya, la descargás completa cuando la necesitás y definís cuánto tiempo se guarda."
  },
  "quadra": {
+  "titulo": "Quadra: estacionamiento medido para tu ciudad",
+  "descripcion": "Quadra es el estacionamiento medido de tu ciudad, con tu marca. Los conductores pagan desde el teléfono o con el QR del cartel, y lo recaudado entra a tu cuenta.",
   "frase": "cobra el estacionamiento de tu ciudad.",
-  "entrada": "Cada cuadra, cada patente y cada pago en un solo sistema, con tu marca. Lo recaudado entra directo a tu cuenta.",
+  "entrada": "El estacionamiento medido de tu ciudad en un solo sistema: cada cuadra, cada patente y cada pago, con tu marca. Lo recaudado entra directo a tu cuenta.",
   "otro": "El estacionamiento en la calle, cobrado y controlado desde el teléfono.",
   "reciben": [
    [
@@ -79,8 +81,10 @@
   "datos_extra": "Patentes, ubicaciones y movimientos quedan en esa base, y cada conductor recupera su cuenta con su email."
  },
  "toka": {
+  "titulo": "Toka: turnero digital para tus sedes",
+  "descripcion": "Toka es el turnero digital de tus sedes, con tu marca. Turno con QR, llamado en la pantalla y en el teléfono, y cada atención medida en tu panel.",
   "frase": "ordena la atención en cada una de tus sedes.",
-  "entrada": "Turno desde el QR, llamado en la pantalla y en el teléfono, y cada atención medida. Con tu marca.",
+  "entrada": "Un turnero digital con tu marca: turno desde el QR, llamado en la pantalla y en el teléfono, y cada atención medida.",
   "otro": "La atención al público, ordenada y medida, en cada sede.",
   "reciben": [
    [
@@ -115,12 +119,14 @@
   "datos_extra": "Cada turno funciona con un código: tu base guarda la operación y cada persona se queda con sus datos."
  },
  "bondix": {
+  "titulo": "Bondix: app de colectivos para tu ciudad",
+  "descripcion": "Bondix es la app de colectivos y transporte público de tu ciudad. Paradas cercanas, horarios, viajes de punta a punta y la tarjeta, con el nombre de tu ciudad.",
   "frase": "es la app de transporte de tu ciudad.",
   "entrada": "Todas las líneas, todos los modos y la tarjeta, con el nombre de tu ciudad. La red se mantiene al día con vos.",
   "otro": "La app de transporte de la ciudad, con todas sus líneas y sus modos.",
   "reciben": [
    [
-    "Paradas cercanas.",
+    "Colectivos que pasan cerca.",
     "Apenas se abre, muestra las líneas que pasan cerca, hacia dónde van y en cuántos minutos sale la próxima. A cualquier hora del día."
    ],
    [
@@ -155,8 +161,10 @@
   "datos_extra": "La ubicación de cada pasajero se usa en su propio teléfono."
  },
  "reclamapp": {
+  "titulo": "ReclamApp: reclamos municipales con seguimiento",
+  "descripcion": "ReclamApp lleva los reclamos municipales de tu ciudad hasta su respuesta. Cada reclamo con número, plazo y seguimiento, y tu equipo responde con tu marca.",
   "frase": "lleva cada reclamo de tu ciudad hasta su respuesta.",
-  "entrada": "Cada reclamo con su número, su plazo y la respuesta de tu equipo por escrito, con tu marca. El vecino lo sigue paso a paso desde el teléfono.",
+  "entrada": "Los reclamos municipales, cada uno con su número, su plazo y la respuesta de tu equipo por escrito, con tu marca. El vecino lo sigue paso a paso desde el teléfono.",
   "otro": "Los reclamos de la calle, atendidos por área y con plazo.",
   "reciben": [
    [

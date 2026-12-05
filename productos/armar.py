@@ -73,7 +73,7 @@ def leer(slug):
     con = lambda par: [par[0].replace('{nombre}', n), par[1].replace('{nombre}', n)]
     incluido = [con(c['marca']), ['Tus datos, en tu propia base.', c['datos'] + ' ' + t['datos_extra']]] + [con(x) for x in c['incluido']]
     otros = [(s, NOMBRES[s], TEXTOS[s]['otro']) for s in NOMBRES if s != slug]
-    return dict(nombre=n, frase=t['frase'], entrada=t['entrada'], reciben=t['reciben'], 
+    return dict(nombre=n, titulo=t['titulo'], descripcion=t['descripcion'], frase=t['frase'], entrada=t['entrada'], reciben=t['reciben'], 
                 incluido=incluido, marcha=c['marcha'], otros=otros)
 
 # Las pantallas que se muestran: una de demo por cada versión del producto. Las demás capturas quedan fuera.
@@ -119,12 +119,8 @@ def pagina(slug, d):
     marcha = '\n'.join(f'      <li><h3>{e(h)}</h3><p>{e(t)}</p></li>' for h, t in d['marcha'])
     def medida(ruta): w, h = seo.medidas(aqui / ruta); return f'width="{w}" height="{h}"'
     otros = '\n'.join(f'    <a href="{s}.html" data-interno style="--fondo:{PRODUCTOS[s]["acento"]}">{dibujo(s)}<b>{e(n)}</b> <span>{e(t)}</span></a>' for s, n, t in d['otros'])
-    titulo = f"{d['nombre']}, de {ESTUDIO}"
-    # La frase y la entrada de la página, por oraciones enteras, hasta lo que muestra Google (~160).
-    descripcion = f"{d['nombre']} {d['frase']}"
-    for oracion in re.findall(r'[^.]+\.', d['entrada']):
-        if len(descripcion) + len(oracion) > 160: break
-        descripcion += ' ' + oracion.strip()
+    titulo = f"{d['titulo']} | {ESTUDIO}"
+    descripcion = d['descripcion']
     url = f'productos/{slug}.html'
     captura = p.get('portada') or next(f'capturas/{c["archivo"]}' for c in CAPTURAS[slug] if c['modo'] == 'claro' and c['superficie'] == DEMO[slug][0])
     buscadores = (seo.cabeza(url, titulo, descripcion, f'og/{slug}.jpg', f'Pantalla de {d["nombre"]}.', ESTUDIO) + '\n'
@@ -206,3 +202,44 @@ for slug in PRODUCTOS:
     (aqui / f'{slug}.html').write_text(pagina(slug, d), encoding='utf-8')
     print(slug, len(d['reciben']), len(d['incluido']), len(d['marcha']))
 seo.sitemap([''] + [f'productos/{slug}.html' for slug in PRODUCTOS])
+
+# La página de las direcciones que no existen. GitHub la sirve en cualquier ruta: todo va con rutas absolutas.
+def no_existe():
+    e = html.escape
+    tarjetas = '\n'.join(f'    <a href="/productos/{s}.html" data-interno style="--fondo:{PRODUCTOS[s]["acento"]}">{dibujo(s).replace("../", "/")}<b>{e(NOMBRES[s])}</b> <span>{e(TEXTOS[s]["otro"])}</span></a>' for s in PRODUCTOS)
+    filtro = re.search(r'  <svg width="0" height="0".*?</svg>\n', pagina('quadra', leer('quadra')), re.S).group(0)
+    return f'''<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{ESTUDIO}</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/piezas/piezas.css">
+<link rel="stylesheet" href="/productos/productos.css">
+<style>@media (min-width: 1000px) {{ .otros {{ grid-template-columns: repeat(4, 1fr); }} }}</style>
+</head>
+<body>
+<header class="cabecera"><a class="marca" href="/" data-interno>{ESTUDIO}</a></header>
+<main>
+  <section class="hero" aria-labelledby="titular">
+    <div class="hero-texto">
+      <h1 id="titular">Esta dirección lleva a otra parte.</h1>
+      <p class="entrada"><a href="/" data-interno>Ir al inicio</a></p>
+    </div>
+  </section>
+{filtro}  <nav class="otros" aria-label="Productos">
+{tarjetas}
+  </nav>
+</main>
+</body>
+</html>
+'''
+(aqui.parent / '404.html').write_text(no_existe(), encoding='utf-8')
+
