@@ -111,20 +111,6 @@
   .recorrido { width: 100%; height: auto; display: block; transform: translateY(0); }
   .recorrido.anda { transition: transform 5.5s cubic-bezier(.45, 0, .3, 1) .5s; transform: translateY(var(--baja, 0)); }
 
-  /* El formulario del cierre */
-  .formulario { display: grid; gap: 1.1rem 1.5rem; max-width: 880px; margin: clamp(1.5rem, 4vw, 2.5rem) 0 0; }
-  @media (min-width: 760px) { .formulario { grid-template-columns: 1fr 1fr; } .formulario .entera { grid-column: 1 / -1; } }
-  .formulario label { display: grid; gap: .45rem; font-size: var(--e-cuerpo-fuerte); font-weight: var(--e-cuerpo-fuerte-peso); line-height: var(--e-cuerpo-fuerte-alto); letter-spacing: var(--e-cuerpo-fuerte-esp); }
-  .formulario input, .formulario textarea { font: inherit; font-size: var(--e-cuerpo); font-weight: var(--e-cuerpo-peso); line-height: var(--e-cuerpo-alto); letter-spacing: var(--e-cuerpo-esp); color: var(--blanco); background: rgb(255 255 255 / .06);
-    border: 1px solid rgb(255 255 255 / .2); border-radius: 12px; padding: .85rem 1rem; outline: none; transition: border-color .15s, background .15s; }
-  .formulario textarea { min-height: 8.5rem; resize: vertical; }
-  .formulario input:focus-visible, .formulario textarea:focus-visible { border-color: var(--blanco); background: rgb(255 255 255 / .1); box-shadow: 0 0 0 3px rgb(255 255 255 / .18); }
-  .formulario ::placeholder { color: rgb(255 255 255 / .45); }
-  .formulario button { justify-self: start; font: inherit; font-size: var(--e-cuerpo-fuerte); font-weight: var(--e-cuerpo-fuerte-peso); line-height: var(--e-cuerpo-fuerte-alto); letter-spacing: var(--e-cuerpo-fuerte-esp); color: var(--negro); background: var(--blanco); border: 0; border-radius: 999px; padding: .9rem 1.7rem; cursor: pointer; transition: transform .1s; }
-  .formulario button:active { transform: scale(.98); }
-  .formulario button:focus-visible { outline: 3px solid var(--blanco); outline-offset: 3px; }
-  .formulario .listo { grid-column: 1 / -1; margin: 0; font-size: var(--e-bajada); font-weight: var(--e-bajada-peso); line-height: var(--e-bajada-alto); letter-spacing: var(--e-bajada-esp); }
-  .formulario + .mail { margin-top: clamp(2rem, 5vw, 3.5rem); }
   .ficha-pie { margin-top: auto; height: 76px; padding: 0 10px 0 6px; overflow: hidden; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .8rem; }
   .ficha[aria-hidden="false"] { cursor: pointer; }
   .ficha-enlace { color: inherit; text-decoration: none; }
@@ -252,7 +238,6 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
     }
-.formulario[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -395,17 +380,9 @@
   </section>
 
 
-  <section class="cierre" aria-labelledby="cierre-t">
+  <section class="cierre" id="contacto" aria-labelledby="cierre-t">
     <h2 id="cierre-t">¿Nos juntamos?</h2>
-    <form class="formulario" id="contacto" novalidate hidden>
-      <label>Nombre <input id="f-nombre" name="nombre" autocomplete="name" required></label>
-      <label>Organización <input id="f-org" name="organizacion" autocomplete="organization"></label>
-      <label>Email <input name="email" type="email" autocomplete="email" required></label>
-      <label>Teléfono <input name="telefono" type="tel" autocomplete="tel"></label>
-      <label class="entera">Qué necesitás <textarea name="mensaje" required placeholder="El servicio que querés tener funcionando"></textarea></label>
-      <button type="submit">Enviar</button>
-      <p class="listo" id="f-listo" role="status" hidden></p>
-    </form>
+    <p class="mail"><a href="mailto:{{mail}}">{{mail}}</a></p>
     <div class="mesa-fin" id="mesa-fin" aria-hidden="true"></div>
     <p class="linea">Córdoba, Argentina</p>
   </section>
@@ -494,6 +471,9 @@
     if (d.tipo === 'nadie') cierre.replaceChildren(tramo('¿Nos juntamos?'));
     else if (d.tipo === 'persona') cierre.replaceChildren(tramo(d.nombre, 'quien'), tramo(', ¿nos juntamos?'));
     else cierre.replaceChildren(tramo(d.nombre, 'quien'), tramo(': ¿nos juntamos?'));
+    // El correo al estudio sale con el nombre en el asunto; el cuerpo lo escribe la persona.
+    const mail = document.querySelector('.cierre .mail a');
+    if (mail) mail.href = mail.href.split('?')[0] + (d.tipo === 'nadie' ? '' : '?subject=' + encodeURIComponent(d.nombre));
     document.title = d.tipo === 'nadie'
       ? '{{estudio}} — laboratorio de servicios digitales, Córdoba'
       : '{{estudio}} — para ' + d.nombre;
@@ -538,7 +518,7 @@
     { piedra: 'p07', trabajo: 'Toka', captura: 'productos/capturas/toka/telefono-elegir-claro.webp', hasta: .62, pagina: 'toka', cosa: 'cordon' },
     { piedra: 'p23', trabajo: 'Bondix', captura: 'productos/capturas/bondix/viaje-claro.webp', hasta: .64, pagina: 'bondix', cosa: 'colectivo' },
     { piedra: 'p19', trabajo: 'ReclamApp', captura: 'productos/capturas/reclamapp/reclamar-claro.webp', hasta: .82, pagina: 'reclamapp', cosa: 'farol' },
-    // Lo que cada organización necesita: lleva al formulario del cierre.
+    // Lo que cada organización necesita: lleva al cierre.
     { piedra: 'p17', trabajo: 'A medida', propia: true, ancla: 'contacto', cosa: 'cinta' },
   ];
   const N = PIEZAS.length;
@@ -1770,29 +1750,6 @@
       ver.observe(mesaFin);
       let anchoMesa = W;
       window.addEventListener('resize', () => { if (mesaFin.clientWidth !== anchoMesa) { anchoMesa = mesaFin.clientWidth; bordesMesa(); correr(); } });
-    });
-  }
-
-  /* ================= El formulario ================= */
-  // Sin servidor propio todavía: arma el email con lo escrito y abre el correo de quien escribe.
-  const formulario = document.getElementById('contacto');
-  if (formulario) {
-    const MAIL = '';   // [mail] del estudio
-    // Sin el mail del estudio el formulario no tiene a dónde mandar: queda oculto.
-    formulario.hidden = !MAIL;
-    const quien = new URLSearchParams(location.search).get('para');
-    if (quien) document.getElementById('f-org').value = limpiar(quien);
-    formulario.addEventListener('submit', ev => {
-      ev.preventDefault();
-      const campos = [...formulario.elements].filter(c => c.required);
-      const falta = campos.find(c => !c.value.trim() || !c.checkValidity());
-      if (falta) { falta.focus(); falta.reportValidity(); return; }
-      const d = Object.fromEntries(new FormData(formulario));
-      const cuerpo = `${d.mensaje}\n\n${d.nombre}${d.organizacion ? ', ' + d.organizacion : ''}\n${d.email}${d.telefono ? ' · ' + d.telefono : ''}`;
-      location.href = `mailto:${MAIL}?subject=${encodeURIComponent('Consulta desde el sitio')}&body=${encodeURIComponent(cuerpo)}`;
-      const listo = document.getElementById('f-listo');
-      listo.hidden = false;
-      listo.textContent = 'Se abrió tu correo con el mensaje listo para mandar.';
     });
   }
 

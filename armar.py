@@ -8,12 +8,20 @@ import seo
 
 # El nombre del estudio se cambia acá y en ningún otro lado.
 ESTUDIO = 'Achalapp'
+# La dirección del estudio para el cierre. Vacía, el cierre queda sin enlace.
+MAIL = ''
 EN_LINEA = '--inline' in sys.argv
 
 aqui = pathlib.Path(__file__).parent
 html = (aqui / 'index.fuente.html').read_text(encoding='utf-8')
 html, n_nombre = re.subn(r'\{\{estudio\}\}', ESTUDIO, html)
 assert n_nombre >= 4, n_nombre
+if MAIL:
+    html, n_mail = re.subn(r'\{\{mail\}\}', MAIL, html)
+    assert n_mail == 2, n_mail
+else:
+    html, n_mail = re.subn(r'    <p class="mail">.*?</p>\n', '', html)
+    assert n_mail == 1, n_mail
 
 # La fuente queda publicada junto al sitio: lleva noindex, que el armado saca.
 html, n_noindex = re.subn(r'<meta name="robots" content="noindex">\n', '', html)

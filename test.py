@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Pruebas del sitio: arma la portada y las páginas de producto y mira lo que queda publicado.
+Las que corren el script de la portada usan Chrome sin ventana. Uso: python3 test.py"""
+import json, pathlib, re, shutil, subprocess, tempfile, unittest, urllib.parse
+
+raiz = pathlib.Path(__file__).parent
+CHROMES = ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+           '/Applications/Google Chrome Canary.app/Contents/MacOS/Google Chrome Canary',
+           shutil.which('chromium') or '', shutil.which('google-chrome') or '']
+CHROME = next((c for c in CHROMES if c and pathlib.Path(c).exists()), None)
+
+
+def armar():
+    subprocess.run(['python3', 'armar.py'], cwd=raiz, check=True, capture_output=True)
+    subprocess.run(['python3', 'armar.py'], cwd=raiz / 'productos', check=True, capture_output=True)
+
+
+def leer(ruta):
+    return (raiz / ruta).read_text(encoding='utf-8')
+
+
+def dom(html, para=None):
+    """El DOM de la portada después de correr su script, con ?para= si se pasa."""
+    with tempfile.TemporaryDirectory() as tmp:
+        pagina = pathlib.Path(tmp) / 'index.html'
+        pagina.write_text(html.replace('<head>', f'<head><base href="{raiz.as_uri()}/">', 1), encoding='utf-8')
+        url = pagina.as_uri() + ('?para=' + urllib.parse.quote(para) if para else '')
+        r = subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--mute-audio', '--no-first-run',
+                            f'--user-data-dir={tmp}/perfil', '--virtual-time-budget=3000', '--dump-dom', url],
+                           capture_output=True, text=True, timeout=60)
+        return r.stdout
+
+
+class Sitio(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        armar()
+
+    def test_66_cierre_sin_formulario(self):
+        portada = leer('index.html')
+        self.assertEqual(portada.count('formulario'), 0)
+        self.assertEqual(portada.count('{{mail}}'), 0)
+        # Sin dirección cargada, el cierre se ve como antes y "A medida" sigue bajando a él.
+        self.assertEqual(portada.count('class="mail"'), 0)
+        self.assertEqual(portada.count('<section class="cierre" id="contacto"'), 1)
+
+    @unittest.skipUnless(CHROME, 'hace falta Chrome')
+    def test_66_enlace_con_el_nombre_en_el_asunto(self):
+        portada = leer('index.html').replace(
+            '<h2 id="cierre-t">¿Nos juntamos?</h2>',
+            '<h2 id="cierre-t">¿Nos juntamos?</h2>\n    <p class="mail"><a href="mailto:hola@ejemplo.com">hola@ejemplo.com</a></p>', 1)
+        enlace = lambda para=None: re.search(r'<p class="mail"><a href="([^"]*)"', dom(portada, para)).group(1)
+        self.assertEqual(enlace('Municipalidad de Villa María'), 'mailto:hola@ejemplo.com?subject=Municipalidad%20de%20Villa%20Mar%C3%ADa')
+        self.assertEqual(enlace(), 'mailto:hola@ejemplo.com')
+
+
+if __name__ == '__main__':
+    unittest.main()
