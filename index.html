@@ -1369,7 +1369,7 @@ Error generating stack: `+s.message+`
   }
   function acomodar(primera) {
     const ancho = lecho.clientWidth, previo = W;
-    esc = Math.max(.6, Math.min(1, ancho / 700));
+    esc = Math.max(.45, Math.min(1, ancho / (175 * N)));   // las piedras se achican para que la fila entre
     W = ancho;
     let tope = 0;
     for (const p of rocas) tope = Math.max(tope, p.R0 * esc * p.crece * 2.2);
@@ -1845,8 +1845,14 @@ Error generating stack: `+s.message+`
     ['mouseup', 'touchend'].forEach(n => window.addEventListener(n, e => { if (raton.button === 0 && fuera(e)) raton.mouseup(e); }));
     // Tocar una piedra sin arrastrarla la hace saltar.
     let toque = null, fotosFin = [], siguiente = 3;
+    // Matter agarra por el contorno facetado (y lo reintenta mientras el botón sigue apretado): si el punto cae
+    // afuera de la foto, no hay piedra ahí.
+    Events.on(agarreFin, 'startdrag', e => {
+      const p = piezasFin.find(q => q.cuerpo === e.body);
+      if (p && !sobrePiedra(p, raton.position)) agarreFin.body = agarreFin.constraint.bodyB = agarreFin.constraint.pointB = null;
+    });
     Events.on(agarreFin, 'mousedown', () => {
-      const en = Query.point(piezasFin.filter(p => p.enMesa).map(p => p.cuerpo), raton.position)[0];
+      const en = piezasFin.find(p => p.enMesa && !p.yendo && sobrePiedra(p, raton.position))?.cuerpo;
       toque = { cuerpo: en, x: raton.position.x, y: raton.position.y, t: performance.now() };
       mesaFin.classList.add('agarrando');
       correr();
