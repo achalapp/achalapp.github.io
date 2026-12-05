@@ -594,7 +594,6 @@
     { piedra: 'p19', trabajo: 'ReclamApp', captura: 'productos/capturas/reclamapp/reclamar-claro.webp', hasta: .82, pagina: 'reclamapp', cosa: 'farol' },
     // Lo que cada organización necesita: lleva al formulario del cierre.
     { piedra: 'p17', trabajo: 'A medida', propia: true, ancla: 'contacto', cosa: 'cinta' },
-    // Oculto hasta tener ERP y CMS propios: { piedra: 'gris', trabajo: 'ERP', muestra: 'erp' }, { piedra: 'ambar', trabajo: 'CMS', muestra: 'cms' }
   ];
   const N = PIEZAS.length;
 
@@ -687,7 +686,7 @@
     if (texto != null) n.textContent = texto;
     return n;
   }
-  function plato(p, i, mini) {
+  function plato(p, i) {
     const d = nodo('span', 'plato');
     d.style.setProperty('--peso', (i % 2 ? -1 : 1) * (0.6 + (i % 3) * 0.3));
     d.appendChild(dibujarPiedra(p.piedra));
@@ -715,7 +714,7 @@
     } else {
       cuerpo = nodo('div', 'vacia');
     }
-    const piedra = plato(p, i, true);
+    const piedra = plato(p, i);
     piedra.setAttribute('aria-hidden', 'true');
     const k = escritos.findIndex(a => a.getAttribute('href') === (p.ancla ? '#' + p.ancla : 'productos/' + p.pagina + '.html'));
     const enlace = k >= 0 ? escritos.splice(k, 1)[0] : nodo('a', 'ficha-enlace', p.trabajo);
@@ -778,7 +777,6 @@
 
   function medir() {
     const w = fichas[0].offsetWidth || 360;
-    paso = w + parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hueco')) || w + 24;
     paso = w + (parseFloat(getComputedStyle(mesa).getPropertyValue('--hueco')) || 24);
     ancho = w; margen = parseFloat(getComputedStyle(document.querySelector('.muestrario-cab')).paddingLeft) || 16;
     anchoTira = mesa.clientWidth;
@@ -1071,8 +1069,7 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir);
 
   /* ================= el lecho: las piedras ruedan, chocan y caen ================= */
-  // Piedras sobre un piso. En Trabajos, tocar una elige su trabajo y tocar la elegida la tira;
-  // en el cierre (op.suelta) no hay elegida: tocar cualquiera la tira.
+  // Piedras sobre un piso: tocar una elige su trabajo y tocar la elegida la tira.
   function crearLecho(lecho, claves, op) {
   const N = claves.length;
   const rng = seed => () => {
@@ -1099,7 +1096,7 @@
     img.style.height = ay * 2 / CAJA * 100 + '%';
     el.appendChild(img);
     const roca = { el, rel: null, ax, ay, casco: null, max: Math.max(foto.tope[0], foto.tope[1]), poner(r) {
-      // Con su contorno facetado (el cierre), choca con sus caras reales y no se gasta.
+      // Con su contorno facetado, choca con sus caras reales y no se gasta.
       if (roca.casco) { el.style.clipPath = ''; return (roca.rel = roca.casco); }
       roca.rel = ovalo(ax * .98, ay * .98, 3.4 - 1.4 * r);
       el.style.clipPath = r > .7 ? recorte(ovalo(ax, ay, 2 + (1 - r) * 10)) : '';
@@ -1109,10 +1106,10 @@
     return roca;
   }
 
-  const REPOSO = op.reposo || 96;   // lado mayor de cada piedra quieta; la elegida crece hasta donde su foto se ve nítida
+  const REPOSO = 96;   // lado mayor de cada piedra quieta; la elegida crece hasta donde su foto se ve nítida
   const rocas = claves.map((clave, i) => {
-    // Redondez del contorno con que choca: 0 casi rectángulo, 1 elipse. En el cierre, la de cada foto.
-    const azar = rng(1009 * (i + 3)), rho0 = op.redondez ? op.redondez[i] : .1 + azar() * .2, roca = crearRoca(clave, rho0);
+    // Redondez del contorno con que choca: 0 casi rectángulo, 1 elipse.
+    const azar = rng(1009 * (i + 3)), rho0 = .1 + azar() * .2, roca = crearRoca(clave, rho0);
     const btn = nodo('button', 'piedra');
     btn.type = 'button'; btn.dataset.i = i; btn.tabIndex = -1;
     if (op.nombres) btn.setAttribute('aria-label', op.nombres[i]); else btn.setAttribute('aria-hidden', 'true');
@@ -1154,7 +1151,7 @@
   function elegidaQuieta() {
     const p = rocas[elegida];
     if (agarre && agarre.p === p) return false;
-    return p.v === 0 && p.vy === 0 && p.y === 0 && p.f === (op.suelta ? 1 : p.crece) && (op.suelta || p.enLugar);
+    return p.v === 0 && p.vy === 0 && p.y === 0 && p.f === p.crece && p.enLugar;
   }
   function verCosa() {
     if (!elegidaQuieta()) { borrarCosa(); return; }
@@ -1211,19 +1208,6 @@
     return [ab, de, iz, ar];
   }
   function medirRoca(p) { const e = extremos(p, p.th); p.abajo = e[0]; p.der = e[1]; p.izq = e[2]; p.arriba = e[3]; }
-  // En el cierre una piedra se puede apoyar sobre otra: el piso de cada una es la más alta que tiene abajo.
-  const cima = q => q.y + q.abajo + q.arriba;
-  function soporte(p) {
-    let h = 0, sobre = null;
-    if (!op.suelta) return { h, sobre };
-    for (const q of rocas) {
-      if (q === p || (agarre && agarre.p === q && agarre.movido)) continue;
-      if (p.x < q.x - q.izq * .85 || p.x > q.x + q.der * .85) continue;
-      const t = cima(q) - 10;   // se asienta: las caras de arriba de una piedra no son una tabla
-      if (t <= p.y + 6 && t > h) { h = t; sobre = q; }
-    }
-    return { h, sobre };
-  }
   // Rodar gasta las aristas: la forma se rehace cuando la redondez cambió lo bastante para verse.
   function pulir(p, forzar) {
     p.rho = p.rho0 + (1 - p.rho0) * (1 - Math.exp(-(p.rodo / METRO) / PULIDO));
@@ -1240,7 +1224,7 @@
   function crecer(dt) {
     let vivo = false;
     for (const p of rocas) {
-      const meta = !op.suelta && p.i === elegida ? p.crece : 1;
+      const meta = p.i === elegida ? p.crece : 1;
       if (Math.abs(meta - p.f) < .015) { if (p.f !== meta) { p.f = meta; talla(p); } continue; }
       p.f += (meta - p.f) * (1 - Math.exp(-12 * dt)); talla(p); vivo = true;
     }
@@ -1252,7 +1236,7 @@
     W = ancho;
     let tope = 0;
     for (const p of rocas) tope = Math.max(tope, p.R0 * esc * p.crece * 2.2);
-    const alto = Math.round(op.suelta ? tope * 2.1 + 30 : tope + 30);
+    const alto = Math.round(tope + 30);
     lecho.style.setProperty('--alto', alto + 'px');
     pisoY = alto - 2;
     for (const p of rocas) talla(p);
@@ -1261,7 +1245,7 @@
   }
   // En reposo se juntan a la izquierda, con el mismo hueco entre una y otra.
   function acomodarse(dt) {
-    if (op.suelta || (agarre && agarre.movido)) return false;
+    if (agarre && agarre.movido) return false;
     const hueco = 20 * esc, k = 1 - Math.exp(-9 * dt);
     let vivo = false, lugar = 0;
     for (const p of rocas) {
@@ -1289,11 +1273,9 @@
   }
   function chocar() {
     for (let pasada = 0; pasada < 4; pasada++) {
-      const orden = op.suelta ? [...rocas].sort((u, w) => u.x - w.x) : rocas;
       for (let i = 0; i < N - 1; i++) {
-        const a = orden[i], b = orden[i + 1], d = b.x - a.x, hace = a.der + b.izq + 3;
+        const a = rocas[i], b = rocas[i + 1], d = b.x - a.x, hace = a.der + b.izq + 3;
         if (d >= hace) continue;
-        if (op.suelta && (a.y >= cima(b) - 8 || b.y >= cima(a) - 8)) continue;   // una arriba de la otra: no se empujan
         const falta = hace - d;
         const fa = agarre && agarre.p === a && agarre.movido, fb = agarre && agarre.p === b && agarre.movido;
         const ma = fa ? 1e9 : a.m, mb = fb ? 1e9 : b.m, ka = fa ? 0 : fb ? 1 : mb / (ma + mb);
@@ -1323,67 +1305,40 @@
       if (agarre && agarre.p === p && agarre.movido) {
         const destino = agarre.x0 + (agarre.px - agarre.px0), dx = destino - p.x;
         p.x = destino;
-        if (op.suelta) {
-          // Levantada: sigue a la mano en las dos direcciones, sin rodar.
-          const y = Math.max(0, Math.min(pisoY - p.abajo - p.arriba, agarre.y0 + (agarre.py - agarre.py0))), dy = y - p.y;
-          p.y = y; p.vy = p.vy * .55 + (dy / dt) * .45; p.dormida = false;
-        } else { p.th += dx / p.R; p.rodo += Math.abs(dx) / esc; }
+        p.th += dx / p.R; p.rodo += Math.abs(dx) / esc;
         p.v = p.v * .55 + (dx / dt) * .45;
         if (Math.abs(p.v) > VMAX) p.v = Math.sign(p.v) * VMAX;
         vivo = true; pulir(p); medirRoca(p);
         continue;
       }
-      const apoyo = soporte(p), s0 = apoyo.h;
-      if (p.dormida && p.y > s0 + .5) p.dormida = false;   // le sacaron la de abajo
       if (p.dormida) { if (Math.abs(p.v) < 30) p.v = 0; else { p.dormida = false; p.calma = 0; } }
-      if (p.dormida && op.facetas && Math.abs(p.w || 0) > .5) p.dormida = false;
       if (p.dormida) {
-      } else if (op.facetas && p.y <= s0 + .01 && p.vy === 0) {
-        // Facetada en el piso: no rueda; se vuelca de cara en cara y cada golpe le saca fuerza.
-        p.y = s0;
-        const pend = (extremos(p, p.th + e)[0] - extremos(p, p.th - e)[0]) / (2 * e);
-        p.w = (p.w || 0) - (RODAR * pend / p.R) / Math.max(p.abajo, 1) * dt;
-        if (p.v) { p.w += (p.v / Math.max(p.abajo, 1) - p.w) * Math.min(1, 6 * dt); p.v *= Math.exp(-10 * dt); if (Math.abs(p.v) < 5) p.v = 0; }
-        p.w *= Math.exp(-3.2 * dt);
-        const antes = p.abajo, giro = p.w * dt;
-        p.th += giro; medirRoca(p);
-        p.x += giro * antes;
-        if (apoyo.sobre && Math.abs(p.x - apoyo.sobre.x) > (p.x > apoyo.sobre.x ? apoyo.sobre.der : apoyo.sobre.izq) * .8) p.x += Math.sign(p.x - apoyo.sobre.x) * 60 * dt;
-        if (Math.abs(p.w) < .35 && Math.abs(pend) < .06) { p.calma = (p.calma || 0) + dt; if (p.calma > .25) { p.dormida = true; p.w = 0; p.v = 0; } } else { p.calma = 0; vivo = true; }
-      } else if (p.y <= s0 + .01 && p.vy === 0) {
-        p.y = s0;
-        // Apoyada muy corrida sobre otra, se resbala hacia afuera.
-        if (apoyo.sobre && Math.abs(p.x - apoyo.sobre.x) > (p.x > apoyo.sobre.x ? apoyo.sobre.der : apoyo.sobre.izq) * .8) p.v += Math.sign(p.x - apoyo.sobre.x) * 900 * dt;
+      } else if (p.y <= .01 && p.vy === 0) {
+        p.y = 0;
         // Una piedra que no es redonda busca apoyarse en su lado más chato.
         const pend = (extremos(p, p.th + e)[0] - extremos(p, p.th - e)[0]) / (2 * e), ac = -RODAR * pend / p.R;
-        // Parada sobre una punta no se queda: cualquier temblor la vuelca.
-        const g2 = .3, abM = extremos(p, p.th - g2)[0], abP = extremos(p, p.th + g2)[0];
-        if (op.suelta && p.abajo > abM + .5 && p.abajo > abP + .5 && Math.abs(p.v) < 40) p.v += (abP < abM ? 1 : -1) * 120;
-        // Se duerme recién cuando está quieta y bien apoyada.
-        if (Math.abs(p.v) < 30 && (!op.suelta || Math.abs(pend) < .04)) { p.calma = (p.calma || 0) + dt; if (p.calma > .3) { p.dormida = true; p.v = 0; } } else p.calma = 0;
+        // Se duerme recién cuando está quieta.
+        if (Math.abs(p.v) < 30) { p.calma = (p.calma || 0) + dt; if (p.calma > .3) { p.dormida = true; p.v = 0; } } else p.calma = 0;
         p.v += ac * dt;
         p.v *= Math.exp(-FRENO * dt);
         const roce = ROCE * dt;
         // El roce frena el deslizamiento, pero no sostiene una piedra con el peso afuera del apoyo: esa rueda.
-        if (Math.abs(p.v) <= roce * 1.5 + Math.abs(ac) * dt && Math.abs(ac) < (op.suelta ? 25 : AGARRE)) p.v = 0;
+        if (Math.abs(p.v) <= roce * 1.5 + Math.abs(ac) * dt && Math.abs(ac) < AGARRE) p.v = 0;
         else p.v -= Math.sign(p.v) * Math.min(roce, Math.abs(p.v));
-        // Trabada contra la pared o contra otra, con el peso afuera: gira sobre su apoyo hasta asentarse.
-        if (op.suelta && Math.abs(ac) >= 25 && Math.abs(p.v) < 20) { p.th -= Math.sign(pend) * Math.min(2.5, Math.abs(ac) / 120) * dt; medirRoca(p); vivo = true; }
       } else {
-        p.vy -= (op.suelta ? GRAV * 1.35 : GRAV) * dt; p.y += p.vy * dt;   // en el cierre, más pesadas
-        if (op.facetas) { p.th += (p.w || 0) * dt; medirRoca(p); }
-        if (p.y <= s0) { p.y = s0; p.vy = -p.vy * (op.facetas ? .18 : .28); if (Math.abs(p.vy) < 60) p.vy = 0; if (op.facetas) p.w = (p.w || 0) * .5; }
+        p.vy -= GRAV * dt; p.y += p.vy * dt;
+        if (p.y <= 0) { p.y = 0; p.vy = -p.vy * .28; if (Math.abs(p.vy) < 60) p.vy = 0; }
       }
       // Pasado un segundo y medio de soltarla, roce extra: nada queda rodando ni balanceándose a la vista.
-      if (!agarre && performance.now() - tSuelta > 1500) { p.v *= Math.exp(-5 * dt); if (p.w) p.w *= Math.exp(-5 * dt); if (Math.abs(p.v) < 12) p.v = 0; }
+      if (!agarre && performance.now() - tSuelta > 1500) { p.v *= Math.exp(-5 * dt); if (Math.abs(p.v) < 12) p.v = 0; }
       if (Math.abs(p.v) > VMAX) p.v = Math.sign(p.v) * VMAX;
       if (p.v !== 0) {
         const dx = p.v * dt;
-        p.x += dx; if (!op.facetas) p.th += dx / p.R;
+        p.x += dx; p.th += dx / p.R;
         if (p.y === 0) { p.rodo += Math.abs(dx) / esc; pulir(p); }
         medirRoca(p);
       }
-      if (p.v !== 0 || p.y > s0 + .01 || p.vy !== 0) vivo = true;
+      if (p.v !== 0 || p.y > .01 || p.vy !== 0) vivo = true;
     }
     chocar();
     return vivo;
@@ -1393,7 +1348,6 @@
       const cy = pisoY - p.abajo - p.y;
       p.el.style.transform = `translate3d(${(p.x - p.caja / 2).toFixed(1)}px,${(cy - p.caja / 2).toFixed(1)}px,0)`;
       p.gira.style.transform = `rotate(${p.th.toFixed(3)}rad)`;
-      if (op.suelta) p.el.style.zIndex = agarre && agarre.p === p ? 9 : 2 + Math.round(p.y / 40);
       const k = 1 / (1 + p.y / 70);
       p.sombra.style.transform = `translate3d(0,${(p.abajo + p.y - 6).toFixed(1)}px,0) scale(${k.toFixed(2)})`;
       p.sombra.style.opacity = (.35 + .65 * k).toFixed(2);
@@ -1429,7 +1383,6 @@
     p.dormida = false; p.calma = 0;
     p.v += dir * (800 + Math.random() * 500);
     p.vy = 260 + Math.random() * 160; p.y = Math.max(p.y, .01);
-    if (op.facetas) p.w = p.v / p.R * .8;
     despertar();
   }
   lecho.addEventListener('pointerdown', ev => {
@@ -1437,16 +1390,15 @@
     const btn = ev.target.closest('.piedra');
     if (!btn) return;
     const rect = lecho.getBoundingClientRect(), px = ev.clientX - rect.left, p = rocas[+btn.dataset.i];
-    const py = rect.bottom - ev.clientY;
-    agarre = { id: ev.pointerId, px0: px, px, py0: py, py, movido: false, p, x0: p.x, y0: p.y, izq: rect.left, abajo: rect.bottom };
+    agarre = { id: ev.pointerId, px0: px, px, movido: false, p, x0: p.x, izq: rect.left };
     try { lecho.setPointerCapture(ev.pointerId); } catch (_) {}
     despertar();
   });
   lecho.addEventListener('pointermove', ev => {
     if (!agarre || ev.pointerId !== agarre.id) return;
-    agarre.px = ev.clientX - agarre.izq; agarre.py = agarre.abajo - ev.clientY;
-    if (!agarre.movido && Math.hypot(agarre.px - agarre.px0, op.suelta ? agarre.py - agarre.py0 : 0) > 6) {
-      agarre.movido = true; agarre.px0 = agarre.px; agarre.py0 = agarre.py; agarre.y0 = agarre.p.y; agarre.p.vy = 0;
+    agarre.px = ev.clientX - agarre.izq;
+    if (!agarre.movido && Math.abs(agarre.px - agarre.px0) > 6) {
+      agarre.movido = true; agarre.px0 = agarre.px; agarre.p.vy = 0;
       lecho.classList.add('agarrado');
     }
   });
@@ -1455,10 +1407,8 @@
     const a = agarre; agarre = null; tSuelta = performance.now();
     lecho.classList.remove('agarrado');
     try { lecho.releasePointerCapture(ev.pointerId); } catch (_) {}
-    // En el cierre, soltada queda donde está: cae derecho, sin seguir de largo.
-    if (op.suelta && a.movido) { a.p.v *= .1; a.p.vy = Math.min(0, a.p.vy) * .3; }
     // Tocar una piedra elige su trabajo; tocar la elegida la tira.
-    if (!a.movido && !cancelado) { if (!op.suelta && a.p.i !== elegida) op.elegir(a.p.i); else tirar(a.p); }
+    if (!a.movido && !cancelado) { if (a.p.i !== elegida) op.elegir(a.p.i); else tirar(a.p); }
     despertar();
   }
   lecho.addEventListener('pointerup', ev => soltarPiedra(ev, false));
@@ -1467,13 +1417,13 @@
     const btn = ev.target.closest('.piedra');
     if (!btn) return;
     const p = rocas[+btn.dataset.i];
-    if (muestrario) { if (!op.suelta) op.elegir(p.i); return; }
+    if (muestrario) { op.elegir(p.i); return; }
     if (ev.detail !== 0) return;   // los toques ya se resolvieron en pointerup
-    if (op.suelta || p.i === elegida) tirar(p); else op.elegir(p.i);
+    if (p.i === elegida) tirar(p); else op.elegir(p.i);
   });
   lecho.addEventListener('keydown', ev => {
     const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[ev.key];
-    if (!k || op.suelta) return;
+    if (!k) return;
     ev.preventDefault();
     op.mover(k);
     requestAnimationFrame(() => rocas[Math.max(0, Math.min(N - 1, elegida + k))].el.focus({ preventScroll: true }));
@@ -1567,25 +1517,12 @@
   anchoLecho = lecho.clientWidth;
   ponerModo(muestrario);
   if (muestrario) return { marcar };
-  if (!op.suelta) { rocas[N - 1].v = 520; rocas[0].v = -200; ubicar(); despertar(); }
-  else {
-    // El cierre: caen de a una, desde arriba, cuando el piso aparece en pantalla.
-    lecho.style.visibility = 'hidden';
-    const ver = new IntersectionObserver(e => {
-      if (!e[0].isIntersecting) return;
-      ver.disconnect();
-      rocas.forEach((p, i) => { p.y = 90 + i * 70; p.vy = 0; p.v = (i - 1) * 60; p.dormida = false; });
-      lecho.style.visibility = '';
-      ubicar(); despertar();
-    }, { threshold: .6 });
-    ver.observe(lecho);
-  }
+  rocas[N - 1].v = 520; rocas[0].v = -200; ubicar(); despertar();
   return { marcar };
   }
 
   const lechoTrabajos = crearLecho(document.getElementById('lecho'), PIEZAS.map(p => p.piedra), { nombres: PIEZAS.map(p => p.trabajo), cosas: PIEZAS.map(p => COSAS[p.cosa]), elegir: i => irA(i), mover: n => mover(n) });
   marcarPiedra = lechoTrabajos.marcar;
-  // El cierre: las mismas piedras de las pilas, sueltas sobre su piso, para jugar.
 
   /* ================= El pie: piedras de verdad para jugar ================= */
   // Cuerpos rígidos (Matter.js) con el contorno facetado de cada foto: caen, se vuelcan sobre sus caras,

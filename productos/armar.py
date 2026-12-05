@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Arma las páginas de producto de /e (quadra, toka, bondix, reclamapp) con textos.json y el diseño de /e. Uso: python3 armar.py"""
+"""Arma las páginas de producto del sitio (quadra, toka, bondix, reclamapp) y el 404 con textos.json. Uso: python3 armar.py"""
 import html, json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
 import seo
@@ -48,19 +48,6 @@ def dibujo(slug, clase='cosa'):
         partes.append(f'<circle class="{t[0]}" cx="{t[2]}" cy="{t[3]}" r="{t[4]}"/>' if t[1] == 'c' else f'<path class="{t[0]}" d="{e(t[1])}"{giro}/>')
     partes.append('</g>')
     return f'<svg class="{clase}" viewBox="{x0:g} {_ARRIBA:g} {x1 - x0:g} {y1 - _ARRIBA:g}" aria-hidden="true" focusable="false">{"".join(partes)}</svg>'
-# Colores de las piedras, los mismos de la grilla de servicios de /e
-TINTAS = ['#8e4315', '#3452ad', '#4c6013', '#9f3042', '#2d5d81', '#9f3318', '#5c4aa4', '#74530c']
-
-def texto(s):
-    return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', s)).strip()
-
-def seccion(fuente, ident):
-    m = re.search(r'<section[^>]*aria-labelledby="%s"[^>]*>(.*?)</section>' % ident, fuente, re.S)
-    return m.group(1) if m else ''
-
-def items(bloque):
-    return [(texto(h), texto(p)) for h, p in re.findall(r'<li[^>]*>\s*<h3>(.*?)</h3>\s*<p>(.*?)</p>\s*</li>', bloque, re.S)]
-
 # El texto vive en textos.json, de vos (Argentina): se tomó de las páginas de D y se pasó del usted al vos.
 CAPTURAS = json.loads((aqui / 'capturas/indice.json').read_text(encoding='utf-8'))
 TEXTOS = json.loads((aqui / 'textos.json').read_text(encoding='utf-8'))
