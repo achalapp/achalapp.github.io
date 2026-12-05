@@ -95,6 +95,9 @@
     transform: translateX(-50%) rotate(0deg); transform-origin: 50% 140%; transition: transform .9s cubic-bezier(.3, 1.3, .45, 1) calc((var(--k) + 1) * 80ms); }
   .abanico.abierto img { transform: translateX(calc(-50% + var(--k) * 62%)) rotate(calc(var(--k) * 9deg)); }
   .abanico img:nth-child(2) { z-index: 2; }
+  /* La pantalla real del producto, que se recorre de arriba abajo */
+  .recorrido { width: 100%; height: auto; display: block; transform: translateY(0); }
+  .recorrido.anda { transition: transform 5.5s cubic-bezier(.45, 0, .3, 1) .5s; transform: translateY(var(--baja, 0)); }
 
   /* El formulario del cierre */
   .formulario { display: grid; gap: 1.1rem 1.5rem; max-width: 880px; margin: clamp(1.5rem, 4vw, 2.5rem) 0 0; }
@@ -724,11 +727,13 @@ Error generating stack: `+s.message+`
   /* ================= Muestrario ================= */
 
   // Piedra y procedencia: datos buscados. Trabajo: muestra simulada o marcador.
+  // La piedra de cada producto se elige acá; las páginas de productos/ la toman de esta lista al armarse.
   // Tres productos de marca blanca, como interfaces simuladas.
   const PIEZAS = [
     { piedra: 'parda', trabajo: 'Quadra', muestra: 'estacionamiento', pagina: 'quadra', cosa: 'parquimetro' },
     { piedra: 'verde', trabajo: 'Toka', muestra: 'turnero', pagina: 'toka', cosa: 'cordon' },
     { piedra: 'oscura', trabajo: 'Bondix', muestra: 'transporte', pagina: 'bondix', cosa: 'colectivo' },
+    { piedra: 'ambar', trabajo: 'ReclamApp', captura: 'productos/capturas/reclamapp/reclamar-claro.webp', hasta: .82, pagina: 'reclamapp', cosa: 'farol' },
     // Lo que cada organización necesita: lleva al formulario del cierre.
     { piedra: 'gris', trabajo: 'A medida', propia: true, ancla: 'contacto', cosa: 'cinta' },
     // Oculto hasta tener ERP y CMS propios: { piedra: 'gris', trabajo: 'ERP', muestra: 'erp' }, { piedra: 'ambar', trabajo: 'CMS', muestra: 'cms' }
@@ -777,6 +782,19 @@ Error generating stack: `+s.message+`
       ['trazo', 'M192.6 82 C182 82 180 98 180 100 C181 112 205 112 205 99 C205 88 200 82 192.6 82 Z', 1],
       ['trazo fino', 'M186 104 L186 94 L199 94 L199 104 M186 99 L199 99', 1.2],
       ['trazo fino', 'M192.6 111 L192.6 116', 1.25]
+    ] },
+    // Bajo un farol apagado: el reclamo colgado del poste, el tilde, y vuelve la luz
+    farol: { foto: [40, 112, 113, 92], piso: 204, trazos: [
+      ['trazo', 'M188 204 C190 198.5 202 198.5 204 204', .1],
+      ['trazo', 'M196 200 L195.6 92', .2],
+      ['trazo', 'M195.6 92 C195.4 84 190 80 182 80 L176 80 C172 80 170 82 169 85', .5],
+      ['trazo', 'M158 97 L180 97 C180 90 175 85 169 85 C163 85 158 90 158 97 Z', .75],
+      ['trazo fino', 'M164 97 C164 102.5 174 102.5 174 97', .9],
+      ['trazo fino', 'M195.8 128 L203 136.5', 1.05],
+      ['tapa', 'M200 136 L214 136 L214 154 L200 154 Z', 1.1, 'rotate(-10 207 145)'],
+      ['trazo', 'M200 136 L214 136 L214 154 L200 154 Z', 1.1, 'rotate(-10 207 145)'],
+      ['trazo', 'M203 145.5 L206 149 L211 141', 1.35, 'rotate(-10 207 145)'],
+      ['trazo fino', 'M155 102 L149 104.5 M159 108 L155 113 M169 109.5 L169 116 M179 108 L183 113', 1.65]
     ] },
     // Medida con una cinta de costura, la punta colgando hasta el piso
     cinta: { foto: [50, 88, 111, 116], piso: 204, trazos: [
@@ -862,12 +880,25 @@ Error generating stack: `+s.message+`
     requestAnimationFrame(() => a.classList.add('abierto'));
   }
 
+  // Una pantalla real, más alta que la ficha: se baja despacio hasta donde termina su contenido (hasta, en fracción del alto) y queda ahí.
+  function recorrer(hueco, src, hasta = 1) {
+    let im = hueco.firstChild;
+    if (!im) { im = nodo('img', 'recorrido'); im.src = src; im.alt = ''; im.decoding = 'async'; hueco.appendChild(im); }
+    const ir = () => {
+      im.classList.remove('anda'); void im.offsetWidth;
+      im.style.setProperty('--baja', Math.min(0, hueco.clientHeight - im.offsetHeight * hasta) + 'px');
+      if (!quieto.matches) requestAnimationFrame(() => im.classList.add('anda'));
+    };
+    if (im.complete) ir(); else im.onload = ir;
+  }
+
   // Las muestras quedan montadas; al llegar a una, se vuelve a montar para que se reproduzca.
   const quitar = [];
   function montar(i) {
     const p = PIEZAS[i], hueco = fichas[i].querySelector('.escena');
     if (!hueco) return;
     if (p.propia) { abanico(hueco); return; }
+    if (p.captura) { recorrer(hueco, p.captura, p.hasta); return; }
     if (quitar[i]) quitar[i]();
     quitar[i] = window.PiezasTrabajos.montar(hueco, p.muestra);
   }
@@ -1708,6 +1739,7 @@ Error generating stack: `+s.message+`
       const c = document.createElement('canvas'); c.width = W; c.height = H;
       const g = c.getContext('2d'); g.drawImage(im, 0, 0, W, H);
       const d = g.getImageData(0, 0, W, H).data, pts = [];
+      im.silueta = { W, H, d };
       for (let y = 0; y < H; y++) {
         let a = -1, b = -1;
         for (let x = 0; x < W; x++) if (d[(y * W + x) * 4 + 3] > 140) { if (a < 0) a = x; b = x; }
@@ -1811,7 +1843,7 @@ Error generating stack: `+s.message+`
     window.addEventListener('mousemove', e => { if (agarreFin.body && fuera(e)) raton.mousemove(e); });
     window.addEventListener('touchmove', e => { if (agarreFin.body && fuera(e)) raton.mousemove(e); }, { passive: false });
     ['mouseup', 'touchend'].forEach(n => window.addEventListener(n, e => { if (raton.button === 0 && fuera(e)) raton.mouseup(e); }));
-    // Tocar una piedra sin arrastrarla la hace saltar; tocar el piso vacío deja caer una piedra nueva ahí.
+    // Tocar una piedra sin arrastrarla la hace saltar.
     let toque = null, fotosFin = [], siguiente = 3;
     Events.on(agarreFin, 'mousedown', () => {
       const en = Query.point(piezasFin.filter(p => p.enMesa).map(p => p.cuerpo), raton.position)[0];
@@ -1826,13 +1858,38 @@ Error generating stack: `+s.message+`
           Sleeping.set(toque.cuerpo, false);
           Body.setVelocity(toque.cuerpo, { x: (Math.random() - .5) * 5, y: -11 - Math.random() * 2 });
           Body.setAngularVelocity(toque.cuerpo, (Math.random() - .5) * .3);
-        } else if (fotosFin.length) soltarNueva(toque.x);
+        }
       }
       toque = null;
       correr();
     });
+    // Tocar un lugar vacío de todo el cierre (no solo de la mesa) deja caer una piedra nueva arriba de ese lugar.
+    // Vale con mouse y con el dedo; un arrastre o un desplazamiento de la página no cuenta.
+    const cierreFin = mesaFin.closest('section') || mesaFin.parentElement;
+    // Si el punto cae sobre la foto de la piedra (su silueta, no su caja).
+    function sobrePiedra(p, q) {
+      const b = p.cuerpo, s = p.f.im.silueta, dx = q.x - b.position.x, dy = q.y - b.position.y, c = Math.cos(-b.angle), n = Math.sin(-b.angle);
+      const x = (dx * c - dy * n + p.c.x) / p.w * s.W, y = (dx * n + dy * c + p.c.y) / p.h * s.H;
+      return x >= 0 && y >= 0 && x < s.W && y < s.H && s.d[(Math.floor(y) * s.W + Math.floor(x)) * 4 + 3] > 60;
+    }
+    let vacio = null;
+    cierreFin.addEventListener('pointerdown', e => {
+      vacio = null;
+      if (!e.isPrimary || e.button > 0 || e.target.closest('a,button,input,textarea,select,label,form')) return;
+      const r = mesaFin.getBoundingClientRect(), punto = { x: e.clientX - r.left, y: e.clientY - r.top };
+      if (piezasFin.some(p => p.enMesa && !p.yendo && sobrePiedra(p, punto))) return;
+      vacio = { id: e.pointerId, x: e.clientX, y: e.clientY, mx: punto.x };
+    });
+    cierreFin.addEventListener('pointercancel', () => { vacio = null; });
+    window.addEventListener('pointerup', e => {
+      const v = vacio; vacio = null;
+      if (!v || e.pointerId !== v.id || Math.hypot(e.clientX - v.x, e.clientY - v.y) > 10 || agarreFin.body || !fotosFin.length) return;
+      if (entrando) entrando(Infinity);
+      soltarNueva(v.mx);
+      correr();
+    });
     function nuevaPieza(f, w) {
-      const p = { ...cuerpoDe(f, w), enMesa: false };
+      const p = { ...cuerpoDe(f, w), f, enMesa: false };
       const el = p.el = document.createElement('img');
       el.src = f.im.src; el.alt = ''; el.draggable = false; el.decoding = 'async';
       el.style.width = p.w + 'px'; el.style.height = p.h + 'px'; el.style.visibility = 'hidden';
@@ -1857,10 +1914,10 @@ Error generating stack: `+s.message+`
       if (agarreFin.body === p.cuerpo) { agarreFin.body = agarreFin.constraint.bodyB = null; }
       p.el.style.transition = 'opacity .35s'; p.el.style.opacity = '0';
       setTimeout(() => {
+        // Lo que estaba apoyado en ella cae; lo demás sigue quieto.
+        for (const par of motor.pairs.list) if (par.isActive && (par.bodyA === p.cuerpo || par.bodyB === p.cuerpo)) Sleeping.set(par.bodyA === p.cuerpo ? par.bodyB : par.bodyA, false);
         Composite.remove(motor.world, p.cuerpo);
         p.el.remove(); piezasFin.splice(piezasFin.indexOf(p), 1);
-        // Lo que estaba apoyado en ella cae.
-        for (const q of piezasFin) if (q.enMesa) Sleeping.set(q.cuerpo, false);
         correr();
       }, 350);
     }

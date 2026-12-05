@@ -153,5 +153,41 @@
    "Cuando haya una fuente oficial, se suman las llegadas en vivo desde el GPS de la flota y el saldo de la tarjeta."
   ],
   "datos_extra": "La ubicación de cada pasajero se usa en su propio teléfono."
+ },
+ "reclamapp": {
+  "frase": "lleva cada reclamo de tu ciudad hasta su respuesta.",
+  "entrada": "Cada reclamo con su número, su plazo y la respuesta de tu equipo por escrito, con tu marca. El vecino lo sigue paso a paso desde el teléfono.",
+  "otro": "Los reclamos de la calle, atendidos por área y con plazo.",
+  "reciben": [
+   [
+    "Un aviso desde la calle.",
+    "Desde el navegador del teléfono, el vecino elige qué pasa, marca el lugar en el mapa y suma hasta tres fotos. Con poca señal, el reclamo se guarda y sale solo al volver."
+   ],
+   [
+    "Un número y un plazo.",
+    "Al enviar recibe el número del reclamo, el área que lo atiende y en cuántos días hábiles responde, junto con un enlace para seguirlo."
+   ],
+   [
+    "Cada paso, a la vista.",
+    "En su enlace, el vecino ve cada cambio con el texto de tu equipo y, en las categorías que la piden, la foto del arreglo. Si activa los avisos, cada cambio le llega al teléfono."
+   ],
+   [
+    "Cada área, con su bandeja.",
+    "Cada operador ve los reclamos de las áreas que le asignás, con los vencidos arriba. Responde con tus plantillas, deriva a otra área y cierra con foto. Vos ves todas las áreas juntas."
+   ],
+   [
+    "La última palabra, del vecino.",
+    "Al cierre, califica la respuesta con un toque. Dentro de los siete días lo puede reabrir, con una foto nueva si hace falta, y vuelve a la bandeja con plazo nuevo."
+   ],
+   [
+    "Tus categorías, tus plazos.",
+    "Categorías, preguntas, áreas, plazos en días hábiles y qué pide foto se cambian desde el panel y valen desde el próximo reclamo."
+   ]
+  ],
+  "sigue": [
+   "Arrancás con luz, baches y basura, y sumás cada categoría desde el panel.",
+   "Cuando lo necesites, se suman el seguimiento por email, la carga de reclamos en la mesa de atención, un tablero de respuesta por área y novedades por barrio."
+  ],
+  "datos_extra": "Reclamos, fotos y respuestas quedan en esa base, y cada vecino sigue el suyo con un enlace propio."
  }
 }

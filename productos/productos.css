@@ -49,6 +49,7 @@ li p { margin: .7em 0 0; font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height:
 .otros b { font-size: clamp(2rem, 4.6vw, 4rem); line-height: 1; letter-spacing: -.045em; font-weight: 600; }
 .otros span { font-size: clamp(1.1rem, 1.8vw, 1.5rem); line-height: 1.2; max-width: 26ch; }
 .otros a:hover b { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; }
+@media (min-width: 1000px) { .otros { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 600px) { .otros { grid-template-columns: 1fr; } }
 
 /* Cierre */

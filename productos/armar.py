@@ -1,15 +1,22 @@
 #!/usr/bin/env python3
-"""Arma las páginas de producto de /e (quadra, toka, bondix) con textos.json y el diseño de /e. Uso: python3 armar.py"""
+"""Arma las páginas de producto de /e (quadra, toka, bondix, reclamapp) con textos.json y el diseño de /e. Uso: python3 armar.py"""
 import html, json, pathlib, re
 
 ESTUDIO = 'Achalapp'
 aqui = pathlib.Path(__file__).parent
 
 PRODUCTOS = {
-    'quadra': {'piedra': '../piedras/piedra-03-hd.webp', 'muestra': 'estacionamiento', 'acento': '#8e4315'},
-    'toka':   {'piedra': '../piedras/piedra-07-hd.webp', 'muestra': 'turnero',         'acento': '#4c6013'},
-    'bondix': {'piedra': '../piedras/piedra-13-hd.webp', 'muestra': 'transporte',      'acento': '#2d5d81', 'portada': 'capturas/bondix/inicio-claro.webp'},
+    'quadra': {'muestra': 'estacionamiento', 'acento': '#8e4315'},
+    'toka':   {'muestra': 'turnero',         'acento': '#4c6013'},
+    'bondix': {'muestra': 'transporte',      'acento': '#2d5d81', 'portada': 'capturas/bondix/inicio-claro.webp'},
+    'reclamapp': {'acento': '#74530c', 'portada': 'capturas/reclamapp/donde-claro.webp'},
 }
+# La piedra de cada producto es la de su ficha en el carrusel de la portada (PIEZAS y FOTOS en index.fuente.html).
+_portada = (aqui.parent / 'index.fuente.html').read_text(encoding='utf-8')
+_fotos = dict(re.findall(r"(\w+):\s*\{\s*src:\s*'(piedras/[^']+)'", _portada))
+for _clave, _pagina in re.findall(r"\{\s*piedra:\s*'(\w+)'[^}]*?pagina:\s*'(\w+)'", _portada):
+    if _pagina in PRODUCTOS: PRODUCTOS[_pagina]['piedra'] = '../' + _fotos[_clave]
+assert all('piedra' in p for p in PRODUCTOS.values()), PRODUCTOS
 # Colores de las piedras, los mismos de la grilla de servicios de /e
 TINTAS = ['#8e4315', '#3452ad', '#4c6013', '#9f3042', '#2d5d81', '#9f3318', '#5c4aa4', '#74530c']
 
@@ -26,7 +33,7 @@ def items(bloque):
 # El texto vive en textos.json, de vos (Argentina): se tomó de las páginas de D y se pasó del usted al vos.
 CAPTURAS = json.loads((aqui / 'capturas/indice.json').read_text(encoding='utf-8'))
 TEXTOS = json.loads((aqui / 'textos.json').read_text(encoding='utf-8'))
-NOMBRES = {'quadra': 'Quadra', 'toka': 'Toka', 'bondix': 'Bondix'}
+NOMBRES = {'quadra': 'Quadra', 'toka': 'Toka', 'bondix': 'Bondix', 'reclamapp': 'ReclamApp'}
 
 def leer(slug):
     t, c, n = TEXTOS[slug], TEXTOS['_comun'], NOMBRES[slug]
@@ -41,6 +48,7 @@ DEMO = {
     'quadra': ['App del conductor', 'Pago por QR', 'Inspector', 'Panel'],
     'toka':   ['Turno en el teléfono', 'Tablet de la entrada', 'Puesto de atención', 'Pantalla del local', 'Panel'],
     'bondix': ['Cerca tuyo', 'Viaje', 'Panel'],
+    'reclamapp': ['Reclamar', 'Seguimiento', 'Bandeja', 'Panel'],
 }
 
 def pantallas(slug):

@@ -256,5 +256,79 @@
       "formato": "escritorio",
       "modo": "oscuro"
     }
+  ],
+  "reclamapp": [
+    {
+      "archivo": "reclamapp/reclamar-claro.webp",
+      "superficie": "Reclamar",
+      "formato": "telefono",
+      "modo": "claro"
+    },
+    {
+      "archivo": "reclamapp/reclamar-oscuro.webp",
+      "superficie": "Reclamar",
+      "formato": "telefono",
+      "modo": "oscuro"
+    },
+    {
+      "archivo": "reclamapp/donde-claro.webp",
+      "superficie": "Dónde",
+      "formato": "telefono",
+      "modo": "claro"
+    },
+    {
+      "archivo": "reclamapp/donde-oscuro.webp",
+      "superficie": "Dónde",
+      "formato": "telefono",
+      "modo": "oscuro"
+    },
+    {
+      "archivo": "reclamapp/enviado-claro.webp",
+      "superficie": "Enviado",
+      "formato": "telefono",
+      "modo": "claro"
+    },
+    {
+      "archivo": "reclamapp/enviado-oscuro.webp",
+      "superficie": "Enviado",
+      "formato": "telefono",
+      "modo": "oscuro"
+    },
+    {
+      "archivo": "reclamapp/seguimiento-claro.webp",
+      "superficie": "Seguimiento",
+      "formato": "telefono",
+      "modo": "claro"
+    },
+    {
+      "archivo": "reclamapp/seguimiento-oscuro.webp",
+      "superficie": "Seguimiento",
+      "formato": "telefono",
+      "modo": "oscuro"
+    },
+    {
+      "archivo": "reclamapp/bandeja-claro.webp",
+      "superficie": "Bandeja",
+      "formato": "escritorio",
+      "modo": "claro"
+    },
+    {
+      "archivo": "reclamapp/bandeja-oscuro.webp",
+      "superficie": "Bandeja",
+      "formato": "escritorio",
+      "modo": "oscuro"
+    },
+    {
+      "archivo": "reclamapp/panel-claro.webp",
+      "superficie": "Panel",
+      "formato": "escritorio",
+      "modo": "claro"
+    },
+    {
+      "archivo": "reclamapp/panel-oscuro.webp",
+      "superficie": "Panel",
+      "formato": "escritorio",
+      "modo": "oscuro"
+    }
   ]
 }
