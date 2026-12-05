@@ -11,7 +11,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="piezas/piezas.css">
 <style>
   /* Escala tipográfica del sitio: 9 pasos (--e-*), compartidos por el inicio y las páginas de producto.
      Quedan literales la marca (.marca), el título de las fichas (.ficha-pie) y la segunda frase del inicio (.somos). */
@@ -101,7 +100,6 @@
   }
   .plato { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; flex: none; width: 52px; height: 52px; }
   .escena { flex: none; height: calc((var(--cw) - 20px) * 340 / 358); border-radius: 14px; overflow: hidden; background: #fff; pointer-events: none; display: grid; align-content: start; }
-  .escena .ss-cursor { display: none !important; }
   /* A medida: tres pantallas en abanico */
   .abanico { position: relative; height: 100%; min-height: 100%; background: #111; }
   .escena:has(.abanico) { align-content: stretch; background: #111; }
@@ -127,7 +125,6 @@
   .formulario button:focus-visible { outline: 3px solid var(--blanco); outline-offset: 3px; }
   .formulario .listo { grid-column: 1 / -1; margin: 0; font-size: var(--e-bajada); font-weight: var(--e-bajada-peso); line-height: var(--e-bajada-alto); letter-spacing: var(--e-bajada-esp); }
   .formulario + .mail { margin-top: clamp(2rem, 5vw, 3.5rem); }
-  .vacia { flex: none; height: calc((var(--cw) - 20px) * 340 / 358); border-radius: 12px; display: grid; place-items: center; background: rgb(255 255 255 / .14); }
   .ficha-pie { margin-top: auto; height: 76px; padding: 0 10px 0 6px; overflow: hidden; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .8rem; }
   .ficha[aria-hidden="false"] { cursor: pointer; }
   .ficha-enlace { color: inherit; text-decoration: none; }
@@ -415,7 +412,6 @@
 </main>
 
 <script src="vendor/matter.min.js"></script>
-<script src="piezas/piezas.js"></script>
 <script>
 (() => {
   'use strict';
@@ -535,13 +531,12 @@
 
   /* ================= Muestrario ================= */
 
-  // Piedra y procedencia: datos buscados. Trabajo: muestra simulada o marcador.
+  // Cada producto con una pantalla real (captura) que se recorre hasta donde termina su contenido (hasta).
   // La piedra de cada producto se elige acá; las páginas de productos/ la toman de esta lista al armarse.
-  // Tres productos de marca blanca, como interfaces simuladas.
   const PIEZAS = [
-    { piedra: 'p20', trabajo: 'Quadra', muestra: 'estacionamiento', pagina: 'quadra', cosa: 'parquimetro' },
-    { piedra: 'p07', trabajo: 'Toka', muestra: 'turnero', pagina: 'toka', cosa: 'cordon' },
-    { piedra: 'p23', trabajo: 'Bondix', muestra: 'transporte', pagina: 'bondix', cosa: 'colectivo' },
+    { piedra: 'p20', trabajo: 'Quadra', captura: 'productos/capturas/quadra/conductor-inicio-claro.webp', pagina: 'quadra', cosa: 'parquimetro' },
+    { piedra: 'p07', trabajo: 'Toka', captura: 'productos/capturas/toka/telefono-elegir-claro.webp', hasta: .62, pagina: 'toka', cosa: 'cordon' },
+    { piedra: 'p23', trabajo: 'Bondix', captura: 'productos/capturas/bondix/viaje-claro.webp', hasta: .64, pagina: 'bondix', cosa: 'colectivo' },
     { piedra: 'p19', trabajo: 'ReclamApp', captura: 'productos/capturas/reclamapp/reclamar-claro.webp', hasta: .82, pagina: 'reclamapp', cosa: 'farol' },
     // Lo que cada organización necesita: lleva al formulario del cierre.
     { piedra: 'p17', trabajo: 'A medida', propia: true, ancla: 'contacto', cosa: 'cinta' },
@@ -658,13 +653,8 @@
     const f = nodo('article', 'ficha');
     f.dataset.i = i;
     const pie = nodo('div', 'ficha-pie');
-    let cuerpo;
-    if (window.PiezasTrabajos) {
-      cuerpo = nodo('div', 'escena');
-      cuerpo.setAttribute('aria-hidden', 'true');
-    } else {
-      cuerpo = nodo('div', 'vacia');
-    }
+    const cuerpo = nodo('div', 'escena');
+    cuerpo.setAttribute('aria-hidden', 'true');
     const piedra = plato(p, i);
     piedra.setAttribute('aria-hidden', 'true');
     const k = escritos.findIndex(a => a.getAttribute('href') === (p.ancla ? '#' + p.ancla : 'productos/' + p.pagina + '.html'));
@@ -704,15 +694,10 @@
     if (im.complete) ir(); else im.onload = ir;
   }
 
-  // Las muestras quedan montadas; al llegar a una, se vuelve a montar para que se reproduzca.
-  const quitar = [];
+  // Al llegar a una ficha, su pantalla vuelve a empezar.
   function montar(i) {
     const p = PIEZAS[i], hueco = fichas[i].querySelector('.escena');
-    if (!hueco) return;
-    if (p.propia) { abanico(hueco); return; }
-    if (p.captura) { recorrer(hueco, p.captura, p.hasta); return; }
-    if (quitar[i]) quitar[i]();
-    quitar[i] = window.PiezasTrabajos.montar(hueco, p.muestra);
+    if (p.propia) abanico(hueco); else recorrer(hueco, p.captura, p.hasta);
   }
 
   let marcarPiedra = () => {};

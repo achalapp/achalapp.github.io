@@ -8,9 +8,9 @@ ESTUDIO = 'Achalapp'
 aqui = pathlib.Path(__file__).parent
 
 PRODUCTOS = {
-    'quadra': {'muestra': 'estacionamiento', 'acento': '#8e4315'},
-    'toka':   {'muestra': 'turnero',         'acento': '#4c6013'},
-    'bondix': {'muestra': 'transporte',      'acento': '#2d5d81', 'portada': 'capturas/bondix/inicio-claro.webp'},
+    'quadra': {'acento': '#8e4315', 'portada': 'capturas/quadra/conductor-sesion-claro.webp'},
+    'toka':   {'acento': '#4c6013', 'portada': 'capturas/toka/telefono-turno-claro.webp'},
+    'bondix': {'acento': '#2d5d81', 'portada': 'capturas/bondix/inicio-claro.webp'},
     'reclamapp': {'acento': '#74530c', 'portada': 'capturas/reclamapp/donde-claro.webp'},
 }
 # La piedra de cada producto es la de su ficha en el carrusel de la portada (PIEZAS y FOTOS en index.fuente.html).
@@ -109,12 +109,10 @@ def pagina(slug, d):
     titulo = f"{d['titulo']} | {ESTUDIO}"
     descripcion = d['descripcion']
     url = f'productos/{slug}.html'
-    captura = p.get('portada') or next(f'capturas/{c["archivo"]}' for c in CAPTURAS[slug] if c['modo'] == 'claro' and c['superficie'] == DEMO[slug][0])
+    captura = p['portada']
     buscadores = (seo.cabeza(url, titulo, descripcion, f'og/{slug}.jpg', f'Pantalla de {d["nombre"]}.', ESTUDIO) + '\n'
                   + seo.ld_producto(ESTUDIO, slug, d['nombre'], descripcion, SERVICIO[slug], 'productos/' + captura))
-    portada = f'<div class="portada-telefono"><img src="{p["portada"]}" alt="Pantalla de {e(d["nombre"])}." {medida(p["portada"])} fetchpriority="high" decoding="async"></div>' if p.get('portada') else ''
-    # La escena animada de piezas.js solo la usan los productos sin portada.
-    piezas = '' if p.get('portada') else '<script src="../piezas/piezas.js"></script>\n'
+    portada = f'<div class="portada-telefono"><img src="{captura}" alt="Pantalla de {e(d["nombre"])}." {medida(captura)} fetchpriority="high" decoding="async"></div>'
     return f'''<!doctype html>
 <html lang="es-AR">
 <head>
@@ -128,7 +126,6 @@ def pagina(slug, d):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../piezas/piezas.css">
 <link rel="stylesheet" href="productos.css">
 </head>
 <body style="--acento:{p['acento']}">
@@ -140,7 +137,7 @@ def pagina(slug, d):
       <h1 id="titular"><span class="nombre">{e(d['nombre'])}</span> {e(d['frase'])}</h1>
       <p class="entrada">{e(d['entrada'])}</p>
     </div>
-    {portada or f'<div class="pantalla"><div class="escena" data-muestra="{p["muestra"]}" role="img" aria-label="Pantalla de {e(d["nombre"])}."></div></div>'}
+    {portada}
   </section>
 {pantallas(slug)}  <section class="banda blanca" aria-labelledby="t-reciben">
     <h2 id="t-reciben">Lo que recibís</h2>
@@ -169,11 +166,8 @@ def pagina(slug, d):
     <p class="linea">Córdoba, Argentina</p>
   </section>
 </main>
-{piezas}<script>
+<script>
 (() => {{
-  // La pantalla del producto, andando.
-  const hueco = document.querySelector('[data-muestra]');
-  if (window.PiezasTrabajos && hueco) window.PiezasTrabajos.montar(hueco, hueco.dataset.muestra);
   // El destinatario del enlace sigue en cada página.
   const para = new URLSearchParams(location.search).get('para');
   if (para) document.querySelectorAll('a[data-interno]').forEach(a => {{ const u = new URL(a.getAttribute('href'), location.href); u.searchParams.set('para', para); a.href = u.pathname + u.search; }});
@@ -208,7 +202,6 @@ def no_existe():
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/piezas/piezas.css">
 <link rel="stylesheet" href="/productos/productos.css">
 <style>@media (min-width: 1000px) {{ .otros {{ grid-template-columns: repeat(4, 1fr); }} }}</style>
 </head>

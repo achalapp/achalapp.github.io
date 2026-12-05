@@ -10,7 +10,7 @@ a { color: inherit; }
 .cabecera { padding: 1.1rem var(--gutter); }
 .marca { font-weight: 600; font-size: 1.25rem; letter-spacing: -.01em; text-decoration: none; }
 
-/* La portada del producto: la frase y la pantalla andando */
+/* La portada del producto: la frase y la pantalla */
 .hero { display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: center; padding: clamp(2rem, 5vw, 4rem) var(--gutter) clamp(3.5rem, 8vw, 7rem); }
 @media (min-width: 960px) { .hero { grid-template-columns: 1.15fr 1fr; } }
 .piedra { display: block; width: auto; max-width: 100%; height: clamp(104px, 12vw, 160px); overflow: visible; margin-bottom: clamp(.75rem, 1.6vw, 1.4rem); }
@@ -21,9 +21,6 @@ a { color: inherit; }
 .hero .tapa { fill: var(--negro); }
 .hero h1 { margin: 0; max-width: 15ch; font-size: var(--e-portada); font-weight: var(--e-portada-peso); line-height: var(--e-portada-alto); letter-spacing: var(--e-portada-esp); text-wrap: balance; }
 .entrada { margin: clamp(1.25rem, 2.5vw, 2rem) 0 0; max-width: 30ch; font-size: var(--e-entrada); font-weight: var(--e-entrada-peso); line-height: var(--e-entrada-alto); letter-spacing: var(--e-entrada-esp); }
-.pantalla { background: var(--blanco); color: var(--negro); border-radius: 22px; padding: 10px; max-width: 520px; width: 100%; justify-self: center; box-shadow: 0 30px 60px -30px rgb(0 0 0 / .7); }
-.escena { border-radius: 14px; overflow: hidden; aspect-ratio: 358 / 340; display: grid; align-content: start; }
-.escena .ss-cursor { display: none !important; }
 
 /* Bandas */
 .banda { padding: clamp(3.5rem, 9vw, 8rem) var(--gutter); }

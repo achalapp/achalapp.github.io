@@ -72,7 +72,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../piezas/piezas.css">
 <link rel="stylesheet" href="productos.css">
 </head>
 <body style="--acento:#74530c">
@@ -143,9 +142,6 @@
 </main>
 <script>
 (() => {
-  // La pantalla del producto, andando.
-  const hueco = document.querySelector('[data-muestra]');
-  if (window.PiezasTrabajos && hueco) window.PiezasTrabajos.montar(hueco, hueco.dataset.muestra);
   // El destinatario del enlace sigue en cada página.
   const para = new URLSearchParams(location.search).get('para');
   if (para) document.querySelectorAll('a[data-interno]').forEach(a => { const u = new URL(a.getAttribute('href'), location.href); u.searchParams.set('para', para); a.href = u.pathname + u.search; });

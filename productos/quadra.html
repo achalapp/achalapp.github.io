@@ -41,7 +41,7 @@
    "url": "https://achalapp.github.io/productos/quadra.html",
    "description": "Quadra es el estacionamiento medido de tu ciudad, con tu marca. Los conductores pagan desde el teléfono o con el QR del cartel, y lo recaudado entra a tu cuenta.",
    "serviceType": "Estacionamiento medido",
-   "image": "https://achalapp.github.io/productos/capturas/quadra/conductor-inicio-claro.webp",
+   "image": "https://achalapp.github.io/productos/capturas/quadra/conductor-sesion-claro.webp",
    "inLanguage": "es-AR",
    "provider": {
     "@id": "https://achalapp.github.io/#organizacion"
@@ -72,7 +72,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../piezas/piezas.css">
 <link rel="stylesheet" href="productos.css">
 </head>
 <body style="--acento:#8e4315">
@@ -84,7 +83,7 @@
       <h1 id="titular"><span class="nombre">Quadra</span> cobra el estacionamiento de tu ciudad.</h1>
       <p class="entrada">El estacionamiento medido de tu ciudad en un solo sistema: cada cuadra, cada patente y cada pago, con tu marca. Lo recaudado entra directo a tu cuenta.</p>
     </div>
-    <div class="pantalla"><div class="escena" data-muestra="estacionamiento" role="img" aria-label="Pantalla de Quadra."></div></div>
+    <div class="portada-telefono"><img src="capturas/quadra/conductor-sesion-claro.webp" alt="Pantalla de Quadra." width="780" height="1688" fetchpriority="high" decoding="async"></div>
   </section>
   <section class="banda versiones" aria-labelledby="t-pantallas">
     <div class="versiones-cab">
@@ -141,12 +140,8 @@
     <p class="linea">Córdoba, Argentina</p>
   </section>
 </main>
-<script src="../piezas/piezas.js"></script>
 <script>
 (() => {
-  // La pantalla del producto, andando.
-  const hueco = document.querySelector('[data-muestra]');
-  if (window.PiezasTrabajos && hueco) window.PiezasTrabajos.montar(hueco, hueco.dataset.muestra);
   // El destinatario del enlace sigue en cada página.
   const para = new URLSearchParams(location.search).get('para');
   if (para) document.querySelectorAll('a[data-interno]').forEach(a => { const u = new URL(a.getAttribute('href'), location.href); u.searchParams.set('para', para); a.href = u.pathname + u.search; });
