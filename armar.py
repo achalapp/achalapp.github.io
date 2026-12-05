@@ -31,7 +31,11 @@ def foto(m):
     datos = base64.b64encode((aqui / m.group(1)).read_bytes()).decode('ascii')
     return "'data:image/" + m.group(2) + ";base64," + datos + "'"
 html, n_fotos = re.subn(r"'(piedras/[^'/]+\.(png|webp))'", foto, html)
-assert n_fotos == 8, n_fotos
+assert n_fotos == 11, n_fotos
+# Las que caen en el pie al tocar: las 26 de la colección, chicas (el pie las pide por número).
+for hd in sorted((aqui / 'piedras').glob('piedra-??-hd.webp')):
+    seo.piedra('piedras/' + hd.name, 'chica')
+assert len(list((aqui / 'piedras/chica').glob('piedra-??.webp'))) == 26
 
 # El CSS de las piezas va adentro: así el primer pintado no espera otro pedido.
 css = (aqui / 'piezas/piezas.css').read_text(encoding='utf-8')

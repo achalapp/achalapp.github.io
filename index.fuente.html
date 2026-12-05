@@ -315,8 +315,8 @@
     </svg>
     <!-- La foto de cada piedra la pone el script en data-foto (x y ancho alto), debajo del dibujo -->
     <ol class="fases" id="fases">
-      <li data-piedra="ambar">
-        <svg class="objeto" viewBox="22 0 200 180" data-foto="40 19 134 109" aria-hidden="true" focusable="false">
+      <li data-piedra="p01">
+        <svg class="objeto" viewBox="22 0 200 180" data-foto="62 19 89 109" aria-hidden="true" focusable="false">
           <ellipse class="suelo" cx="112" cy="171" rx="60" ry="4"/>
           <g filter="url(#pulso)">
             <path class="trazo" pathLength="1" style="--d:.1s" d="M140 24 C158 23.5 172 38 172 56 C172.5 74 158 88 140 88 C122 88.5 108 74 108 56 C107.5 39 121 24.5 137 24 C141 23.9 144 24.4 147 25.4"/>
@@ -327,8 +327,8 @@
         </svg>
         <p><strong>Entender</strong> <span>el negocio y la meta.</span></p>
       </li>
-      <li data-piedra="verde">
-        <svg class="objeto" viewBox="21 -6 200 180" data-foto="88 11 66 110" aria-hidden="true" focusable="false">
+      <li data-piedra="p26">
+        <svg class="objeto" viewBox="21 -6 200 180" data-foto="77 28 88 93" aria-hidden="true" focusable="false">
           <g filter="url(#pulso)">
             <path class="trazo" pathLength="1" style="--d:.1s" d="M76 117 C100 116.4 140 116.6 166 117.4 L165 124 C140 124.6 100 124.4 77 124 Z"/>
             <path class="trazo" pathLength="1" style="--d:.45s" d="M84 124.5 L85.5 165"/>
@@ -350,8 +350,8 @@
         </svg>
         <p><strong>Mostrar</strong> <span>el avance funcionando, cada semana.</span></p>
       </li>
-      <li data-piedra="parda">
-        <svg class="objeto" viewBox="42 0 200 180" data-foto="66 42 108 125" aria-hidden="true" focusable="false">
+      <li data-piedra="p05">
+        <svg class="objeto" viewBox="42 0 200 180" data-foto="68 42 105 125" aria-hidden="true" focusable="false">
           <ellipse class="suelo" cx="118" cy="170" rx="54" ry="4"/>
           <path class="sombra-trazo" pathLength="1" style="--d:.1s" d="M121 46 C141 78 143 130 121 166"/>
           <path class="sombra-trazo" pathLength="1" style="--d:.5s" d="M74 106 C98 119 144 119 168 103"/>
@@ -370,8 +370,8 @@
         </svg>
         <p><strong>Entregar</strong> <span>el producto, funcionando.</span></p>
       </li>
-      <li data-piedra="gris">
-        <svg class="objeto" viewBox="20 0 200 180" data-foto="64 62 110 116" aria-hidden="true" focusable="false">
+      <li data-piedra="p24">
+        <svg class="objeto" viewBox="20 0 200 180" data-foto="61 62 115 116" aria-hidden="true" focusable="false">
           <ellipse class="suelo" cx="119" cy="177" rx="56" ry="4"/>
           <g transform="translate(-1 -5)">
             <g class="fantasma" style="--d:.3s; --o:1"><path filter="url(#pulso)" d="M91 72 C88 60 102 50 121 49.5 C140 49 153 56 151 67 C150 76 139 79 121 79 C104 79 93 78 91 72 Z"/></g>
@@ -509,11 +509,17 @@
   // Recortes en alta definición de la foto del dueño, copiados de ../piedras/. `tope` es el tamaño máximo
   // en px CSS que cada una aguanta nítida en pantalla retina (max_css_px_retina de su indice.json).
   const FOTOS = {
-    parda: { src: 'piedras/piedra-03-hd.webp', w: 866, h: 1000, tope: [433, 500] },
-    verde: { src: 'piedras/piedra-07-hd.webp', w: 604, h: 1000, tope: [302, 500] },
-    gris:  { src: 'piedras/piedra-02-hd.webp', w: 950, h: 1000, tope: [475, 500] },
-    ambar: { src: 'piedras/piedra-04-hd.webp', w: 1000, h: 816, tope: [500, 408] },
-    oscura: { src: 'piedras/piedra-13-hd.webp', w: 949, h: 1000, tope: [474, 500] }
+    p01: { src: 'piedras/piedra-01-hd.webp', w: 815, h: 1000, tope: [407, 500] },
+    p05: { src: 'piedras/piedra-05-hd.webp', w: 842, h: 1000, tope: [421, 500] },
+    p07: { src: 'piedras/piedra-07-hd.webp', w: 601, h: 1000, tope: [300, 500] },
+    p08: { src: 'piedras/piedra-08-hd.webp', w: 937, h: 1000, tope: [468, 500] },
+    p10: { src: 'piedras/piedra-10-hd.webp', w: 1000, h: 592, tope: [500, 296] },
+    p17: { src: 'piedras/piedra-17-hd.webp', w: 941, h: 1000, tope: [470, 500] },
+    p19: { src: 'piedras/piedra-19-hd.webp', w: 470, h: 1000, tope: [235, 500] },
+    p20: { src: 'piedras/piedra-20-hd.webp', w: 950, h: 1000, tope: [475, 500] },
+    p23: { src: 'piedras/piedra-23-hd.webp', w: 1000, h: 387, tope: [500, 193] },
+    p24: { src: 'piedras/piedra-24-hd.webp', w: 994, h: 1000, tope: [497, 500] },
+    p26: { src: 'piedras/piedra-26-hd.webp', w: 945, h: 1000, tope: [472, 500] }
   };
   function dibujarPiedra(clave) {
     const f = FOTOS[clave], img = document.createElement('img');
@@ -531,12 +537,12 @@
   // La piedra de cada producto se elige acá; las páginas de productos/ la toman de esta lista al armarse.
   // Tres productos de marca blanca, como interfaces simuladas.
   const PIEZAS = [
-    { piedra: 'parda', trabajo: 'Quadra', muestra: 'estacionamiento', pagina: 'quadra', cosa: 'parquimetro' },
-    { piedra: 'verde', trabajo: 'Toka', muestra: 'turnero', pagina: 'toka', cosa: 'cordon' },
-    { piedra: 'oscura', trabajo: 'Bondix', muestra: 'transporte', pagina: 'bondix', cosa: 'colectivo' },
-    { piedra: 'ambar', trabajo: 'ReclamApp', captura: 'productos/capturas/reclamapp/reclamar-claro.webp', hasta: .82, pagina: 'reclamapp', cosa: 'farol' },
+    { piedra: 'p20', trabajo: 'Quadra', muestra: 'estacionamiento', pagina: 'quadra', cosa: 'parquimetro' },
+    { piedra: 'p07', trabajo: 'Toka', muestra: 'turnero', pagina: 'toka', cosa: 'cordon' },
+    { piedra: 'p23', trabajo: 'Bondix', muestra: 'transporte', pagina: 'bondix', cosa: 'colectivo' },
+    { piedra: 'p19', trabajo: 'ReclamApp', captura: 'productos/capturas/reclamapp/reclamar-claro.webp', hasta: .82, pagina: 'reclamapp', cosa: 'farol' },
     // Lo que cada organización necesita: lleva al formulario del cierre.
-    { piedra: 'gris', trabajo: 'A medida', propia: true, ancla: 'contacto', cosa: 'cinta' },
+    { piedra: 'p17', trabajo: 'A medida', propia: true, ancla: 'contacto', cosa: 'cinta' },
     // Oculto hasta tener ERP y CMS propios: { piedra: 'gris', trabajo: 'ERP', muestra: 'erp' }, { piedra: 'ambar', trabajo: 'CMS', muestra: 'cms' }
   ];
   const N = PIEZAS.length;
@@ -546,7 +552,7 @@
   // Cada trazo: [clase, d, demora en s] o, con `c`, un círculo [clase, 'c', cx, cy, r, demora].
   const COSAS = {
     // La piedra estacionada al lado de un parquímetro
-    parquimetro: { foto: [52, 94, 96, 110], piso: 204, trazos: [
+    parquimetro: { foto: [46, 94, 105, 110], piso: 204, trazos: [
       ['trazo', 'M188 204 L188.6 132', .45],
       ['trazo', 'M176 132 L201 132 L200 104 C200 92 177 92 176.5 104 Z', .6],
       ['trazo fino', 'M181 112 C181 101 196 101 196 112 Z', .8],
@@ -569,7 +575,7 @@
       ['trazo', 'M160 95 C164 92 170 93 169 98 C168 103 160 106 159 111 L171 110.5', 1, 'rotate(14 166 104)']
     ] },
     // Con ruedas y en movimiento, llegando a la parada
-    colectivo: { foto: [42, 76, 116, 110], piso: 204, trazos: [
+    colectivo: { foto: [38, 133, 124, 48], piso: 204, trazos: [
       ['sombra-trazo', 'c', 74, 190, 13.5, .1],
       ['trazo', 'c', 74, 190, 13.5, .1],
       ['trazo fino', 'c', 74, 190, 3, .35],
@@ -585,7 +591,7 @@
       ['trazo fino', 'M192.6 111 L192.6 116', 1.25]
     ] },
     // Bajo un farol apagado: el reclamo colgado del poste, el tilde, y vuelve la luz
-    farol: { foto: [40, 112, 113, 92], piso: 204, trazos: [
+    farol: { foto: [84, 88, 55, 116], piso: 204, trazos: [
       ['trazo', 'M188 204 C190 198.5 202 198.5 204 204', .1],
       ['trazo', 'M196 200 L195.6 92', .2],
       ['trazo', 'M195.6 92 C195.4 84 190 80 182 80 L176 80 C172 80 170 82 169 85', .5],
@@ -598,7 +604,7 @@
       ['trazo fino', 'M155 102 L149 104.5 M159 108 L155 113 M169 109.5 L169 116 M179 108 L183 113', 1.65]
     ] },
     // Medida con una cinta de costura, la punta colgando hasta el piso
-    cinta: { foto: [50, 88, 111, 116], piso: 204, trazos: [
+    cinta: { foto: [51, 88, 109, 116], piso: 204, trazos: [
       ['sombra-trazo', 'M52 134 C80 152 130 154 159 134', .1],
       ['sombra-trazo', 'M53 146 C80 164 130 166 159 146', .1],
       ['trazo', 'M52 134 C80 152 130 154 159 134', .1],
@@ -875,11 +881,12 @@
     }), { threshold: .45 });
     dibujos.forEach(s => { s.classList.add('dibuja'); vista.observe(s); });
   }
-  // La pila crece de a una: cada piedra se apoya en la anterior, a su proporción. De abajo hacia arriba.
-  const PILA = [
-    { src: 'piedras/piedra-25-hd.webp', w: 1000, h: 676 },
-    { src: 'piedras/piedra-23-hd.webp', w: 1000, h: 392 },
-    { src: 'piedras/piedra-14-hd.webp', w: 667, h: 1000 }
+  // La pila crece de a una, con las piedras de los productos: cada piedra se apoya en la anterior, a su proporción.
+  // De abajo hacia arriba: [clave en FOTOS, ancho relativo a la de abajo de todo].
+  const PILAS = [
+    [['p23', 1]],
+    [['p23', 1], ['p20', .6]],
+    [['p23', 1], ['p20', .6], ['p19', .5], ['p07', .42], ['p17', .36]]
   ];
   // La silueta de cada foto: dónde empieza y termina la piedra en cada columna, y su centro de peso.
   function silueta(img) {
@@ -976,11 +983,10 @@
   }
   const pilas = [...document.querySelectorAll('.pila')];
   pilas.forEach(el => {
-    const anchos = [1, .8, .52];
-    for (let k = 0; k < +el.dataset.pila; k++) {
-      const f = PILA[k], img = document.createElement('img');
+    for (const [clave, ancho] of PILAS[+el.dataset.pila - 1]) {
+      const f = FOTOS[clave], img = document.createElement('img');
       img.className = 'pd'; img.alt = ''; img.draggable = false;
-      img.style.setProperty('--w', anchos[k]);
+      img.style.setProperty('--w', ancho);
       el.appendChild(img);
       acostada(f.src).then(src => { img.src = src; return img.decode(); }).catch(() => {}).then(() => { if (img.naturalWidth) { img._s = silueta(img); apilar(el); } });
     }
@@ -1203,6 +1209,9 @@
       lugar += p.izq + p.der + hueco + a[0] + a[1];
       p.enLugar = false;
       if (p.v !== 0 || p.y !== 0 || p.vy !== 0) continue;
+      // Quieta pero torcida (una alargada que dejó de rodar a medio camino): se acuesta sobre su lado más chato.
+      const d = .03, mas = extremos(p, p.th + d)[0], menos = extremos(p, p.th - d)[0];
+      if (Math.min(mas, menos) < p.abajo - .3) { p.th += mas < menos ? d : -d; medirRoca(p); vivo = true; continue; }
       const falta = meta - p.x;
       if (Math.abs(falta) < .01) { p.enLugar = true; continue; }
       const dx = Math.abs(falta) < 3 ? falta : falta * k;
@@ -1489,7 +1498,6 @@
   const lechoTrabajos = crearLecho(document.getElementById('lecho'), PIEZAS.map(p => p.piedra), { nombres: PIEZAS.map(p => p.trabajo), cosas: PIEZAS.map(p => COSAS[p.cosa]), elegir: i => irA(i), mover: n => mover(n) });
   marcarPiedra = lechoTrabajos.marcar;
   // El cierre: las mismas piedras de las pilas, sueltas sobre su piso, para jugar.
-  [['p25', 0, [320, 216]], ['p23', 1, [300, 118]], ['p14', 2, [167, 250]]].forEach(([clave, k, tope]) => { FOTOS[clave] = { src: PILA[k].src, w: PILA[k].w, h: PILA[k].h, tope }; });
 
   /* ================= El pie: piedras de verdad para jugar ================= */
   // Cuerpos rígidos (Matter.js) con el contorno facetado de cada foto: caen, se vuelcan sobre sus caras,
@@ -1657,7 +1665,14 @@
     window.addEventListener('touchmove', e => { if (agarreFin.body && fuera(e)) raton.mousemove(e); }, { passive: false });
     ['mouseup', 'touchend'].forEach(n => window.addEventListener(n, e => { if (raton.button === 0 && fuera(e)) raton.mouseup(e); }));
     // Tocar una piedra sin arrastrarla la hace saltar.
-    let toque = null, fotosFin = [], siguiente = 3;
+    let toque = null, siguiente = 3;
+    // Cada piedra que se suma se pide recién cuando hace falta (y la siguiente queda pedida): el pie no pesa de entrada.
+    const fotosFin = new Map();
+    const fotoFin = i => {
+      const src = PIEDRAS_FIN[i % PIEDRAS_FIN.length];
+      if (!fotosFin.has(src)) fotosFin.set(src, cargar(src).then(im => im && { im, casco: contorno(im) }));
+      return fotosFin.get(src);
+    };
     // Matter agarra por el contorno facetado (y lo reintenta mientras el botón sigue apretado): si el punto cae
     // afuera de la foto, no hay piedra ahí.
     Events.on(agarreFin, 'startdrag', e => {
@@ -1702,10 +1717,10 @@
     cierreFin.addEventListener('pointercancel', () => { vacio = null; });
     window.addEventListener('pointerup', e => {
       const v = vacio; vacio = null;
-      if (!v || e.pointerId !== v.id || Math.hypot(e.clientX - v.x, e.clientY - v.y) > 10 || agarreFin.body || !fotosFin.length) return;
+      if (!v || e.pointerId !== v.id || Math.hypot(e.clientX - v.x, e.clientY - v.y) > 10 || agarreFin.body || !fotosFin.size) return;
       if (entrando) entrando(Infinity);
-      soltarNueva(v.mx);
-      correr();
+      fotoFin(siguiente++).then(f => { if (f) { soltarNueva(v.mx, f); correr(); } });
+      fotoFin(siguiente);
     });
     function nuevaPieza(f, w) {
       const p = { ...cuerpoDe(f, w), f, enMesa: false };
@@ -1717,9 +1732,9 @@
       return p;
     }
     // Una piedra nueva cae desde arriba de la mesa. Pasado el tope (según el ancho), la más vieja se va.
-    function soltarNueva(x) {
+    function soltarNueva(x, f) {
       const W = mesaFin.clientWidth, base = Math.max(120, Math.min(230, W * .3));
-      const f = fotosFin[siguiente++ % fotosFin.length], p = nuevaPieza(f, base * (.55 + Math.random() * .4));
+      const p = nuevaPieza(f, base * (.55 + Math.random() * .4));
       const medio = Math.max(p.w, p.h) / 2;
       Body.setAngle(p.cuerpo, (Math.random() - .5) * 1.2);
       Body.setPosition(p.cuerpo, { x: Math.max(medio, Math.min(W - medio, x)), y: -medio });
@@ -1740,19 +1755,22 @@
         correr();
       }, 350);
     }
-    const PIEDRAS_FIN = PILA.map(f => f.src).concat(Object.values(FOTOS).filter(f => !PILA.some(q => q.src === f.src)).map(f => f.src));
-    Promise.all(PILA.map(f => cargar(f.src))).then(async ims => {
+    // La pila de entrada, con piedras que no son de ningún producto; las que se suman al tocar son las 26 de la colección,
+    // chicas, en un orden mezclado y sin repetir hasta pasar por todas.
+    const PIE = ['p10', 'p08', 'p24'].map(k => FOTOS[k]);
+    const resto = Array.from({ length: 26 }, (_, k) => k + 1).filter(n => ![10, 8, 24].includes(n));
+    for (let i = resto.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [resto[i], resto[j]] = [resto[j], resto[i]]; }
+    const PIEDRAS_FIN = PIE.map(f => f.src).concat(resto.map(n => 'piedras/chica/piedra-' + String(n).padStart(2, '0') + '.webp'));
+    Promise.all(PIE.map(f => cargar(f.src))).then(async ims => {
       if (ims.some(i => !i)) return;
       const fotos = ims.map(im => ({ im, casco: contorno(im) }));
-      fotosFin = fotos.slice();
+      fotos.forEach((f, k) => fotosFin.set(PIEDRAS_FIN[k], Promise.resolve(f)));
       bordesMesa();
       const W = mesaFin.clientWidth, H = mesaFin.clientHeight, base = Math.max(120, Math.min(230, W * .3));
       const pila = fotos.map((f, k) => nuevaPieza(f, base * anchos[k]));
       // Si no aparece una pila que aguante, quedan una al lado de la otra.
       const poses = await buscarPila(fotos, W, H, base) || pila.map((p, k) => ({ a: 0, x: base * (.7 + k * 1.1), y: H - (p.cuerpo.bounds.max.y - p.cuerpo.position.y) }));
       pila.forEach((p, k) => { Body.setAngle(p.cuerpo, poses[k].a); Body.setPosition(p.cuerpo, { x: poses[k].x, y: poses[k].y }); });
-      // Las otras fotos de piedras quedan listas para las que se suman.
-      Promise.all(PIEDRAS_FIN.slice(3).map(cargar)).then(otras => { fotosFin = fotos.concat(otras.filter(Boolean).map(im => ({ im, casco: contorno(im) }))); });
       // La entrada: cada piedra cae con el mismo peso que en la mesa y se queda en su lugar de la pila.
       function entrar() {
         const g = PESO * .001, t0 = performance.now(), salidas = [];

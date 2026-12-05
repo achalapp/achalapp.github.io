@@ -16,10 +16,10 @@ CHROME = next(c for c in CHROMES if c and pathlib.Path(c).exists())
 
 # La piedra y la pantalla de cada producto: las mismas de su página.
 PRODUCTOS = {
-    'quadra': {'nombre': 'Quadra', 'piedra': 'piedras/piedra-03-hd.webp', 'pantalla': 'productos/capturas/quadra/conductor-sesion-claro.webp'},
+    'quadra': {'nombre': 'Quadra', 'piedra': 'piedras/piedra-20-hd.webp', 'pantalla': 'productos/capturas/quadra/conductor-sesion-claro.webp'},
     'toka':   {'nombre': 'Toka',   'piedra': 'piedras/piedra-07-hd.webp', 'pantalla': 'productos/capturas/toka/telefono-turno-claro.webp'},
-    'bondix': {'nombre': 'Bondix', 'piedra': 'piedras/piedra-13-hd.webp', 'pantalla': 'productos/capturas/bondix/inicio-claro.webp'},
-    'reclamapp': {'nombre': 'ReclamApp', 'piedra': 'piedras/piedra-04-hd.webp', 'pantalla': 'productos/capturas/reclamapp/donde-claro.webp'},
+    'bondix': {'nombre': 'Bondix', 'piedra': 'piedras/piedra-23-hd.webp', 'pantalla': 'productos/capturas/bondix/inicio-claro.webp'},
+    'reclamapp': {'nombre': 'ReclamApp', 'piedra': 'piedras/piedra-19-hd.webp', 'pantalla': 'productos/capturas/reclamapp/donde-claro.webp'},
 }
 
 BASE = '''<!doctype html><html lang="es-AR"><head><meta charset="utf-8">
@@ -48,7 +48,7 @@ def inicio():
     frase = re.search(r'<h1[^>]*>(.*?)</h1>', fuente, re.S).group(1).strip()
     somos = re.search(r'<p class="somos">(.*?)</p>', fuente, re.S).group(1).replace('{{estudio}}', ESTUDIO).strip()
     pila = ''.join(f'<img src="{foto(p)}" style="height:{h}px" alt="">' for p, h in
-                   [('piedras/piedra-03-hd.webp', 128), ('piedras/piedra-07-hd.webp', 164), ('piedras/piedra-13-hd.webp', 112)])
+                   [('piedras/piedra-20-hd.webp', 92), ('piedras/piedra-07-hd.webp', 106), ('piedras/piedra-23-hd.webp', 44), ('piedras/piedra-19-hd.webp', 100), ('piedras/piedra-17-hd.webp', 80)])
     return (f'<h1 style="font-size:92px;max-width:15ch">{frase}</h1>'
             f'<p class="somos">{html.escape(somos)}</p><div class="pila">{pila}</div>')
 
