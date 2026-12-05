@@ -262,7 +262,14 @@
     </div>
 
     <p id="muestrario-ayuda" class="sr">Se pasa de trabajo arrastrando, con las flechas o eligiendo una piedra. Enter abre el trabajo elegido.</p>
-    <div class="mesa" id="mesa" tabindex="0" role="group" aria-label="Trabajos" aria-describedby="muestrario-ayuda"></div>
+    <!-- Los enlaces de las fichas van escritos acá (para quien lee el HTML sin script); el script los pone en cada ficha -->
+    <div class="mesa" id="mesa" tabindex="0" role="group" aria-label="Trabajos" aria-describedby="muestrario-ayuda">
+      <a class="ficha-enlace" href="productos/quadra.html">Quadra</a>
+      <a class="ficha-enlace" href="productos/toka.html">Toka</a>
+      <a class="ficha-enlace" href="productos/bondix.html">Bondix</a>
+      <a class="ficha-enlace" href="productos/reclamapp.html">ReclamApp</a>
+      <a class="ficha-enlace" href="#contacto">A medida</a>
+    </div>
 
     <div class="lecho" id="lecho" role="group" aria-label="Elegir trabajo"></div>
     <p class="sr" id="leyenda" aria-live="polite" aria-atomic="true"></p>
@@ -625,6 +632,7 @@
     setTimeout(() => document.getElementById('f-nombre').focus({ preventScroll: true }), quieto.matches ? 0 : 600);
   };
 
+  const escritos = [...mesa.querySelectorAll('a.ficha-enlace')];
   const fichas = PIEZAS.map((p, i) => {
     const f = nodo('article', 'ficha');
     f.dataset.i = i;
@@ -638,7 +646,9 @@
     }
     const piedra = plato(p, i, true);
     piedra.setAttribute('aria-hidden', 'true');
-    const enlace = nodo('a', 'ficha-enlace', p.trabajo);
+    const k = escritos.findIndex(a => a.getAttribute('href') === (p.ancla ? '#' + p.ancla : 'productos/' + p.pagina + '.html'));
+    const enlace = k >= 0 ? escritos.splice(k, 1)[0] : nodo('a', 'ficha-enlace', p.trabajo);
+    enlace.textContent = p.trabajo;
     enlace.href = dePagina(p);
     enlace.tabIndex = -1;
     pie.append(piedra, enlace);
@@ -646,6 +656,7 @@
     mesa.appendChild(f);
     return f;
   });
+  escritos.forEach(a => a.remove());
 
   // A medida: las pantallas reales de los tres productos, que se abren en abanico.
   const PANTALLAS = ['productos/capturas/quadra/conductor-sesion-claro.webp', 'productos/capturas/toka/telefono-turno-claro.webp', 'productos/capturas/bondix/inicio-claro.webp'];
@@ -703,6 +714,7 @@
     pintar();
   }
 
+  let tiltPuesto = '0';
   function pintar() {
     for (let i = 0; i < N; i++) {
       const a = Math.abs(i - pos), f = fichas[i];
@@ -711,7 +723,9 @@
       f.style.transform = 'translate(-50%,-50%) translate(' + (d * paso).toFixed(1) + 'px,' + (-(i - (entran ? (N - 1) / 2 : pos)) * ancho * .22).toFixed(1) + 'px) scale(' + e.toFixed(3) + ')';
       f.style.zIndex = Math.round(100 - a * 10);
     }
-    mesa.style.setProperty('--tilt', Math.max(-16, Math.min(16, vel * 90)).toFixed(2));
+    // La inclinación va solo a las piedritas de las fichas: puesta en la mesa, recalcula el estilo de todas las muestras.
+    const tilt = Math.max(-16, Math.min(16, vel * 90)).toFixed(2);
+    if (tilt !== tiltPuesto) { tiltPuesto = tilt; for (const im of mesa.querySelectorAll('.plato .foto-piedra')) im.style.setProperty('--tilt', tilt); }
     const i = cerca();
     if (i !== activa) activar(i);
   }
@@ -721,10 +735,15 @@
     activa = i;
     const p = PIEZAS[i];
     fichas.forEach((f, k) => f.setAttribute('aria-hidden', k === i ? 'false' : 'true'));
-    marcarPiedra(i);
     leyenda.textContent = 'Trabajo ' + (i + 1) + ' de ' + N + ': ' + p.trabajo + '.';
-    if (antes !== -1 && !quieto.matches) montar(i);
+    // Montar la muestra y despertar las piedras pesa: va después de pintar el cuadro que responde a la tecla o al toque.
+    despues(() => {
+      if (activa !== i) return;
+      marcarPiedra(i);
+      if (antes !== -1 && !quieto.matches) montar(i);
+    });
   }
+  const despues = f => requestAnimationFrame(() => setTimeout(f, 0));
 
   function tic() {
     cuadro = 0;
