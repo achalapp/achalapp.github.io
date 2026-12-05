@@ -58,6 +58,15 @@ class Sitio(unittest.TestCase):
             seccion = leer(f'productos/{slug}.html').split('id="t-reciben"')[1].split('</ul>')[0]
             self.assertEqual(seccion.count('<li>'), 6, slug)
 
+    def test_68_marcha_termina_en_acompanamos_y_el_resumen_va_al_servicio(self):
+        for slug in ('quadra', 'toka', 'bondix', 'reclamapp'):
+            pagina = leer(f'productos/{slug}.html')
+            marcha = pagina.split('id="t-marcha"')[1].split('</ol>')[0]
+            self.assertEqual(marcha.count('<li>'), 4, slug)
+            self.assertIn('<h3>Acompañamos.</h3>', marcha.split('<li>')[-1])
+            incluido = pagina.split('id="t-incluido"')[1].split('</ul>')[0]
+            self.assertIn('un resumen de uso cada mes', incluido)
+
 
 if __name__ == '__main__':
     unittest.main()

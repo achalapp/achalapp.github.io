@@ -11,7 +11,7 @@
    ],
    [
     "Un equipo del otro lado.",
-    "Las personas que construyen {nombre} son las que te atienden. Soporte por el canal que elijas y una reunión periódica para revisar cómo viene el servicio y qué conviene sumar."
+    "Las personas que construyen {nombre} son las que te atienden. Soporte por el canal que elijas, un resumen de uso cada mes y una reunión periódica para revisar cómo viene el servicio y qué conviene sumar."
    ]
   ],
   "marcha": [
@@ -30,10 +30,6 @@
    [
     "Acompañamos.",
     "Seguimos de cerca las primeras semanas y ajustamos con vos."
-   ],
-   [
-    "Medimos.",
-    "Cada mes te mandamos un resumen de uso."
    ]
   ],
   "marca": [
