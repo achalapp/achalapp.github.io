@@ -208,7 +208,7 @@
   .crecen li > .pila { align-self: end; }
   .crecen li > span:last-child { margin-top: clamp(22px, 2.4vw, 36px); max-width: 15ch; }
   .pila { --base: clamp(150px, 20vw, 290px); position: relative; display: block; width: var(--base); height: var(--alto-pila, calc(var(--base) * .7)); }
-  .pila::after { content: ""; position: absolute; left: calc(var(--base) * .08); bottom: -6px; width: calc(var(--base) * .84); height: 14px; border-radius: 50%; background: rgb(0 0 0 / .32); filter: blur(6px); z-index: 0; }
+  .pila::after { content: ""; position: absolute; left: calc(var(--base) * .08); bottom: -7px; width: calc(var(--base) * .84); height: 14px; border-radius: 50%; background: #000; filter: blur(6px); transform: translateZ(0); z-index: 0; }
   /* El script ubica cada piedra: apoyada en la de abajo según la silueta de las dos */
   .pila .pd { position: absolute; left: 0; bottom: 0; z-index: 1; display: block; width: calc(var(--base) * var(--w)); }
   .pila .pd + .pd { filter: drop-shadow(0 3px 2px rgb(0 0 0 / .35)); }
