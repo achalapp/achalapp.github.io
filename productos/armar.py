@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Arma las páginas de producto del sitio (quadra, toka, bondix, reclamapp) y el 404 con textos.json. Uso: python3 armar.py"""
-import html, json, pathlib, re, sys
+import html, json, os, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
 import seo
 
 ESTUDIO = 'Achalapp'
+# A dónde llegan los pedidos de acceso a la demo: la dirección de un formulario de Formspree (https://formspree.io/f/…).
+# Vacía, las páginas quedan sin el pedido. FORMULARIO=… python3 armar.py la pisa sin tocar el archivo.
+FORMULARIO = os.environ.get('FORMULARIO', '')
 aqui = pathlib.Path(__file__).parent
 
 PRODUCTOS = {
@@ -88,6 +91,54 @@ def pantallas(slug):
   </section>
 '''
 
+def demo(nombre):
+    """El pedido de acceso a la demo: el botón de arriba, el formulario del cierre y su envío."""
+    if not FORMULARIO:
+        return '', '''  <section class="cierre" aria-labelledby="cierre-t">
+    <h2 id="cierre-t">¿Nos juntamos?</h2>
+    <p class="linea">Córdoba, Argentina</p>
+  </section>
+''', ''
+    e = html.escape
+    pedir = '      <p class="pedir"><a class="boton" href="#demo">Pedí acceso a la demo</a></p>\n'
+    cierre = f'''  <section class="cierre" id="demo" aria-labelledby="cierre-t">
+    <h2 id="cierre-t">Probá {e(nombre)}.</h2>
+    <p class="bajada">Dejanos tus datos y te escribimos con el acceso a la demo.</p>
+    <form class="formulario" action="{e(FORMULARIO)}" method="post">
+      <input type="hidden" name="producto" value="{e(nombre)}">
+      <input type="hidden" name="_subject" value="Acceso a la demo de {e(nombre)}">
+      <label>Nombre <input name="nombre" autocomplete="name" required></label>
+      <label>Organización <input name="organizacion" autocomplete="organization"></label>
+      <label class="entera">Email <input name="email" type="email" autocomplete="email" required></label>
+      <button type="submit">Pedir acceso</button>
+      <p class="estado" role="status"></p>
+    </form>
+    <p class="linea">Córdoba, Argentina</p>
+  </section>
+'''
+    # Con JavaScript el pedido sale sin dejar la página; sin él, el formulario va directo a Formspree.
+    script_demo = '''  const formulario = document.querySelector('.formulario');
+  const estado = formulario.querySelector('.estado');
+  if (para) formulario.elements.organizacion.value = para.trim().slice(0, 120);
+  formulario.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const boton = formulario.querySelector('button');
+    boton.disabled = true;
+    estado.textContent = 'Mandando…';
+    try {
+      const r = await fetch(formulario.action, { method: 'POST', body: new FormData(formulario), headers: { Accept: 'application/json' } });
+      if (!r.ok) throw new Error(r.status);
+      const email = formulario.elements.email.value;
+      formulario.replaceChildren(estado);
+      estado.textContent = `Listo. Te escribimos a ${email} con el acceso.`;
+    } catch {
+      boton.disabled = false;
+      estado.textContent = 'No se pudo mandar. Probá de nuevo en un rato.';
+    }
+  });
+'''
+    return pedir, cierre, script_demo
+
 def pagina(slug, d):
     e = html.escape
     p = PRODUCTOS[slug]
@@ -102,6 +153,7 @@ def pagina(slug, d):
     captura = p['portada']
     buscadores = (seo.cabeza(url, titulo, descripcion, f'og/{slug}.jpg', f'Pantalla de {d["nombre"]}.', ESTUDIO) + '\n'
                   + seo.ld_producto(ESTUDIO, slug, d['nombre'], descripcion, SERVICIO[slug], 'productos/' + captura))
+    pedir, cierre, script_demo = demo(d['nombre'])
     portada = f'<div class="portada-telefono"><img src="{captura}" alt="Pantalla de {e(d["nombre"])}." {medida(captura)} fetchpriority="high" decoding="async"></div>'
     return f'''<!doctype html>
 <html lang="es-AR">
@@ -126,7 +178,7 @@ def pagina(slug, d):
       {dibujo(slug, 'cosa piedra')}
       <h1 id="titular"><span class="nombre">{e(d['nombre'])}</span> {e(d['frase'])}</h1>
       <p class="entrada">{e(d['entrada'])}</p>
-    </div>
+{pedir}    </div>
     {portada}
   </section>
 {pantallas(slug)}  <section class="banda blanca" aria-labelledby="t-reciben">
@@ -151,17 +203,13 @@ def pagina(slug, d):
   <nav class="otros" aria-label="Otros productos">
 {otros}
   </nav>
-  <section class="cierre" aria-labelledby="cierre-t">
-    <h2 id="cierre-t">¿Nos juntamos?</h2>
-    <p class="linea">Córdoba, Argentina</p>
-  </section>
-</main>
+{cierre}</main>
 <script>
 (() => {{
   // El destinatario del enlace sigue en cada página.
   const para = new URLSearchParams(location.search).get('para');
   if (para) document.querySelectorAll('a[data-interno]').forEach(a => {{ const u = new URL(a.getAttribute('href'), location.href); u.searchParams.set('para', para); a.href = u.pathname + u.search; }});
-}})();
+{script_demo}}})();
 </script>
 </body>
 </html>

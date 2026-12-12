@@ -88,3 +88,18 @@ li p { margin: .7em 0 0; font-size: var(--e-cuerpo); font-weight: var(--e-cuerpo
 /* Portada con la pantalla real del producto, en un teléfono */
 .portada-telefono { justify-self: center; width: min(100%, 250px); }
 .portada-telefono img { display: block; width: 100%; height: auto; border-radius: 34px; box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 40px 80px -30px rgb(0 0 0 / .9); }
+
+/* El pedido de acceso a la demo: el botón de arriba y el formulario del cierre */
+.boton { display: inline-block; font-size: var(--e-cuerpo-fuerte); font-weight: var(--e-cuerpo-fuerte-peso); line-height: var(--e-cuerpo-fuerte-alto); letter-spacing: var(--e-cuerpo-fuerte-esp); color: var(--negro); background: var(--blanco); border: 0; border-radius: 999px; padding: .9rem 1.7rem; text-decoration: none; cursor: pointer; }
+.boton:hover, .formulario button:hover { text-decoration: underline; }
+.pedir { margin: clamp(1.5rem, 3vw, 2.25rem) 0 0; }
+.cierre .bajada { margin: 0; max-width: 32ch; font-size: var(--e-bajada); font-weight: var(--e-bajada-peso); line-height: var(--e-bajada-alto); letter-spacing: var(--e-bajada-esp); }
+.formulario { display: grid; gap: 1.1rem 1.5rem; max-width: 880px; margin: clamp(1.5rem, 4vw, 2.5rem) 0 0; }
+@media (min-width: 760px) { .formulario { grid-template-columns: 1fr 1fr; } .formulario .entera, .formulario .estado { grid-column: 1 / -1; } }
+.formulario label { display: grid; gap: .45rem; font-size: var(--e-cuerpo-fuerte); font-weight: var(--e-cuerpo-fuerte-peso); line-height: var(--e-cuerpo-fuerte-alto); letter-spacing: var(--e-cuerpo-fuerte-esp); }
+.formulario input { font: inherit; font-size: var(--e-cuerpo); font-weight: var(--e-cuerpo-peso); color: var(--blanco); background: var(--negro); border: 2px solid var(--blanco); border-radius: 12px; padding: .8rem 1rem; }
+.formulario input:focus-visible { outline: 3px solid var(--blanco); outline-offset: 2px; }
+.formulario button { justify-self: start; font: inherit; font-size: var(--e-cuerpo-fuerte); font-weight: var(--e-cuerpo-fuerte-peso); color: var(--negro); background: var(--blanco); border: 0; border-radius: 999px; padding: .9rem 1.7rem; cursor: pointer; }
+.formulario button:disabled { cursor: default; text-decoration: none; }
+.formulario .estado { margin: 0; font-size: var(--e-bajada); font-weight: var(--e-bajada-peso); line-height: var(--e-bajada-alto); letter-spacing: var(--e-bajada-esp); }
+.formulario .estado:empty { display: none; }

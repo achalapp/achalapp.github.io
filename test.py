@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pruebas del sitio: arma la portada y las páginas de producto y mira lo que queda publicado.
 Las que corren el script de la portada usan Chrome sin ventana. Uso: python3 test.py"""
-import json, pathlib, re, shutil, subprocess, tempfile, unittest, urllib.parse
+import json, os, pathlib, re, shutil, subprocess, tempfile, unittest, urllib.parse
 
 raiz = pathlib.Path(__file__).parent
 CHROMES = ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
@@ -52,6 +52,23 @@ class Sitio(unittest.TestCase):
         enlace = lambda para=None: re.search(r'<p class="mail"><a href="([^"]*)"', dom(portada, para)).group(1)
         self.assertEqual(enlace('Municipalidad de Villa María'), 'mailto:hola@ejemplo.com?subject=Municipalidad%20de%20Villa%20Mar%C3%ADa')
         self.assertEqual(enlace(), 'mailto:hola@ejemplo.com')
+
+    def test_73_pedido_de_demo_solo_con_formulario(self):
+        for slug in ('quadra', 'toka', 'bondix', 'reclamapp'):
+            pagina = leer(f'productos/{slug}.html')
+            self.assertNotIn('formulario', pagina, slug)
+            self.assertIn('<h2 id="cierre-t">¿Nos juntamos?</h2>', pagina, slug)
+        with tempfile.TemporaryDirectory() as tmp:
+            copia = pathlib.Path(tmp) / 'sitio'
+            shutil.copytree(raiz, copia, ignore=shutil.ignore_patterns('.git'))
+            subprocess.run(['python3', 'armar.py'], cwd=copia / 'productos', check=True, capture_output=True,
+                           env={**os.environ, 'FORMULARIO': 'https://formspree.io/f/prueba'})
+            for slug, nombre in (('toka', 'Toka'), ('reclamapp', 'ReclamApp')):
+                pagina = (copia / f'productos/{slug}.html').read_text(encoding='utf-8')
+                self.assertIn('<a class="boton" href="#demo">', pagina.split('</section>')[0])
+                self.assertIn('<section class="cierre" id="demo"', pagina)
+                self.assertIn('action="https://formspree.io/f/prueba"', pagina)
+                self.assertIn(f'value="Acceso a la demo de {nombre}"', pagina)
 
     def test_67_bondix_con_seis_tarjetas_como_los_demas(self):
         for slug in ('quadra', 'toka', 'bondix', 'reclamapp'):
