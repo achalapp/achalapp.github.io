@@ -20,6 +20,7 @@ PRODUCTOS = {
     'toka':   {'nombre': 'Toka',   'piedra': 'piedras/piedra-07-hd.webp', 'pantalla': 'productos/capturas/toka/telefono-turno-claro.webp'},
     'bondix': {'nombre': 'Bondix', 'piedra': 'piedras/piedra-23-hd.webp', 'pantalla': 'productos/capturas/bondix/inicio-claro.webp'},
     'reclamapp': {'nombre': 'ReclamApp', 'piedra': 'piedras/piedra-19-hd.webp', 'pantalla': 'productos/capturas/reclamapp/donde-claro.webp'},
+    'vamo': {'nombre': 'Vamo', 'piedra': 'piedras/piedra-10-hd.webp', 'pantalla': 'productos/capturas/vamo/pedir-claro.webp'},
 }
 
 BASE = '''<!doctype html><html lang="es-AR"><head><meta charset="utf-8">

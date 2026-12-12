@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Arma las páginas de producto del sitio (quadra, toka, bondix, reclamapp) y el 404 con textos.json. Uso: python3 armar.py"""
+"""Arma las páginas de producto del sitio (quadra, toka, bondix, reclamapp, vamo) y el 404 con textos.json. Uso: python3 armar.py"""
 import html, json, os, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
 import seo
@@ -15,6 +15,7 @@ PRODUCTOS = {
     'toka':   {'acento': '#4c6013', 'portada': 'capturas/toka/telefono-turno-claro.webp'},
     'bondix': {'acento': '#2d5d81', 'portada': 'capturas/bondix/inicio-claro.webp'},
     'reclamapp': {'acento': '#74530c', 'portada': 'capturas/reclamapp/donde-claro.webp'},
+    'vamo':   {'acento': '#1f5c99', 'portada': 'capturas/vamo/pedir-claro.webp'},
 }
 # La piedra de cada producto es la de su ficha en el carrusel de la portada (PIEZAS y FOTOS en index.fuente.html).
 _portada = (aqui.parent / 'index.fuente.html').read_text(encoding='utf-8')
@@ -54,9 +55,9 @@ def dibujo(slug, clase='cosa'):
 # El texto vive en textos.json, de vos (Argentina): se tomó de las páginas de D y se pasó del usted al vos.
 CAPTURAS = json.loads((aqui / 'capturas/indice.json').read_text(encoding='utf-8'))
 TEXTOS = json.loads((aqui / 'textos.json').read_text(encoding='utf-8'))
-NOMBRES = {'quadra': 'Quadra', 'toka': 'Toka', 'bondix': 'Bondix', 'reclamapp': 'ReclamApp'}
+NOMBRES = {'quadra': 'Quadra', 'toka': 'Toka', 'bondix': 'Bondix', 'reclamapp': 'ReclamApp', 'vamo': 'Vamo'}
 # Qué es cada producto, para los datos estructurados (no se ve en la página).
-SERVICIO = {'quadra': 'Estacionamiento medido', 'toka': 'Turnero digital', 'bondix': 'App de transporte público', 'reclamapp': 'Reclamos municipales'}
+SERVICIO = {'quadra': 'Estacionamiento medido', 'toka': 'Turnero digital', 'bondix': 'App de transporte público', 'reclamapp': 'Reclamos municipales', 'vamo': 'Taxis y remises'}
 
 def leer(slug):
     t, c, n = TEXTOS[slug], TEXTOS['_comun'], NOMBRES[slug]

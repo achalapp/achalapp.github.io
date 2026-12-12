@@ -189,5 +189,43 @@
    "Cuando lo necesites, se suman el seguimiento por email, la carga de reclamos en la mesa de atención, un tablero de respuesta por área y novedades por barrio."
   ],
   "datos_extra": "Reclamos, fotos y respuestas quedan en esa base, y cada vecino sigue el suyo con un enlace propio."
+ },
+ "vamo": {
+  "titulo": "Vamo: app de taxis y remises para tu municipio",
+  "descripcion": "Vamo es la app de taxis y remises de tu municipio, con tu marca. El pasajero pide desde el navegador y ve quién lo lleva y la tarifa de tu ordenanza.",
+  "frase": "es la app de taxis y remises de tu municipio.",
+  "entrada": "El pasajero pide desde un enlace, sin instalar nada, y antes de subir sabe quién lo lleva y cuánto le sale. Vos decidís quién maneja, y la tarifa es la de tu ordenanza.",
+  "otro": "Taxis y remises pedidos desde el teléfono, con la tarifa de la ordenanza.",
+  "reciben": [
+   [
+    "Pedir sin instalar nada.",
+    "Desde el navegador del teléfono, el pasajero marca dónde está y a dónde va, y ve la tarifa estimada en taxi y en remís antes de pedir."
+   ],
+   [
+    "Quién te lleva, antes de subir.",
+    "Cuando un chofer toma el pedido, el pasajero ve su nombre, el auto, la patente y la tarifa, y recién ahí confirma o cancela."
+   ],
+   [
+    "Un viaje para compartir.",
+    "Con el viaje confirmado, el pasajero le manda un enlace a quien quiera: muestra el chofer, la patente y por dónde va, y deja de mostrar todo cuando el viaje termina."
+   ],
+   [
+    "La app del chofer.",
+    "El chofer se pone en servicio y ve los pedidos que le tocan, con la dirección y la tarifa. Cada pedido queda con un solo chofer, aunque dos toquen Tomar a la vez."
+   ],
+   [
+    "Vos decidís quién maneja.",
+    "Das de alta a cada chofer con su auto y su patente, y lo habilitás o lo inhabilitás desde el panel: el inhabilitado deja de recibir pedidos en el acto. Cualquiera verifica una patente desde la web."
+   ],
+   [
+    "La tarifa de tu ordenanza.",
+    "Cargás el cuadro tarifario y elegís si los viajes van al chofer libre más cercano o por paradas y turnos. Sin precio dinámico y sin comisión para el chofer."
+   ]
+  ],
+  "sigue": [
+   "Arrancás con los choferes que ya tenés habilitados y sumás cada uno desde el panel.",
+   "Cuando lo necesites, se suman los avisos al chofer con el teléfono bloqueado, los viajes reservados y la calificación de cada viaje con ReclamApp."
+  ],
+  "datos_extra": "La ubicación del chofer se guarda solo mientras está en servicio, y el enlace compartido deja de mostrar el viaje cuando termina."
  }
 }

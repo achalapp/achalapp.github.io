@@ -71,12 +71,12 @@ class Sitio(unittest.TestCase):
                 self.assertIn(f'value="Acceso a la demo de {nombre}"', pagina)
 
     def test_67_bondix_con_seis_tarjetas_como_los_demas(self):
-        for slug in ('quadra', 'toka', 'bondix', 'reclamapp'):
+        for slug in ('quadra', 'toka', 'bondix', 'reclamapp', 'vamo'):
             seccion = leer(f'productos/{slug}.html').split('id="t-reciben"')[1].split('</ul>')[0]
             self.assertEqual(seccion.count('<li>'), 6, slug)
 
     def test_68_marcha_termina_en_acompanamos_y_el_resumen_va_al_servicio(self):
-        for slug in ('quadra', 'toka', 'bondix', 'reclamapp'):
+        for slug in ('quadra', 'toka', 'bondix', 'reclamapp', 'vamo'):
             pagina = leer(f'productos/{slug}.html')
             marcha = pagina.split('id="t-marcha"')[1].split('</ol>')[0]
             self.assertEqual(marcha.count('<li>'), 4, slug)
@@ -85,7 +85,7 @@ class Sitio(unittest.TestCase):
             self.assertIn('un resumen de uso cada mes', incluido)
 
     def test_69_incluido_sin_repetir_las_copias_ni_la_informacion(self):
-        for slug in ('quadra', 'toka', 'bondix', 'reclamapp'):
+        for slug in ('quadra', 'toka', 'bondix', 'reclamapp', 'vamo'):
             incluido = leer(f'productos/{slug}.html').split('id="t-incluido"')[1].split('</ul>')[0]
             self.assertEqual(incluido.lower().count('copia'), 2, slug)
             self.assertEqual(incluido.count('La información'), 0, slug)
@@ -99,7 +99,7 @@ class Sitio(unittest.TestCase):
         self.assertEqual(re.findall(r'<figcaption>([^<]+)', versiones), ['Viaje', 'Panel'])
 
     def test_71_capacitamos_vale_para_los_cuatro(self):
-        for slug in ('quadra', 'toka', 'bondix', 'reclamapp'):
+        for slug in ('quadra', 'toka', 'bondix', 'reclamapp', 'vamo'):
             marcha = leer(f'productos/{slug}.html').split('id="t-marcha"')[1].split('</ol>')[0]
             self.assertIn('<h3>Capacitamos.</h3><p>Enseñamos a usarlo a cada persona de tu equipo.</p>', marcha, slug)
 

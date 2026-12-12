@@ -81,5 +81,27 @@
       "superficie": "Panel",
       "formato": "escritorio"
     }
+  ],
+  "vamo": [
+    {
+      "archivo": "vamo/chofer-asignado-claro.webp",
+      "superficie": "Pasajero",
+      "formato": "telefono"
+    },
+    {
+      "archivo": "vamo/chofer-claro.webp",
+      "superficie": "App del chofer",
+      "formato": "telefono"
+    },
+    {
+      "archivo": "vamo/verificar-claro.webp",
+      "superficie": "Verificar una patente",
+      "formato": "telefono"
+    },
+    {
+      "archivo": "vamo/panel-claro.webp",
+      "superficie": "Panel",
+      "formato": "telefono"
+    }
   ]
 }
