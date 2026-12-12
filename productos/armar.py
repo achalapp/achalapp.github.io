@@ -57,7 +57,7 @@ CAPTURAS = json.loads((aqui / 'capturas/indice.json').read_text(encoding='utf-8'
 TEXTOS = json.loads((aqui / 'textos.json').read_text(encoding='utf-8'))
 NOMBRES = {'quadra': 'Quadra', 'toka': 'Toka', 'bondix': 'Bondix', 'reclamapp': 'ReclamApp', 'vamo': 'Vamo'}
 # Qué es cada producto, para los datos estructurados (no se ve en la página).
-SERVICIO = {'quadra': 'Estacionamiento medido', 'toka': 'Turnero digital', 'bondix': 'App de transporte público', 'reclamapp': 'Reclamos municipales', 'vamo': 'Taxis y remises'}
+SERVICIO = {'quadra': 'Estacionamiento medido', 'toka': 'Turnero digital', 'bondix': 'App de transporte público', 'reclamapp': 'Reclamos municipales', 'vamo': 'Viajes en taxi, remís y moto'}
 
 def leer(slug):
     t, c, n = TEXTOS[slug], TEXTOS['_comun'], NOMBRES[slug]

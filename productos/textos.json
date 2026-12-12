@@ -191,19 +191,19 @@
   "datos_extra": "Reclamos, fotos y respuestas quedan en esa base, y cada vecino sigue el suyo con un enlace propio."
  },
  "vamo": {
-  "titulo": "Vamo: app de taxis y remises para tu municipio",
-  "descripcion": "Vamo es la app de taxis y remises de tu municipio, con tu marca. El pasajero pide desde el navegador y ve quién lo lleva y la tarifa de tu ordenanza.",
-  "frase": "es la app de taxis y remises de tu municipio.",
-  "entrada": "El pasajero pide desde un enlace, sin instalar nada, y antes de subir sabe quién lo lleva y cuánto le sale. Vos decidís quién maneja, y la tarifa es la de tu ordenanza.",
-  "otro": "Taxis y remises pedidos desde el teléfono, con la tarifa de la ordenanza.",
+  "titulo": "Vamo: app de viajes en taxi, remís o moto para tu municipio",
+  "descripcion": "Vamo es la app de viajes de tu municipio, con tu marca. El pasajero pide desde el navegador y ve quién lo lleva y la tarifa que fijás para cada servicio.",
+  "frase": "es la app de viajes de tu municipio.",
+  "entrada": "Taxi, remís, moto o el servicio que definas: el pasajero pide desde un enlace, sin instalar nada, y antes de subir sabe quién lo lleva y cuánto le sale. Vos decidís quién maneja y cuánto cuesta cada viaje.",
+  "otro": "Taxis, remises, motos y los servicios que sumes, pedidos desde el teléfono.",
   "reciben": [
    [
     "Pedir sin instalar nada.",
-    "Desde el navegador del teléfono, el pasajero marca dónde está y a dónde va, y ve la tarifa estimada en taxi y en remís antes de pedir."
+    "Desde el navegador del teléfono, el pasajero marca dónde está y a dónde va, y ve la tarifa estimada de cada servicio antes de pedir."
    ],
    [
     "Quién te lleva, antes de subir.",
-    "Cuando un chofer toma el pedido, el pasajero ve su nombre, el auto, la patente y la tarifa, y recién ahí confirma o cancela."
+    "Cuando un chofer toma el pedido, el pasajero ve su nombre, el vehículo, la patente y la tarifa, y recién ahí confirma o cancela."
    ],
    [
     "Un viaje para compartir.",
@@ -215,11 +215,11 @@
    ],
    [
     "Vos decidís quién maneja.",
-    "Das de alta a cada chofer con su auto y su patente, y lo habilitás o lo inhabilitás desde el panel: el inhabilitado deja de recibir pedidos en el acto. Cualquiera verifica una patente desde la web."
+    "Das de alta a cada chofer con su vehículo, su patente y su servicio, y lo habilitás o lo inhabilitás desde el panel: el inhabilitado deja de recibir pedidos en el acto. Cualquiera verifica una patente desde la web."
    ],
    [
-    "La tarifa de tu ordenanza.",
-    "Cargás el cuadro tarifario y elegís si los viajes van al chofer libre más cercano o por paradas y turnos. Sin precio dinámico y sin comisión para el chofer."
+    "Tus servicios, tus tarifas.",
+    "Sumás los servicios que ofrecés, como taxi, remís, moto, común o premium, cada uno con su tarifa, y elegís si los viajes van al chofer libre más cercano o por paradas y turnos. Sin precio dinámico y sin comisión para el chofer."
    ]
   ],
   "sigue": [
