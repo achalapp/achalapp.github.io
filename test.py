@@ -54,7 +54,7 @@ class Sitio(unittest.TestCase):
         self.assertEqual(enlace(), 'mailto:hola@ejemplo.com')
 
     def test_73_pedido_de_demo_solo_con_formulario(self):
-        for slug in ('quadra', 'toka', 'bondix', 'reclamapp'):
+        for slug in ('quadra', 'toka', 'bondix', 'reclamapp', 'vamo'):
             pagina = leer(f'productos/{slug}.html')
             self.assertNotIn('formulario', pagina, slug)
             self.assertIn('<h2 id="cierre-t">¿Nos juntamos?</h2>', pagina, slug)
@@ -63,7 +63,7 @@ class Sitio(unittest.TestCase):
             shutil.copytree(raiz, copia, ignore=shutil.ignore_patterns('.git'))
             subprocess.run(['python3', 'armar.py'], cwd=copia / 'productos', check=True, capture_output=True,
                            env={**os.environ, 'FORMULARIO': 'https://formspree.io/f/prueba'})
-            for slug, nombre in (('toka', 'Toka'), ('reclamapp', 'ReclamApp')):
+            for slug, nombre in (('toka', 'Toka'), ('reclamapp', 'ReclamApp'), ('vamo', 'Vamo')):
                 pagina = (copia / f'productos/{slug}.html').read_text(encoding='utf-8')
                 self.assertIn('<a class="boton" href="#demo">', pagina.split('</section>')[0])
                 self.assertIn('<section class="cierre" id="demo"', pagina)
