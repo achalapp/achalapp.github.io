@@ -595,8 +595,14 @@
       ['trazo', 'M152 87 L152.5 120 L156 117 L159.5 120 L163 117 L166.5 120 L170 117 L173.5 120 L177 117 L180.5 120 L180 87 Z', .8, 'rotate(14 166 104)'],
       ['trazo', 'M160 95 C164 92 170 93 169 98 C168 103 160 106 159 111 L171 110.5', 1, 'rotate(14 166 104)']
     ] },
-    // Con ruedas y en movimiento, llegando a la parada
+    // Con ventanas, ruedas y en movimiento, llegando a la parada
     colectivo: { foto: [38, 133, 124, 48], piso: 204, trazos: [
+      ['trazo fino', 'M48 139.0 L60 138.5 L60.5 150 L48.5 150.5 Z', 0.5],
+      ['trazo fino', 'M66 139.5 L78 138.9 L78.5 150 L66.5 150.0 Z', 0.56],
+      ['trazo fino', 'M84 139.0 L96 139.3 L96.5 150 L84.5 150.5 Z', 0.62],
+      ['trazo fino', 'M102 139.5 L114 138.5 L114.5 150 L102.5 150.0 Z', 0.68],
+      ['trazo fino', 'M120 139.0 L132 138.9 L132.5 150 L120.5 150.5 Z', 0.74],
+      ['trazo fino', 'M138 139.5 L150 139.3 L150.5 150 L138.5 150.0 Z', 0.8],
       ['sombra-trazo', 'c', 74, 190, 13.5, .1],
       ['trazo', 'c', 74, 190, 13.5, .1],
       ['trazo fino', 'c', 74, 190, 3, .35],
@@ -624,15 +630,22 @@
       ['trazo', 'M203 145.5 L206 149 L211 141', 1.35, 'rotate(-10 207 145)'],
       ['trazo fino', 'M155 102 L149 104.5 M159 108 L155 113 M169 109.5 L169 116 M179 108 L183 113', 1.65]
     ] },
-    // Con el cartel de taxi en el techo, yendo al punto donde la esperan
-    taxi: { foto: [30, 120, 140, 84], piso: 204, trazos: [
-      ['tapa', 'M70 123 L74 108 L100 108 L104 123 Z', .1],
-      ['trazo', 'M70 123 L74 108 L100 108 L104 123', .1],
-      ['trazo fino', 'M79 116 L95 116', .35],
-      ['trazo fino', 'M152 202 L160 202 M167 202 L175 202 M182 202 L189 202', .6],
-      ['trazo', 'M203 192 C199 182 192 177 192 168 C192 161 197 156 203 156 C209 156 214 161 214 168 C214 177 207 182 203 192 Z', .8],
-      ['trazo fino', 'c', 203, 168, 4, 1.05],
-      ['trazo', 'M195 202 C198 199 208 199 211 202', 1.15]
+    // Un auto cualquiera, con su patente, yendo hacia quien lo pidió desde el teléfono
+    taxi: { foto: [34, 102, 130, 78], piso: 204, trazos: [
+      ['sombra-trazo', 'c', 68, 190, 13.5, .1],
+      ['trazo', 'c', 68, 190, 13.5, .1],
+      ['trazo fino', 'c', 68, 190, 3, .35],
+      ['sombra-trazo', 'c', 130, 190, 13.5, .25],
+      ['trazo', 'c', 130, 190, 13.5, .25],
+      ['trazo fino', 'c', 130, 190, 3, .45],
+      ['tapa', 'M134 154 L156 154 L156 164 L134 164 Z', .6],
+      ['trazo fino', 'M134 154 L156 154 L156 164 L134 164 Z', .6],
+      ['trazo fino', 'M138 159 L143 159 M147 159 L152 159', .75],
+      ['tapa', 'M188 112 L208 109 L213 151 L193 154 Z', .85, 'rotate(-8 200 132)'],
+      ['trazo', 'M188 112 L208 109 L213 151 L193 154 Z', .85, 'rotate(-8 200 132)'],
+      ['trazo fino', 'M200.5 141 C197.5 135 194.5 132 194.5 128 C194.5 124.5 197.5 122.5 200 122.5 C203 122.3 205.5 124.5 205.5 128 C205.5 132 203 135 200.5 141 Z', 1.05, 'rotate(-8 200 132)'],
+      ['trazo fino', 'M178 128 C174 132 174 138 178 142', 1.25],
+      ['trazo fino', 'M171 123 C164 130 164 140 171 147', 1.35]
     ] },
     // Medida con una cinta de costura, la punta colgando hasta el piso
     cinta: { foto: [51, 88, 109, 116], piso: 204, trazos: [
