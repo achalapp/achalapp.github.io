@@ -178,6 +178,8 @@
   @media (prefers-reduced-motion: no-preference) {
     .dibuja .trazo, .dibuja .sombra-trazo { stroke-dasharray: 1 1.2; stroke-dashoffset: 1.05; opacity: 0; transition: stroke-dashoffset 1.1s cubic-bezier(.45, .05, .3, 1) var(--d, 0s), opacity .01s linear var(--d, 0s); }
     .dibuja.listo .trazo, .dibuja.listo .sombra-trazo { stroke-dashoffset: 0; opacity: 1; }
+    .dibuja .tapa { opacity: 0; transition: opacity .3s linear var(--d, 0s); }
+    .dibuja.listo .tapa { opacity: 1; }
   }
   /* Cada fase es una sola oración en dos tamaños: el verbo grande y su continuación debajo */
   .fases p { margin: 0; }
@@ -1129,7 +1131,17 @@
     if (nuevo >= .35) ajuste = nuevo * .98; else cabe = false;
   }
   let firmaDibujo = '';
-  function borrarCosa() { if (dibujo) { dibujo.remove(); dibujo = null; } firmaDibujo = ''; }
+  function borrarCosa() { if (dibujo) { dibujo.remove(); dibujo = null; } firmaDibujo = ''; alzar(null, 0); }
+  // Con ruedas, la piedra se sube a ellas: queda alzada lo que va del borde de abajo de su foto al piso del dibujo.
+  function alzar(q, cuanto) {
+    for (const p of rocas) {
+      const a = p === q ? cuanto : 0;
+      if ((p.alza || 0) === a) continue;
+      // En la fila quieta la piedra va centrada en su caja: lo que sobra abajo de la caja ya la alza.
+      p.alza = a; p.el.style.marginBottom = muestrario && a ? (a - (p.caja / 2 - p.roca.ay * p.R)).toFixed(1) + 'px' : '';
+    }
+    if (!muestrario) ubicar();
+  }
   // Lo que define dónde va la cosa: si cambia con la elegida quieta, se rehace.
   const firmaElegida = () => { const p = rocas[elegida]; return [elegida, p.x.toFixed(1), p.y.toFixed(1), p.th.toFixed(3), p.R.toFixed(2), ajuste.toFixed(3), cabe, W].join(); };
   function elegidaQuieta() {
@@ -1147,15 +1159,16 @@
     const p = rocas[elegida], c = cosas[elegida];
     if (!c || !cabe) return;
     const s = escalaCosa(p, c) * ajuste;
+    const [fx, fy, fw, fh] = c.foto, fd = fx + fw, fb = fy + fh, piso = c.piso;
+    alzar(p, Math.max(0, piso - fb) * s);
     let izq, der, arriba, abajo;
     if (muestrario) {
       const cx = p.el.offsetLeft + p.caja / 2, cy = p.el.offsetTop + p.caja / 2;
       izq = cx - p.roca.ax * p.R; der = cx + p.roca.ax * p.R; arriba = cy - p.roca.ay * p.R; abajo = cy + p.roca.ay * p.R;
-    } else { izq = p.x - p.izq; der = p.x + p.der; abajo = pisoY - p.y; arriba = abajo - p.abajo - p.arriba; }
+    } else { izq = p.x - p.izq; der = p.x + p.der; abajo = pisoY - p.y - p.alza; arriba = abajo - p.abajo - p.arriba; }
     // Lo que cae sobre la foto se estira a la piedra; lo de afuera sigue a escala desde su borde.
-    const [fx, fy, fw] = c.foto, fd = fx + fw, piso = c.piso;
     const X = x => x < fx ? izq - (fx - x) * s : x > fd ? der + (x - fd) * s : izq + (x - fx) / fw * (der - izq);
-    const Y = y => y < fy ? arriba - (fy - y) * s : y > piso ? abajo + (y - piso) * s : arriba + (y - fy) / (piso - fy) * (abajo - arriba);
+    const Y = y => y < fy ? arriba - (fy - y) * s : y > fb ? abajo + (y - fb) * s : arriba + (y - fy) / fh * (abajo - arriba);
     const llevar = d => d.replace(/(-?\d*\.?\d+)[ ,]+(-?\d*\.?\d+)/g, (_, x, y) => X(+x).toFixed(1) + ' ' + Y(+y).toFixed(1));
     const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), g = document.createElementNS(ns, 'g');
     svg.setAttribute('class', 'cosa dibuja'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
@@ -1329,11 +1342,11 @@
   }
   function ubicar() {
     for (const p of rocas) {
-      const cy = pisoY - p.abajo - p.y;
+      const cy = pisoY - p.abajo - p.y - (p.alza || 0);
       p.el.style.transform = `translate3d(${(p.x - p.caja / 2).toFixed(1)}px,${(cy - p.caja / 2).toFixed(1)}px,0)`;
       p.gira.style.transform = `rotate(${p.th.toFixed(3)}rad)`;
       const k = 1 / (1 + p.y / 70);
-      p.sombra.style.transform = `translate3d(0,${(p.abajo + p.y - 6).toFixed(1)}px,0) scale(${k.toFixed(2)})`;
+      p.sombra.style.transform = `translate3d(0,${(p.abajo + p.y + (p.alza || 0) - 6).toFixed(1)}px,0) scale(${k.toFixed(2)})`;
       p.sombra.style.opacity = (.35 + .65 * k).toFixed(2);
     }
   }
