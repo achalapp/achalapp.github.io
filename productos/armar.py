@@ -222,6 +222,7 @@ for slug in PRODUCTOS:
     (aqui / f'{slug}.html').write_text(pagina(slug, d), encoding='utf-8')
     print(slug, len(d['reciben']), len(d['incluido']), len(d['marcha']))
 seo.sitemap([''] + [f'productos/{slug}.html' for slug in PRODUCTOS])
+seo.robots()
 
 # La página de las direcciones que no existen. GitHub la sirve en cualquier ruta: todo va con rutas absolutas.
 def no_existe():

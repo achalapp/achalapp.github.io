@@ -92,3 +92,7 @@ def _ancho_mayor(foto):
 def medidas(foto):
     from PIL import Image
     return Image.open(foto).size
+
+
+def robots():
+    (raiz / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITIO}sitemap.xml\n', encoding='utf-8')

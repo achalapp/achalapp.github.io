@@ -141,5 +141,14 @@ class Sitio(unittest.TestCase):
                 re.findall(r'@media \(min-width: 1000px\) \{ \.otros \{ grid-template-columns: repeat\((\d+), 1fr\)', css)
             self.assertEqual(int(columnas[-1]), tarjetas, ruta)
 
+    def test_76_robots_apunta_al_sitemap_del_dominio(self):
+        sys_path = str(raiz)
+        import sys; sys.path.insert(0, sys_path)
+        import seo
+        self.assertIn(f'Sitemap: {seo.SITIO}sitemap.xml', leer('robots.txt'))
+        armar_productos = leer('productos/armar.py')
+        self.assertIn('seo.robots()', armar_productos)
+
+
 if __name__ == '__main__':
     unittest.main()
