@@ -131,6 +131,15 @@ class Sitio(unittest.TestCase):
         self.assertEqual(frase(), 'Pensamos, diseñamos y construimos tu producto digital.')
         self.assertTrue(frase('Marta ' + 'Fernández ' * 8).endswith('… pensamos, diseñamos y construimos tu producto digital.'))
 
+    def test_75_las_tarjetas_de_productos_entran_en_una_fila(self):
+        css = leer('productos/productos.css')
+        for ruta in ['productos/quadra.html', '404.html']:
+            html = leer(ruta)
+            nav = re.search(r'<nav class="otros".*?</nav>', html, re.S).group(0)
+            tarjetas = nav.count('<a ')
+            columnas = re.findall(r'\.otros \{\{? grid-template-columns: repeat\((\d+), 1fr\)', html) or \
+                re.findall(r'@media \(min-width: 1000px\) \{ \.otros \{ grid-template-columns: repeat\((\d+), 1fr\)', css)
+            self.assertEqual(int(columnas[-1]), tarjetas, ruta)
 
 if __name__ == '__main__':
     unittest.main()

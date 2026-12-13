@@ -242,7 +242,7 @@ def no_existe():
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/productos/productos.css">
-<style>@media (min-width: 1000px) {{ .otros {{ grid-template-columns: repeat(4, 1fr); }} }}</style>
+<style>@media (min-width: 1000px) {{ .otros {{ grid-template-columns: repeat({len(PRODUCTOS)}, 1fr); }} }}</style>
 </head>
 <body>
 <header class="cabecera"><a class="marca" href="/" data-interno>{ESTUDIO}</a></header>
