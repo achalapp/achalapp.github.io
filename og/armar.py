@@ -79,5 +79,5 @@ with tempfile.TemporaryDirectory() as t:
     tmp = pathlib.Path(t)
     sacar('inicio', inicio(), tmp)
     for slug in PRODUCTOS:
-        if slug in textos:
-            sacar(slug, producto(slug, textos), tmp)
+        assert slug in textos, f'{slug} no está en productos/textos.json'
+        sacar(slug, producto(slug, textos), tmp)
