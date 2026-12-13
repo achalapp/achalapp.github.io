@@ -165,6 +165,13 @@
   .servicios li { border-top: 2px solid var(--negro); padding: clamp(1rem, 2vw, 1.6rem) 0 clamp(1.1rem, 2.2vw, 1.8rem); font-size: var(--e-titular); font-weight: var(--e-titular-peso); line-height: var(--e-titular-alto); letter-spacing: var(--e-titular-esp); }
   @media (min-width: 760px) { .servicios { grid-template-columns: 1fr 1fr; } }
 
+  /* Quienes hacemos: lo que hicieron antes las personas del estudio, sobre negro */
+  .antes { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(2.5rem, 5vw, 3rem) clamp(2rem, 5vw, 5rem); }
+  .antes li { border-top: 2px solid var(--blanco); padding-top: clamp(1rem, 2vw, 1.6rem); }
+  .antes h3 { margin: 0; font-size: var(--e-titular); font-weight: var(--e-titular-peso); line-height: var(--e-titular-alto); letter-spacing: var(--e-titular-esp); }
+  .antes .que { margin: clamp(1.25rem, 2.4vw, 2rem) 0 0; max-width: 30ch; font-size: var(--e-entrada); font-weight: var(--e-entrada-peso); line-height: var(--e-entrada-alto); letter-spacing: var(--e-entrada-esp); }
+  @media (min-width: 760px) { .antes { grid-template-columns: 1fr 1fr; } }
+
   /* Cómo trabajamos: cuatro fases, una al lado de la otra; el color lo ponen las piedras */
   .fases { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(2rem, 4vw, 3rem) clamp(1rem, 3vw, 2.5rem); }
   .fases li { display: grid; align-content: start; }
@@ -426,6 +433,21 @@
     </ol>
   </section>
 
+
+  <!-- Trabajo previo de las personas del estudio, hecho en otro lado: no va en Trabajos (BRIEF, regla 39) -->
+  <section class="seccion s-verde quienes" id="quienes" aria-labelledby="quienes-t">
+    <h2 id="quienes-t">Quienes hacemos Achalapp</h2>
+    <ul class="antes">
+      <li>
+        <h3>Bancor</h3>
+        <p class="que">Trabajamos en el banco digital de los cordobeses, con el que el banco siguió atendiendo cuando la cuarentena de 2020 cerró sus sucursales.</p>
+      </li>
+      <li>
+        <h3>La Voz</h3>
+        <p class="que">Trabajamos en la plataforma de suscripciones que el diario desarrolló para sí en 2018 y después vendió a diarios de Argentina, Bolivia, Ecuador y Panamá. Finalista de WAN-IFRA en 2019.</p>
+      </li>
+    </ul>
+  </section>
 
   <section class="cierre" id="contacto" aria-labelledby="cierre-t">
     <h2 id="cierre-t">¿Nos juntamos?</h2>

@@ -103,6 +103,20 @@ class Sitio(unittest.TestCase):
             marcha = leer(f'productos/{slug}.html').split('id="t-marcha"')[1].split('</ol>')[0]
             self.assertIn('<h3>Capacitamos.</h3><p>Enseñamos a usarlo a cada persona de tu equipo.</p>', marcha, slug)
 
+    def test_74_quienes_hacemos_fuera_de_trabajos(self):
+        portada = leer('index.html')
+        quienes = portada.split('<section class="seccion s-verde quienes" id="quienes"')[1].split('</section>')[0]
+        self.assertIn('<h2 id="quienes-t">Quienes hacemos Achalapp</h2>', quienes)
+        self.assertEqual(re.findall(r'<h3>([^<]+)</h3>', quienes), ['Bancor', 'La Voz'])
+        self.assertNotIn('<img', quienes)
+        # El trabajo previo de las personas no se mezcla con los trabajos del estudio.
+        muestrario = portada.split('id="muestrario"')[1].split('</section>')[0]
+        for nombre in ('Bancor', 'La Voz'):
+            self.assertNotIn(nombre, muestrario)
+        # Cifras de alcance que el dueño no reclama como suyas.
+        for cifra in ('418', '680', '845', '18.200', '81%'):
+            self.assertNotIn(cifra, quienes)
+
     @unittest.skipUnless(CHROME, 'hace falta Chrome')
     def test_72_a_una_persona_la_saluda(self):
         portada = leer('index.html')
