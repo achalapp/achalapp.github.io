@@ -107,8 +107,13 @@ class Sitio(unittest.TestCase):
         portada = leer('index.html')
         quienes = portada.split('<section class="seccion s-verde quienes" id="quienes"')[1].split('</section>')[0]
         self.assertIn('<h2 id="quienes-t">Quienes hacemos Achalapp</h2>', quienes)
-        self.assertEqual(re.findall(r'<h3>([^<]+)</h3>', quienes), ['Bancor', 'La Voz'])
-        self.assertNotIn('<img', quienes)
+        # Solo los logos, en blanco, sin texto.
+        self.assertEqual(re.findall(r'<img (?:class="[^"]+" )?src="(quienes/[^"]+)" alt="([^"]+)"', quienes),
+                         [('quienes/bancor.svg', 'Bancor'), ('quienes/lavoz.svg', 'La Voz')])
+        self.assertNotIn('<p', quienes)
+        for logo in ('bancor', 'lavoz'):
+            svg = leer(f'quienes/{logo}.svg')
+            self.assertEqual(set(re.findall(r'fill="([^"]+)"', svg)), {'#fff'}, logo)
         # El trabajo previo de las personas no se mezcla con los trabajos del estudio.
         muestrario = portada.split('id="muestrario"')[1].split('</section>')[0]
         for nombre in ('Bancor', 'La Voz'):
