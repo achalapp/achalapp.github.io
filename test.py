@@ -106,7 +106,7 @@ class Sitio(unittest.TestCase):
     def test_74_quienes_hacemos_fuera_de_trabajos(self):
         portada = leer('index.html')
         quienes = portada.split('<section class="seccion s-verde quienes" id="quienes"')[1].split('</section>')[0]
-        self.assertIn('<h2 id="quienes-t">Quienes hacemos Achalapp</h2>', quienes)
+        self.assertIn('<h2 id="quienes-t">Nuestra experiencia</h2>', quienes)
         # Solo los logos, en blanco, sin texto.
         self.assertEqual(re.findall(r'<img (?:class="[^"]+" )?src="(quienes/[^"]+)" alt="([^"]+)"', quienes),
                          [('quienes/bancor.svg', 'Bancor'), ('quienes/lavoz.svg', 'La Voz')])
