@@ -98,7 +98,8 @@
     will-change: transform, opacity;
   }
   .plato { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; flex: none; width: 52px; height: 52px; }
-  .escena { flex: none; height: calc((var(--cw) - 20px) * 340 / 358); border-radius: 14px; overflow: hidden; background: #fff; pointer-events: none; display: grid; align-content: start; }
+  /* Radio concéntrico con la ficha: su radio menos el margen (22px − 10px). */
+  .escena { flex: none; height: calc((var(--cw) - 20px) * 340 / 358); border-radius: 12px; overflow: hidden; background: #fff; pointer-events: none; display: grid; align-content: start; }
   /* A medida: tres pantallas en abanico */
   .abanico { position: relative; height: 100%; min-height: 100%; background: #111; }
   .escena:has(.abanico) { align-content: stretch; background: #111; }
