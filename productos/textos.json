@@ -51,7 +51,7 @@
    ],
    [
     "Una app para conductores, con tu marca.",
-    "Ubica el auto en la cuadra, muestra la tarifa y el horario de ese lugar, cuenta el tiempo y avisa antes de que se termine. Quien está de paso paga escaneando el QR del cartel, desde el navegador."
+    "Ubica el auto en la cuadra, muestra la tarifa y el horario de ese lugar, cuenta el tiempo y avisa antes de que se termine, con un botón para sumar tiempo desde el mismo aviso. Quien está de paso paga escaneando el QR del cartel, desde el navegador."
    ],
    [
     "Control en la calle.",
@@ -85,7 +85,7 @@
   "reciben": [
    [
     "Turno con un QR.",
-    "Quien llega escanea el QR del local o toca la tablet de la entrada y tiene su número en segundos, con su lugar en la fila y la espera estimada."
+    "Quien llega escanea el QR del local o toca la tablet de la entrada y tiene su número en segundos, con su lugar en la fila, la espera estimada y lo que tiene que traer. Los trámites con día y hora se reservan desde el teléfono."
    ],
    [
     "El llamado, en la pantalla y en el teléfono.",
@@ -101,7 +101,7 @@
    ],
    [
     "Cómo viene el día.",
-    "Espera promedio, espera según la hora y resultado de cada llamado, por puesto."
+    "Espera promedio, espera según la hora, resultado de cada llamado y cómo califican la atención, por puesto."
    ],
    [
     "Todas tus sedes, un solo panel.",
@@ -123,7 +123,7 @@
   "reciben": [
    [
     "Colectivos que pasan cerca.",
-    "Apenas se abre, muestra las líneas que pasan cerca, hacia dónde van y en cuántos minutos sale la próxima. A cualquier hora del día."
+    "Apenas se abre, muestra las líneas que pasan cerca, hacia dónde van y en cuántos minutos sale la próxima. Cada línea muestra su horario del día, y las que usás quedan guardadas."
    ],
    [
     "Viajes de punta a punta.",
@@ -143,7 +143,7 @@
    ],
    [
     "La red, siempre al día.",
-    "Cargamos los datos de tu red, los validamos y guardamos cada versión. Te avisamos cuando conviene renovarlos."
+    "Cargamos los datos de tu red, los validamos y guardamos cada versión. Te avisamos cuando conviene renovarlos. Los pasajeros te avisan si una parada está mal, y ves qué viajes busca la gente y dónde falta colectivo."
    ]
   ],
   "sigue": [
@@ -165,7 +165,7 @@
    ],
    [
     "Un número y un plazo.",
-    "Al enviarlo, el vecino recibe el número del reclamo, el área que lo atiende y en cuántos días hábiles responde, junto con un enlace para seguirlo."
+    "Al enviarlo, el vecino recibe el número del reclamo, el área que lo atiende y en cuántos días hábiles responde, junto con un enlace para seguirlo. Si alguien ya avisó lo mismo en ese lugar, se suma a ese reclamo en vez de repetirlo."
    ],
    [
     "Cada paso, a la vista.",
@@ -173,7 +173,7 @@
    ],
    [
     "Cada área, con su bandeja.",
-    "Cada operador ve los reclamos de las áreas que le asignás, con los vencidos arriba. Responde con tus plantillas, deriva a otra área y cierra con foto. Vos ves todas las áreas juntas."
+    "Cada operador ve los reclamos de las áreas que le asignás, con los vencidos arriba y un aviso al teléfono antes de que venza el plazo. Responde con tus plantillas, deriva a otra área y cierra con foto. Vos ves todas las áreas juntas."
    ],
    [
     "La última palabra, del vecino.",
