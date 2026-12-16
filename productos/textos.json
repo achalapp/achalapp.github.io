@@ -33,8 +33,8 @@
       ]
     ],
     "marca": [
-      "Con tu marca, en tu dominio.",
-      "Tu nombre, tu logo y tus colores."
+      "Con tu marca, en tu dominio o dentro de tu sitio.",
+      "Tu nombre, tu logo y tus colores. También entra en la página de tu municipio o en tu app, pegando una línea."
     ],
     "datos": "Tu información queda separada de la de los demás clientes."
   },
@@ -80,7 +80,7 @@
     "reciben": [
       [
         "Turno con un QR.",
-        "Quien llega escanea el QR del local o toca la tablet de la entrada y tiene su número en segundos, con su lugar en la fila, la espera estimada y lo que tiene que traer. Los trámites con día y hora se reservan desde el teléfono."
+        "Quien llega escanea el QR del local o toca la tablet de la entrada y tiene su número en segundos, con su lugar en la fila, la espera estimada y lo que tiene que traer. Los trámites con día y hora se reservan desde el teléfono. Un enlace lleva directo a cada trámite, desde tu web o tu guía de trámites."
       ],
       [
         "El llamado, en la pantalla y en el teléfono.",
@@ -137,7 +137,7 @@
       ],
       [
         "La red, siempre al día.",
-        "Cargamos los datos de tu red, los validamos y guardamos cada versión. Te avisamos cuando conviene renovarlos. Los pasajeros te avisan si una parada está mal, y ves qué viajes busca la gente y dónde falta colectivo."
+        "Cargamos los datos de tu red, los validamos y guardamos cada versión. Te avisamos cuando conviene renovarlos. Los pasajeros te avisan si una parada está mal, y ves qué viajes busca la gente y dónde falta colectivo. La red es tuya: la bajás desde el panel en GTFS, y la posición de cada colectivo en servicio sale en GTFS-RT para que otras apps la muestren."
       ]
     ],
     "sigue": [
