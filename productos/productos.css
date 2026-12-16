@@ -59,7 +59,7 @@ li p { margin: .7em 0 0; font-size: var(--e-cuerpo); font-weight: var(--e-cuerpo
 .otros b { font-size: var(--e-titular); font-weight: var(--e-titular-peso); line-height: var(--e-titular-alto); letter-spacing: var(--e-titular-esp); }
 .otros span { font-size: var(--e-bajada); font-weight: var(--e-bajada-peso); line-height: var(--e-bajada-alto); letter-spacing: var(--e-bajada-esp); max-width: 26ch; }
 .otros a:hover b { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; }
-@media (min-width: 1000px) { .otros { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1000px) { .otros { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 600px) { .otros { grid-template-columns: 1fr; } }
 
 /* Cierre */

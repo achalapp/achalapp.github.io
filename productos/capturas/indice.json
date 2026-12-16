@@ -103,5 +103,64 @@
       "superficie": "Panel",
       "formato": "telefono"
     }
+  ],
+  "veci": [
+    {
+      "archivo": "veci/buscar-claro.webp",
+      "superficie": "Buscar",
+      "formato": "telefono"
+    },
+    {
+      "archivo": "veci/ficha-claro.webp",
+      "superficie": "Ficha del trámite",
+      "formato": "telefono"
+    },
+    {
+      "archivo": "veci/avisos-claro.webp",
+      "superficie": "Avisos",
+      "formato": "telefono"
+    },
+    {
+      "archivo": "veci/sitio-claro.webp",
+      "superficie": "En el sitio del municipio",
+      "formato": "escritorio"
+    },
+    {
+      "archivo": "veci/panel-claro.webp",
+      "superficie": "Panel",
+      "formato": "escritorio"
+    }
+  ],
+  "yacta": [
+    {
+      "archivo": "yacta/inicio-claro.webp",
+      "superficie": "Registros",
+      "formato": "telefono"
+    },
+    {
+      "archivo": "yacta/inscribir-claro.webp",
+      "superficie": "Inscripción",
+      "formato": "telefono"
+    },
+    {
+      "archivo": "yacta/credencial-claro.webp",
+      "superficie": "Credencial del titular",
+      "formato": "telefono"
+    },
+    {
+      "archivo": "yacta/verificar-claro.webp",
+      "superficie": "Al escanear el QR",
+      "formato": "telefono"
+    },
+    {
+      "archivo": "yacta/padron-claro.webp",
+      "superficie": "Padrón público",
+      "formato": "telefono"
+    },
+    {
+      "archivo": "yacta/panel-claro.webp",
+      "superficie": "Panel",
+      "formato": "escritorio"
+    }
   ]
 }

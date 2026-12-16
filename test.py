@@ -54,7 +54,7 @@ class Sitio(unittest.TestCase):
         self.assertEqual(enlace(), 'mailto:hola@ejemplo.com')
 
     def test_73_pedido_de_demo_solo_con_formulario(self):
-        for slug in ('quadra', 'toka', 'bondix', 'reclamapp', 'vamo'):
+        for slug in ('quadra', 'toka', 'bondix', 'reclamapp', 'vamo', 'veci', 'yacta'):
             pagina = leer(f'productos/{slug}.html')
             self.assertNotIn('formulario', pagina, slug)
             self.assertIn('<h2 id="cierre-t">¿Nos juntamos?</h2>', pagina, slug)
@@ -71,12 +71,12 @@ class Sitio(unittest.TestCase):
                 self.assertIn(f'value="Acceso a la demo de {nombre}"', pagina)
 
     def test_67_bondix_con_seis_tarjetas_como_los_demas(self):
-        for slug in ('quadra', 'toka', 'bondix', 'reclamapp', 'vamo'):
+        for slug in ('quadra', 'toka', 'bondix', 'reclamapp', 'vamo', 'veci', 'yacta'):
             seccion = leer(f'productos/{slug}.html').split('id="t-reciben"')[1].split('</ul>')[0]
             self.assertEqual(seccion.count('<li>'), 5 if slug == 'quadra' else 6, slug)
 
     def test_68_marcha_termina_en_acompanamos_y_el_resumen_va_al_servicio(self):
-        for slug in ('quadra', 'toka', 'bondix', 'reclamapp', 'vamo'):
+        for slug in ('quadra', 'toka', 'bondix', 'reclamapp', 'vamo', 'veci', 'yacta'):
             pagina = leer(f'productos/{slug}.html')
             marcha = pagina.split('id="t-marcha"')[1].split('</ol>')[0]
             self.assertEqual(marcha.count('<li>'), 4, slug)
@@ -85,7 +85,7 @@ class Sitio(unittest.TestCase):
             self.assertNotIn('resumen de uso', incluido)
 
     def test_69_incluido_sin_repetir_las_copias_ni_la_informacion(self):
-        for slug in ('quadra', 'toka', 'bondix', 'reclamapp', 'vamo'):
+        for slug in ('quadra', 'toka', 'bondix', 'reclamapp', 'vamo', 'veci', 'yacta'):
             incluido = leer(f'productos/{slug}.html').split('id="t-incluido"')[1].split('</ul>')[0]
             for fuera in ('copia', 'abono', 'reunión', 'al instante', 'descargás', 'recaudado'):
                 self.assertNotIn(fuera, incluido.lower(), slug)
@@ -100,7 +100,7 @@ class Sitio(unittest.TestCase):
         self.assertEqual(re.findall(r'<figcaption>([^<]+)', versiones), ['Viaje', 'Panel'])
 
     def test_71_capacitamos_vale_para_los_cuatro(self):
-        for slug in ('quadra', 'toka', 'bondix', 'reclamapp', 'vamo'):
+        for slug in ('quadra', 'toka', 'bondix', 'reclamapp', 'vamo', 'veci', 'yacta'):
             marcha = leer(f'productos/{slug}.html').split('id="t-marcha"')[1].split('</ol>')[0]
             self.assertIn('<h3>Capacitamos.</h3><p>Enseñamos a usarlo a cada persona de tu equipo.</p>', marcha, slug)
 
@@ -109,7 +109,7 @@ class Sitio(unittest.TestCase):
         self.assertIn('<h2 id="muestrario-t">Qué ofrecemos</h2>', portada)
         self.assertNotIn('id="ofrecemos"', portada)
         resolvemos = portada.split('id="resolvemos"')[1].split('</section>')[0]
-        self.assertEqual(resolvemos.count('role="tabpanel"'), 6)
+        self.assertEqual(resolvemos.count('role="tabpanel"'), 8)
         self.assertIn('parquímetros', resolvemos)
         para = portada.split('id="para-quien"')[1].split('</section>')[0]
         self.assertEqual(para.count('<li><strong>'), 3)
@@ -148,7 +148,7 @@ class Sitio(unittest.TestCase):
         self.assertEqual(frase(), 'Pensamos, diseñamos y construimos tu producto digital.')
         self.assertTrue(frase('Marta ' + 'Fernández ' * 8).endswith('… pensamos, diseñamos y construimos tu producto digital.'))
 
-    def test_75_las_tarjetas_de_productos_entran_en_una_fila(self):
+    def test_75_las_tarjetas_de_productos_entran_en_dos_filas(self):
         css = leer('productos/productos.css')
         for ruta in ['productos/quadra.html', '404.html']:
             html = leer(ruta)
@@ -156,7 +156,7 @@ class Sitio(unittest.TestCase):
             tarjetas = nav.count('<a ')
             columnas = re.findall(r'\.otros \{\{? grid-template-columns: repeat\((\d+), 1fr\)', html) or \
                 re.findall(r'@media \(min-width: 1000px\) \{ \.otros \{ grid-template-columns: repeat\((\d+), 1fr\)', css)
-            self.assertEqual(int(columnas[-1]), tarjetas, ruta)
+            self.assertEqual(int(columnas[-1]), (tarjetas + 1) // 2, ruta)
 
     def test_76_robots_apunta_al_sitemap_del_dominio(self):
         sys_path = str(raiz)

@@ -21,6 +21,8 @@ PRODUCTOS = {
     'bondix': {'nombre': 'Bondix', 'piedra': 'piedras/piedra-23-hd.webp', 'pantalla': 'productos/capturas/bondix/inicio-claro.webp'},
     'reclamapp': {'nombre': 'ReclamApp', 'piedra': 'piedras/piedra-19-hd.webp', 'pantalla': 'productos/capturas/reclamapp/donde-claro.webp'},
     'vamo': {'nombre': 'Vamo', 'piedra': 'piedras/piedra-10-hd.webp', 'pantalla': 'productos/capturas/vamo/pedir-claro.webp'},
+    'veci': {'nombre': 'Veci', 'piedra': 'piedras/piedra-05-hd.webp', 'pantalla': 'productos/capturas/veci/ficha-claro.webp'},
+    'yacta': {'nombre': 'Yacta', 'piedra': 'piedras/piedra-26-hd.webp', 'pantalla': 'productos/capturas/yacta/credencial-claro.webp'},
 }
 
 BASE = '''<!doctype html><html lang="es-AR"><head><meta charset="utf-8">
