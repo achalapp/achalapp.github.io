@@ -221,10 +221,10 @@
   },
   "veci": {
     "titulo": "Veci: guía de trámites y portal del vecino para tu municipio",
-    "descripcion": "Veci es la guía de trámites de tu municipio, con tu marca. El vecino escribe lo que necesita con sus palabras y encuentra el trámite: qué llevar, dónde, cuándo y cuánto sale.",
+    "descripcion": "Veci es la guía de trámites de tu municipio, con tu marca. El vecino escribe con sus palabras, encuentra el trámite y va directo al turno, al reclamo o al trámite online.",
     "frase": "lleva a cada vecino a su trámite.",
-    "entrada": "Una guía de trámites que entiende cómo habla la gente. El vecino escribe \"carnet\" o \"poda\", encuentra el trámite con todo lo que necesita saber y lo empieza desde la misma ficha. En la misma página guarda lo suyo y lee los avisos del municipio.",
-    "otro": "La guía de trámites del municipio, que se busca con las palabras de cada vecino.",
+    "entrada": "Una guía de trámites que entiende cómo habla la gente, con un botón que lleva directo al turno, al reclamo o al trámite online. En la misma página, el vecino guarda lo suyo y lee los avisos del municipio.",
+    "otro": "La guía de trámites del municipio, con el turno o el reclamo a un toque.",
     "reciben": [
       [
         "Buscar como se habla.",
@@ -232,15 +232,15 @@
       ],
       [
         "Una ficha clara.",
-        "Si es online o presencial, qué hay que llevar, dónde y cuándo, cuánto sale y qué área lo atiende. Con modo persona mayor: letra más grande y solo lo esencial."
+        "Si es presencial u online, si pide turno, qué hay que llevar, dónde y cuándo, cuánto sale y qué área lo atiende. Con modo persona mayor: letra más grande y solo lo esencial."
       ],
       [
         "Directo a hacerlo.",
-        "Desde la ficha, el vecino abre el trámite online, hace el reclamo en ReclamApp o saca turno en Toka, sin buscar en otra página."
+        "El botón de la ficha abre el turno en Toka, el reclamo en ReclamApp o la página del trámite online."
       ],
       [
         "Lo suyo, sin cuenta.",
-        "El vecino guarda en su teléfono los enlaces de sus reclamos, turnos y credenciales, y ve cómo sigue cada reclamo. Nada de eso sale del teléfono."
+        "El vecino guarda en su teléfono los enlaces de sus turnos, reclamos y credenciales, y ve cómo sigue cada reclamo. Nada de eso sale del teléfono."
       ],
       [
         "Avisos del municipio.",
@@ -257,27 +257,27 @@
     "datos_extra": "Las búsquedas se cuentan sin datos de quién buscó, y lo que guarda el vecino queda solo en su teléfono."
   },
   "yacta": {
-    "titulo": "Yacta: permisos con QR para feriantes, puestos y lo que pida tu municipio",
-    "descripcion": "Yacta pone en el teléfono los permisos de tu municipio: feriantes, puestos de comida, artistas callejeros. El titular se inscribe sin crear una cuenta, lleva su permiso con QR y el inspector lo escanea para ver si está vigente.",
-    "frase": "le da a cada feriante o puesto de comida su permiso en el teléfono, con un QR.",
-    "entrada": "Feriantes, puestos de comida, artistas callejeros o lo que pida tu ordenanza: se inscriben desde el teléfono, el municipio aprueba desde el panel y cada uno lleva su permiso con QR. El inspector lo escanea y ve si está vigente.",
-    "otro": "Permisos con QR para feriantes, puestos de comida y lo que pida tu ordenanza.",
+    "titulo": "Yacta: registros y credenciales con QR para tu municipio",
+    "descripcion": "Yacta lleva los padrones de tu municipio al teléfono. El titular se inscribe sin crear una cuenta, lleva su credencial con QR y cualquiera verifica si está vigente.",
+    "frase": "pone los padrones de tu municipio en el teléfono.",
+    "entrada": "Feriantes, puestos de comida, manipuladores de alimentos o lo que pida tu ordenanza: cada registro se arma desde el panel. El titular lleva su credencial con QR, y cualquiera la escanea y ve si está vigente.",
+    "otro": "Padrones y credenciales con QR, del papel al teléfono.",
     "reciben": [
       [
         "Inscribirse sin cuenta.",
-        "El titular elige el permiso, completa los datos y deja su email. Le llega un enlace para seguir su pedido."
+        "El titular elige el registro, completa los datos y deja su email. Le llega un enlace para seguir su pedido."
       ],
       [
-        "El permiso en el teléfono.",
-        "Aprobado, el mismo enlace muestra el permiso con su número, su vencimiento y el QR."
+        "La credencial en el teléfono.",
+        "Aprobada la inscripción, el mismo enlace muestra la credencial con su número, su vencimiento y el QR."
       ],
       [
         "Se verifica con la cámara.",
-        "El inspector o cualquier vecino escanea el QR y ve si el permiso está vigente, vencido o suspendido, con los datos que marcaste como públicos."
+        "El inspector o cualquier vecino escanea el QR y ve si está vigente, vencida o suspendida, con los datos que marcaste como públicos."
       ],
       [
-        "Cada permiso, a tu medida.",
-        "Nombre, datos que pide, cuáles se ven en público, cuántos días dura y si la lista de habilitados se publica. Se arma desde el panel, sin programar."
+        "Cada registro, a tu medida.",
+        "Nombre, campos, cuáles se ven en público, días de vigencia y si el padrón se consulta abierto. Se arma desde el panel, sin programar."
       ],
       [
         "Aprobar, con el motivo a la vista.",
@@ -289,8 +289,8 @@
       ]
     ],
     "sigue": [
-      "Arrancás con un permiso, como el de feriantes, y sumás los demás desde el panel."
+      "Arrancás con un registro, como el de feriantes, y sumás los demás desde el panel."
     ],
-    "datos_extra": "El email y los datos privados nunca se muestran en el permiso ni en la lista pública, y el titular los borra desde su enlace."
+    "datos_extra": "El email y los datos privados nunca se muestran en la credencial ni en el padrón, y el titular los borra desde su enlace."
   }
 }

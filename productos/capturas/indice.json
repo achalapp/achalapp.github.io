@@ -134,7 +134,7 @@
   "yacta": [
     {
       "archivo": "yacta/inicio-claro.webp",
-      "superficie": "Permisos",
+      "superficie": "Registros",
       "formato": "telefono"
     },
     {
@@ -144,7 +144,7 @@
     },
     {
       "archivo": "yacta/credencial-claro.webp",
-      "superficie": "El permiso del titular",
+      "superficie": "Credencial del titular",
       "formato": "telefono"
     },
     {
@@ -154,7 +154,7 @@
     },
     {
       "archivo": "yacta/padron-claro.webp",
-      "superficie": "Lista pública de habilitados",
+      "superficie": "Padrón público",
       "formato": "telefono"
     },
     {
