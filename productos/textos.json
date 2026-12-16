@@ -1,231 +1,222 @@
 {
- "_comun": {
-  "incluido": [
-   [
-    "Nosotros lo hacemos andar.",
-    "Lo alojamos y lo monitoreamos. Copia continua en un segundo proveedor, copia completa cada noche y una restauración de prueba cada mes."
-   ],
-   [
-    "Mejora continua.",
-    "Cada novedad del producto llega a tu servicio apenas sale, incluida en el abono. Las pantallas se actualizan solas en cada teléfono y en cada computadora."
-   ],
-   [
-    "Un equipo del otro lado.",
-    "Las personas que construyen {nombre} son las que te atienden. Soporte por el canal que elijas, un resumen de uso cada mes y una reunión periódica para revisar cómo viene el servicio y qué conviene sumar."
-   ]
-  ],
-  "marcha": [
-   [
-    "Relevamos.",
-    "Conocemos tu operación y armamos con vos el alcance y la fecha de arranque."
-   ],
-   [
-    "Configuramos.",
-    "Cargamos tu marca, tu dominio y tus datos, y te lo mostramos funcionando."
-   ],
-   [
-    "Capacitamos.",
-    "Enseñamos a usarlo a cada persona de tu equipo."
-   ],
-   [
-    "Acompañamos.",
-    "Seguimos de cerca las primeras semanas y ajustamos con vos."
-   ]
-  ],
-  "marca": [
-   "Con tu marca, en tu dominio.",
-   "Tu nombre, tu logo y tus colores. Los cambiás desde el panel y se ven al instante."
-  ],
-  "datos": "Tu información queda separada de la de los demás clientes. Es tuya: la descargás completa cuando quieras y definís cuánto tiempo se guarda."
- },
- "quadra": {
-  "titulo": "Quadra: estacionamiento medido para tu ciudad",
-  "descripcion": "Quadra es el estacionamiento medido de tu ciudad, con tu marca. Los conductores pagan desde el teléfono o con el QR del cartel, y lo recaudado entra a tu cuenta.",
-  "frase": "cobra el estacionamiento de tu ciudad.",
-  "entrada": "El estacionamiento medido de tu ciudad en un solo sistema: cada cuadra, cada patente y cada pago, con tu marca. Lo recaudado entra directo a tu cuenta.",
-  "otro": "El estacionamiento en la calle, cobrado y controlado desde el teléfono.",
-  "reciben": [
-   [
-    "Lo recaudado, en tu cuenta.",
-    "Los conductores pagan con Mercado Pago y cobrás en el momento. Cada estacionamiento se cobra una vez y deja su comprobante."
-   ],
-   [
-    "Una app para conductores, con tu marca.",
-    "Ubica el auto en la cuadra, muestra la tarifa y el horario de ese lugar, cuenta el tiempo y avisa antes de que se termine, con un botón para sumar tiempo desde el mismo aviso. Quien está de paso paga escaneando el QR del cartel, desde el navegador."
-   ],
-   [
-    "Control en la calle.",
-    "Tus inspectores tipean la patente y saben al instante si pagó. Con poca señal, el control se guarda y se verifica cuando vuelve la señal."
-   ],
-   [
-    "Las reglas, en tus manos.",
-    "Zonas, tarifas, horarios y tolerancia se cambian desde el panel y se aplican desde el próximo estacionamiento."
-   ],
-   [
-    "El día, en números.",
-    "Al abrir el panel: autos estacionados ahora, lo recaudado, las cargas, los controles impagos, los autos por hora y las cuadras más usadas."
-   ],
-   [
-    "Tu ciudad, en el mapa.",
-    "Lo armamos con tus zonas y tus calles."
-   ]
-  ],
-  "sigue": [
-   "Arrancás con el centro y sumás barrios desde el panel.",
-   "Cuando lo necesites, se suman comercios de carga, estacionar por WhatsApp y liquidación a cooperativas."
-  ],
-  "datos_extra": "Patentes, ubicaciones y movimientos quedan en esa base, y cada conductor recupera su cuenta con su email."
- },
- "toka": {
-  "titulo": "Toka: turnero digital para tus sedes",
-  "descripcion": "Toka es el turnero digital de tus sedes, con tu marca. Turno con QR, llamado en la pantalla y en el teléfono, y cada atención medida en tu panel.",
-  "frase": "ordena la atención en cada una de tus sedes.",
-  "entrada": "Un turnero digital con tu marca: turno desde el QR, llamado en la pantalla y en el teléfono, y cada atención medida.",
-  "otro": "La atención al público, ordenada y medida, en cada sede.",
-  "reciben": [
-   [
-    "Turno con un QR.",
-    "Quien llega escanea el QR del local o toca la tablet de la entrada y tiene su número en segundos, con su lugar en la fila, la espera estimada y lo que tiene que traer. Los trámites con día y hora se reservan desde el teléfono."
-   ],
-   [
-    "El llamado, en la pantalla y en el teléfono.",
-    "Cualquier TV con navegador pasa a ser la pantalla del local, y el llamado aparece al instante y llega como aviso al teléfono de la persona."
-   ],
-   [
-    "El puesto de atención.",
-    "Cada puesto llama, rellama, deriva y cierra la atención con un toque. El historial del día queda en el puesto."
-   ],
-   [
-    "Tu atención, a tu medida.",
-    "Los tipos de atención y los puestos de cada sede se configuran desde el panel y se aplican al instante."
-   ],
-   [
-    "Cómo viene el día.",
-    "Espera promedio, espera según la hora, resultado de cada llamado y cómo califican la atención, por puesto."
-   ],
-   [
-    "Todas tus sedes, un solo panel.",
-    "Cada sede tiene su dirección, su fila y su configuración, y vos las ves todas juntas."
-   ]
-  ],
-  "sigue": [
-   "Arrancás con una sede y sumás las demás cuando quieras.",
-   "Cuando lo necesites, se suma el software para tus pantallas y tótems, y reportes a medida."
-  ],
-  "datos_extra": "Para sacar turno alcanza con un código: los datos de cada persona quedan con ella."
- },
- "bondix": {
-  "titulo": "Bondix: app de colectivos para tu ciudad",
-  "descripcion": "Bondix es la app de colectivos y transporte público de tu ciudad. Paradas cercanas, horarios y viajes de punta a punta con lo que cuestan, con el nombre de tu ciudad.",
-  "frase": "es la app de transporte de tu ciudad.",
-  "entrada": "Todas las líneas y todos los modos, con el nombre de tu ciudad. Mantenemos la red al día con vos.",
-  "otro": "La app de transporte de la ciudad, con todas sus líneas y sus modos.",
-  "reciben": [
-   [
-    "Colectivos que pasan cerca.",
-    "Apenas se abre, muestra las líneas que pasan cerca, hacia dónde van y en cuántos minutos sale la próxima. Cada línea muestra su horario del día, y las que usás quedan guardadas."
-   ],
-   [
-    "Viajes de punta a punta.",
-    "Cuánto se camina, qué línea tomar, dónde subir, dónde bajar y a qué hora se llega."
-   ],
-   [
-    "Todos los modos de la ciudad.",
-    "Colectivo, trolebús, tren, bicis públicas, taxi y remís, cada uno con lo que la ciudad tiene publicado."
-   ],
-   [
-    "Anda con poca señal.",
-    "Después de la primera visita, horarios, viajes y mapa siguen en el teléfono, también sin señal."
-   ],
-   [
-    "Cuánto sale el viaje.",
-    "Cada viaje te dice lo que cuesta con la tarjeta de tu ciudad y dónde cargarla."
-   ],
-   [
-    "La red, siempre al día.",
-    "Cargamos los datos de tu red, los validamos y guardamos cada versión. Te avisamos cuando conviene renovarlos. Los pasajeros te avisan si una parada está mal, y ves qué viajes busca la gente y dónde falta colectivo."
-   ]
-  ],
-  "sigue": [
-   "Arrancás con el colectivo y sumás cada modo que tenga la ciudad.",
-   "Cuando haya una fuente oficial, se suman las llegadas en vivo desde el GPS de la flota."
-  ],
-  "datos_extra": "La ubicación de cada pasajero queda en su teléfono."
- },
- "reclamapp": {
-  "titulo": "ReclamApp: reclamos municipales con seguimiento",
-  "descripcion": "ReclamApp lleva los reclamos municipales de tu ciudad hasta su respuesta. Cada reclamo con número, plazo y seguimiento, y tu equipo responde con tu marca.",
-  "frase": "lleva cada reclamo de tu ciudad hasta su respuesta.",
-  "entrada": "Los reclamos municipales, cada uno con su número, su plazo y la respuesta de tu equipo por escrito, con tu marca. El vecino lo sigue paso a paso desde el teléfono.",
-  "otro": "Los reclamos de la calle, atendidos por área y con plazo.",
-  "reciben": [
-   [
-    "Un aviso desde la calle.",
-    "Desde el navegador del teléfono, el vecino elige qué problema hay, marca el lugar en el mapa y suma hasta tres fotos. Con poca señal, el reclamo se guarda y se envía solo cuando vuelve la señal."
-   ],
-   [
-    "Un número y un plazo.",
-    "Al enviarlo, el vecino recibe el número del reclamo, el área que lo atiende y en cuántos días hábiles responde, junto con un enlace para seguirlo. Si alguien ya avisó lo mismo en ese lugar, se suma a ese reclamo en vez de repetirlo."
-   ],
-   [
-    "Cada paso, a la vista.",
-    "En su enlace, el vecino ve cada cambio con el texto de tu equipo y, en las categorías que la piden, la foto del arreglo. Si activa los avisos, cada cambio le llega al teléfono."
-   ],
-   [
-    "Cada área, con su bandeja.",
-    "Cada operador ve los reclamos de las áreas que le asignás, con los vencidos arriba y un aviso al teléfono antes de que venza el plazo. Responde con tus plantillas, deriva a otra área y cierra con foto. Vos ves todas las áreas juntas."
-   ],
-   [
-    "La última palabra, del vecino.",
-    "Cuando se cierra el reclamo, el vecino califica la respuesta con un toque. Dentro de los siete días lo puede reabrir, con una foto nueva si hace falta, y vuelve a la bandeja con plazo nuevo."
-   ],
-   [
-    "Tus categorías, tus plazos.",
-    "Categorías, preguntas, áreas, plazos en días hábiles y cuáles piden foto se cambian desde el panel y se aplican desde el próximo reclamo."
-   ]
-  ],
-  "sigue": [
-   "Arrancás con luz, baches y basura, y sumás cada categoría desde el panel.",
-   "Cuando lo necesites, se suman el seguimiento por email, la carga de reclamos en la mesa de atención, un tablero de respuesta por área y novedades por barrio."
-  ],
-  "datos_extra": "Reclamos, fotos y respuestas quedan en esa base, y cada vecino sigue el suyo con un enlace propio."
- },
- "vamo": {
-  "titulo": "Vamo: app de viajes en taxi, remís o moto para tu municipio",
-  "descripcion": "Vamo es la app de viajes de tu municipio, con tu marca. El pasajero pide desde el navegador y ve quién lo lleva y la tarifa que fijás para cada servicio.",
-  "frase": "es la app de viajes de tu municipio.",
-  "entrada": "Taxi, remís, moto o el servicio que definas: el pasajero pide desde un enlace, sin instalar nada, y antes de subir sabe quién lo lleva y cuánto le sale. Vos decidís quién maneja y cuánto cuesta cada viaje.",
-  "otro": "Taxis, remises, motos y los servicios que sumes, pedidos desde el teléfono.",
-  "reciben": [
-   [
-    "Pedir sin instalar nada.",
-    "Desde el navegador del teléfono, el pasajero marca dónde está y a dónde va, y ve la tarifa estimada de cada servicio antes de pedir."
-   ],
-   [
-    "Quién te lleva, antes de subir.",
-    "Cuando un chofer toma el pedido, el pasajero ve su nombre, el vehículo, la patente y la tarifa, y recién ahí confirma o cancela."
-   ],
-   [
-    "Un viaje para compartir.",
-    "Con el viaje confirmado, el pasajero le manda un enlace a quien quiera: muestra el chofer, la patente y por dónde va, y deja de mostrar todo cuando el viaje termina."
-   ],
-   [
-    "La app del chofer.",
-    "El chofer se pone en servicio y ve los pedidos que le tocan, con la dirección y la tarifa. Cada pedido queda con un solo chofer, aunque dos toquen Tomar a la vez."
-   ],
-   [
-    "Vos decidís quién maneja.",
-    "Das de alta a cada chofer con su vehículo, su patente y su servicio, y lo habilitás o lo inhabilitás desde el panel: el inhabilitado deja de recibir pedidos en el acto. Cualquiera verifica una patente desde la web."
-   ],
-   [
-    "Tus servicios, tus tarifas.",
-    "Sumás los servicios que ofrecés, como taxi, remís, moto, común o premium, cada uno con su tarifa, y elegís si los viajes van al chofer libre más cercano o por paradas y turnos. Sin precio dinámico y sin comisión para el chofer."
-   ]
-  ],
-  "sigue": [
-   "Arrancás con los choferes que ya tenés habilitados y sumás cada uno desde el panel.",
-   "Cuando lo necesites, se suman los avisos al chofer con el teléfono bloqueado, los viajes reservados y la calificación de cada viaje con ReclamApp."
-  ],
-  "datos_extra": "La ubicación del chofer se guarda solo mientras está en servicio, y el enlace compartido deja de mostrar el viaje cuando termina."
- }
+  "_comun": {
+    "incluido": [
+      [
+        "Nosotros lo hacemos andar.",
+        "Lo alojamos y lo monitoreamos."
+      ],
+      [
+        "Mejora continua.",
+        "Las pantallas se actualizan solas en cada teléfono y en cada computadora."
+      ],
+      [
+        "Un equipo del otro lado.",
+        "Las personas que construyen {nombre} son las que te atienden, por el canal que elijas."
+      ]
+    ],
+    "marcha": [
+      [
+        "Relevamos.",
+        "Conocemos tu operación y armamos con vos el alcance y la fecha de arranque."
+      ],
+      [
+        "Configuramos.",
+        "Cargamos tu marca, tu dominio y tus datos, y te lo mostramos funcionando."
+      ],
+      [
+        "Capacitamos.",
+        "Enseñamos a usarlo a cada persona de tu equipo."
+      ],
+      [
+        "Acompañamos.",
+        "Seguimos de cerca las primeras semanas y ajustamos con vos."
+      ]
+    ],
+    "marca": [
+      "Con tu marca, en tu dominio.",
+      "Tu nombre, tu logo y tus colores."
+    ],
+    "datos": "Tu información queda separada de la de los demás clientes."
+  },
+  "quadra": {
+    "titulo": "Quadra: estacionamiento medido para tu ciudad",
+    "descripcion": "Quadra es el estacionamiento medido de tu ciudad, con tu marca. Los conductores pagan desde el teléfono o con el QR del cartel.",
+    "frase": "cobra el estacionamiento de tu ciudad.",
+    "entrada": "El estacionamiento medido de tu ciudad en un solo sistema: cada cuadra, cada patente y cada pago, con tu marca.",
+    "otro": "El estacionamiento en la calle, cobrado y controlado desde el teléfono.",
+    "reciben": [
+      [
+        "Una app para conductores, con tu marca.",
+        "Ubica el auto en la cuadra, muestra la tarifa y el horario de ese lugar, cuenta el tiempo y avisa antes de que se termine, con un botón para sumar tiempo desde el mismo aviso. Quien está de paso paga escaneando el QR del cartel, desde el navegador."
+      ],
+      [
+        "Control en la calle.",
+        "Tus inspectores tipean la patente y saben al instante si pagó. Con poca señal, el control se guarda y se verifica cuando vuelve la señal."
+      ],
+      [
+        "Las reglas, en tus manos.",
+        "Zonas, tarifas, horarios y tolerancia se cambian desde el panel y se aplican desde el próximo estacionamiento."
+      ],
+      [
+        "El día, en números.",
+        "Al abrir el panel: autos estacionados ahora, lo recaudado, las cargas, los controles impagos, los autos por hora y las cuadras más usadas."
+      ],
+      [
+        "Tu ciudad, en el mapa.",
+        "Lo armamos con tus zonas y tus calles."
+      ]
+    ],
+    "sigue": [
+      "Arrancás con el centro y sumás barrios desde el panel."
+    ],
+    "datos_extra": "Patentes, ubicaciones y movimientos quedan en esa base, y cada conductor recupera su cuenta con su email."
+  },
+  "toka": {
+    "titulo": "Toka: turnero digital para tus sedes",
+    "descripcion": "Toka es el turnero digital de tus sedes, con tu marca. Turno con QR, llamado en la pantalla y en el teléfono, y cada atención medida en tu panel.",
+    "frase": "ordena la atención en cada una de tus sedes.",
+    "entrada": "Un turnero digital con tu marca: turno desde el QR, llamado en la pantalla y en el teléfono, y cada atención medida.",
+    "otro": "La atención al público, ordenada y medida, en cada sede.",
+    "reciben": [
+      [
+        "Turno con un QR.",
+        "Quien llega escanea el QR del local o toca la tablet de la entrada y tiene su número en segundos, con su lugar en la fila, la espera estimada y lo que tiene que traer. Los trámites con día y hora se reservan desde el teléfono."
+      ],
+      [
+        "El llamado, en la pantalla y en el teléfono.",
+        "Cualquier TV con navegador pasa a ser la pantalla del local, y el llamado aparece al instante y llega como aviso al teléfono de la persona."
+      ],
+      [
+        "El puesto de atención.",
+        "Cada puesto llama, rellama, deriva y cierra la atención con un toque. El historial del día queda en el puesto."
+      ],
+      [
+        "Tu atención, a tu medida.",
+        "Los tipos de atención y los puestos de cada sede se configuran desde el panel y se aplican al instante."
+      ],
+      [
+        "Cómo viene el día.",
+        "Espera promedio, espera según la hora, resultado de cada llamado y cómo califican la atención, por puesto."
+      ],
+      [
+        "Todas tus sedes, un solo panel.",
+        "Cada sede tiene su dirección, su fila y su configuración, y vos las ves todas juntas."
+      ]
+    ],
+    "sigue": [
+      "Arrancás con una sede y sumás las demás cuando quieras."
+    ],
+    "datos_extra": "Para sacar turno alcanza con un código: los datos de cada persona quedan con ella."
+  },
+  "bondix": {
+    "titulo": "Bondix: app de colectivos para tu ciudad",
+    "descripcion": "Bondix es la app de colectivos y transporte público de tu ciudad. Paradas cercanas, horarios y viajes de punta a punta con lo que cuestan, con el nombre de tu ciudad.",
+    "frase": "es la app de transporte de tu ciudad.",
+    "entrada": "Todas las líneas y todos los modos, con el nombre de tu ciudad. Mantenemos la red al día con vos.",
+    "otro": "La app de transporte de la ciudad, con todas sus líneas y sus modos.",
+    "reciben": [
+      [
+        "Colectivos que pasan cerca.",
+        "Apenas se abre, muestra las líneas que pasan cerca, hacia dónde van y en cuántos minutos sale la próxima. Cada línea muestra su horario del día, y las que usás quedan guardadas."
+      ],
+      [
+        "Viajes de punta a punta.",
+        "Cuánto se camina, qué línea tomar, dónde subir, dónde bajar y a qué hora se llega."
+      ],
+      [
+        "Todos los modos de la ciudad.",
+        "Colectivo, trolebús, tren, bicis públicas, taxi y remís, cada uno con lo que la ciudad tiene publicado."
+      ],
+      [
+        "Anda con poca señal.",
+        "Después de la primera visita, horarios, viajes y mapa siguen en el teléfono, también sin señal."
+      ],
+      [
+        "Cuánto sale el viaje.",
+        "Cada viaje te dice lo que cuesta con la tarjeta de tu ciudad y dónde cargarla."
+      ],
+      [
+        "La red, siempre al día.",
+        "Cargamos los datos de tu red, los validamos y guardamos cada versión. Te avisamos cuando conviene renovarlos. Los pasajeros te avisan si una parada está mal, y ves qué viajes busca la gente y dónde falta colectivo."
+      ]
+    ],
+    "sigue": [
+      "Arrancás con el colectivo y sumás cada modo que tenga la ciudad."
+    ],
+    "datos_extra": "La ubicación de cada pasajero queda en su teléfono."
+  },
+  "reclamapp": {
+    "titulo": "ReclamApp: reclamos municipales con seguimiento",
+    "descripcion": "ReclamApp lleva los reclamos municipales de tu ciudad hasta su respuesta. Cada reclamo con número, plazo y seguimiento, y tu equipo responde con tu marca.",
+    "frase": "lleva cada reclamo de tu ciudad hasta su respuesta.",
+    "entrada": "Los reclamos municipales, cada uno con su número, su plazo y la respuesta de tu equipo por escrito, con tu marca. El vecino lo sigue paso a paso desde el teléfono.",
+    "otro": "Los reclamos de la calle, atendidos por área y con plazo.",
+    "reciben": [
+      [
+        "Un aviso desde la calle.",
+        "Desde el navegador del teléfono, el vecino elige qué problema hay, marca el lugar en el mapa y suma hasta tres fotos. Con poca señal, el reclamo se guarda y se envía solo cuando vuelve la señal."
+      ],
+      [
+        "Un número y un plazo.",
+        "Al enviarlo, el vecino recibe el número del reclamo, el área que lo atiende y en cuántos días hábiles responde, junto con un enlace para seguirlo. Si alguien ya avisó lo mismo en ese lugar, se suma a ese reclamo en vez de repetirlo."
+      ],
+      [
+        "Cada paso, a la vista.",
+        "En su enlace, el vecino ve cada cambio con el texto de tu equipo y, en las categorías que la piden, la foto del arreglo. Si activa los avisos, cada cambio le llega al teléfono."
+      ],
+      [
+        "Cada área, con su bandeja.",
+        "Cada operador ve los reclamos de las áreas que le asignás, con los vencidos arriba y un aviso al teléfono antes de que venza el plazo. Responde con tus plantillas, deriva a otra área y cierra con foto. Vos ves todas las áreas juntas."
+      ],
+      [
+        "La última palabra, del vecino.",
+        "Cuando se cierra el reclamo, el vecino califica la respuesta con un toque. Dentro de los siete días lo puede reabrir, con una foto nueva si hace falta, y vuelve a la bandeja con plazo nuevo."
+      ],
+      [
+        "Tus categorías, tus plazos.",
+        "Categorías, preguntas, áreas, plazos en días hábiles y cuáles piden foto se cambian desde el panel y se aplican desde el próximo reclamo."
+      ]
+    ],
+    "sigue": [
+      "Arrancás con luz, baches y basura, y sumás cada categoría desde el panel."
+    ],
+    "datos_extra": "Reclamos, fotos y respuestas quedan en esa base, y cada vecino sigue el suyo con un enlace propio."
+  },
+  "vamo": {
+    "titulo": "Vamo: app de viajes en taxi, remís o moto para tu municipio",
+    "descripcion": "Vamo es la app de viajes de tu municipio, con tu marca. El pasajero pide desde el navegador y ve quién lo lleva y la tarifa que fijás para cada servicio.",
+    "frase": "es la app de viajes de tu municipio.",
+    "entrada": "Taxi, remís, moto o el servicio que definas: el pasajero pide desde un enlace, sin instalar nada, y antes de subir sabe quién lo lleva y cuánto le sale. Vos decidís quién maneja y cuánto cuesta cada viaje.",
+    "otro": "Taxis, remises, motos y los servicios que sumes, pedidos desde el teléfono.",
+    "reciben": [
+      [
+        "Pedir sin instalar nada.",
+        "Desde el navegador del teléfono, el pasajero marca dónde está y a dónde va, y ve la tarifa estimada de cada servicio antes de pedir."
+      ],
+      [
+        "Quién te lleva, antes de subir.",
+        "Cuando un chofer toma el pedido, el pasajero ve su nombre, el vehículo, la patente y la tarifa, y recién ahí confirma o cancela."
+      ],
+      [
+        "Un viaje para compartir.",
+        "Con el viaje confirmado, el pasajero le manda un enlace a quien quiera: muestra el chofer, la patente y por dónde va, y deja de mostrar todo cuando el viaje termina."
+      ],
+      [
+        "La app del chofer.",
+        "El chofer se pone en servicio y ve los pedidos que le tocan, con la dirección y la tarifa. Cada pedido queda con un solo chofer, aunque dos toquen Tomar a la vez."
+      ],
+      [
+        "Vos decidís quién maneja.",
+        "Das de alta a cada chofer con su vehículo, su patente y su servicio, y lo habilitás o lo inhabilitás desde el panel: el inhabilitado deja de recibir pedidos en el acto. Cualquiera verifica una patente desde la web."
+      ],
+      [
+        "Tus servicios, tus tarifas.",
+        "Sumás los servicios que ofrecés, como taxi, remís, moto, común o premium, cada uno con su tarifa, y elegís si los viajes van al chofer libre más cercano o por paradas y turnos. Sin precio dinámico y sin comisión para el chofer."
+      ]
+    ],
+    "sigue": [
+      "Arrancás con los choferes que ya tenés habilitados y sumás cada uno desde el panel."
+    ],
+    "datos_extra": "La ubicación del chofer se guarda solo mientras está en servicio, y el enlace compartido deja de mostrar el viaje cuando termina."
+  }
 }

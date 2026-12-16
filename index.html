@@ -72,6 +72,7 @@
     text-wrap: balance; overflow-wrap: anywhere;
   }
   .quien { text-decoration: underline; text-decoration-thickness: .07em; text-underline-offset: .12em; }
+  .promesa { max-width: 34ch; margin-top: .6em; }
   .somos { margin: clamp(1.5rem, 3vw, 2.5rem) 0 0; max-width: 24ch; font-size: clamp(1.5rem, 3.2vw, 2.5rem); line-height: 1.08; letter-spacing: -.03em; font-weight: 400; }
 
   /* ---------- Muestrario: fichas planas sobre negro ---------- */
@@ -133,7 +134,7 @@
   .piedra[aria-current="true"] .roca img { filter: none; }
   /* Movimiento reducido: quietas, en fila */
   .lecho.quieto { height: auto; display: flex; align-items: flex-end; gap: 1.25rem; padding-bottom: 8px; }
-  .lecho.quieto .piedra { position: relative; transform: none !important; }
+  .lecho.quieto .piedra { position: relative; transform: none !important; transition: margin-bottom .4s cubic-bezier(.3, .7, .3, 1); }
   .lecho.quieto .piedra .gira, .lecho.quieto .piedra .sombra { transform: none !important; }
   /* La cosa en lápiz de la elegida, encima del lecho; no se agarra */
   .lecho .cosa { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 3; }
@@ -162,8 +163,8 @@
 
   /* Servicios: el título en blanco y una grilla de color a sangre */
   /* Servicios: uno por renglón, grandes, sobre blanco */
-  .servicios { list-style: none; margin: 0; padding: 0; display: grid; column-gap: clamp(2rem, 5vw, 5rem); border-bottom: 2px solid var(--negro); }
-  .servicios li { border-top: 2px solid var(--negro); padding: clamp(1rem, 2vw, 1.6rem) 0 clamp(1.1rem, 2.2vw, 1.8rem); font-size: var(--e-titular); font-weight: var(--e-titular-peso); line-height: var(--e-titular-alto); letter-spacing: var(--e-titular-esp); }
+  .servicios { list-style: none; margin: 0; padding: 0; display: grid; column-gap: clamp(2rem, 5vw, 5rem); border-bottom: 2px solid currentColor; }
+  .servicios li { border-top: 2px solid currentColor; padding: clamp(1rem, 2vw, 1.6rem) 0 clamp(1.1rem, 2.2vw, 1.8rem); font-size: var(--e-titular); font-weight: var(--e-titular-peso); line-height: var(--e-titular-alto); letter-spacing: var(--e-titular-esp); }
   @media (min-width: 760px) { .servicios { grid-template-columns: 1fr 1fr; } }
 
   /* Quienes hacemos: los logos de donde trabajamos antes, en blanco */
@@ -173,6 +174,27 @@
   .antes .lavoz { height: clamp(32px, 4.8vw, 58px); }
 
   /* Cómo trabajamos: cuatro fases, una al lado de la otra; el color lo ponen las piedras */
+  /* Qué resolvemos y Para quién: el problema y la respuesta, a la misma altura */
+  .s-negro { background: var(--negro); color: var(--blanco); }
+  /* Qué resolvemos: se elige un tema y la escena muestra su problema y su respuesta */
+  .temas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: clamp(2.5rem, 6vw, 5rem); }
+  .temas button { font: inherit; font-size: var(--e-entrada); font-weight: 600; line-height: 1; letter-spacing: var(--e-entrada-esp); padding: .55em .9em; border: 2px solid var(--blanco); border-radius: 999px; background: none; color: var(--blanco); cursor: pointer; }
+  .temas button[aria-selected="true"] { background: var(--blanco); color: var(--verde); }
+  .temas button:focus-visible { outline: 3px solid var(--blanco); outline-offset: 3px; }
+  .respuesta { display: grid; gap: clamp(1.5rem, 4vw, 4rem); align-items: end; font-size: var(--e-portada); }
+  .respuesta + .respuesta { margin-top: clamp(3rem, 6vw, 5rem); }
+  .js .respuesta + .respuesta { margin-top: 0; }
+  .respuesta[hidden] { display: none; }
+  .respuesta strong { font-weight: var(--e-portada-peso); line-height: var(--e-portada-alto); letter-spacing: var(--e-portada-esp); color: #8fb3a5; }
+  .respuesta p { margin: 0; font-size: var(--e-titular); font-weight: var(--e-titular-peso); line-height: 1.04; letter-spacing: var(--e-titular-esp); }
+  .respuesta a { display: block; width: fit-content; margin-top: .6em; font-size: var(--e-entrada); color: inherit; text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .18em; }
+  @media (min-width: 900px) { .respuesta { grid-template-columns: 1fr 1fr; } }
+  /* Para quién: tres paneles separados por líneas */
+  .paneles { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; background: currentColor; border: 2px solid currentColor; }
+  .paneles li { display: flex; flex-direction: column; gap: 2rem; background: var(--negro); padding: clamp(1.5rem, 3vw, 2.5rem); min-height: clamp(14rem, 26vw, 22rem); }
+  .paneles strong { font-size: var(--e-titular); font-weight: var(--e-titular-peso); line-height: var(--e-titular-alto); letter-spacing: var(--e-titular-esp); }
+  .paneles span { margin-top: auto; font-size: var(--e-entrada); line-height: var(--e-entrada-alto); letter-spacing: var(--e-entrada-esp); }
+  @media (min-width: 800px) { .paneles { grid-template-columns: repeat(3, 1fr); } }
   .fases { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(2rem, 4vw, 3rem) clamp(1rem, 3vw, 2.5rem); }
   .fases li { display: grid; align-content: start; }
   /* Cada piedra es parte de una cosa dibujada en lápiz: lupa, pedestal, paquete, apacheta */
@@ -304,16 +326,17 @@
   <section class="hero" aria-labelledby="frase">
     <h1 class="frase" id="frase">Pensamos, diseñamos y construimos tu producto digital.</h1>
     <p class="somos">Achalapp, laboratorio de servicios digitales.</p>
+    <p class="somos promesa">Apps con la marca de tu municipio o tu empresa: turnos, reclamos, estacionamiento, colectivos y taxis.</p>
   </section>
 
   <section class="muestrario" id="muestrario" aria-roledescription="carrusel" aria-labelledby="muestrario-t">
     <div class="muestrario-cab">
-      <h2 id="muestrario-t">Trabajos</h2>
+      <h2 id="muestrario-t">Qué ofrecemos</h2>
     </div>
 
     <p id="muestrario-ayuda" class="sr">Se pasa de trabajo arrastrando, con las flechas o eligiendo una piedra. Enter abre el trabajo elegido.</p>
     <!-- Los enlaces de las fichas van escritos acá (para quien lee el HTML sin script); el script los pone en cada ficha -->
-    <div class="mesa" id="mesa" tabindex="0" role="group" aria-label="Trabajos" aria-describedby="muestrario-ayuda">
+    <div class="mesa" id="mesa" tabindex="0" role="group" aria-label="Qué ofrecemos" aria-describedby="muestrario-ayuda">
       <a class="ficha-enlace" href="productos/quadra.html">Quadra</a>
       <a class="ficha-enlace" href="productos/toka.html">Toka</a>
       <a class="ficha-enlace" href="productos/bondix.html">Bondix</a>
@@ -326,6 +349,49 @@
     <p class="sr" id="leyenda" aria-live="polite" aria-atomic="true"></p>
   </section>
 
+  <section class="seccion s-verde" id="resolvemos" aria-labelledby="resolvemos-t">
+    <h2 id="resolvemos-t">Qué resolvemos</h2>
+    <div class="temas" role="tablist" aria-label="Temas">
+      <button type="button" role="tab" id="tema-reclamos" aria-controls="escena-reclamos">Reclamos</button>
+      <button type="button" role="tab" id="tema-tramites" aria-controls="escena-tramites">Trámites</button>
+      <button type="button" role="tab" id="tema-estacionamiento" aria-controls="escena-estacionamiento">Estacionamiento</button>
+      <button type="button" role="tab" id="tema-colectivos" aria-controls="escena-colectivos">Colectivos</button>
+      <button type="button" role="tab" id="tema-taxis" aria-controls="escena-taxis">Taxis</button>
+      <button type="button" role="tab" id="tema-otra" aria-controls="escena-otra">Otra idea</button>
+    </div>
+    <div class="respuesta" role="tabpanel" id="escena-reclamos" aria-labelledby="tema-reclamos">
+      <strong>El vecino no sabe qué pasó con su reclamo.</strong>
+      <p>Cada reclamo tiene número y plazo, y el vecino lo sigue paso a paso. <a href="productos/reclamapp.html">ReclamApp</a></p>
+    </div>
+    <div class="respuesta" role="tabpanel" id="escena-tramites" aria-labelledby="tema-tramites">
+      <strong>Filas para hacer un trámite.</strong>
+      <p>Turno con un QR, y el llamado aparece en la pantalla y en el teléfono. <a href="productos/toka.html">Toka</a></p>
+    </div>
+    <div class="respuesta" role="tabpanel" id="escena-estacionamiento" aria-labelledby="tema-estacionamiento">
+      <strong>Estacionamiento con monedas, tickets y parquímetros.</strong>
+      <p>Se paga escaneando el cartel, sin instalar nada, y el inspector controla la patente desde el teléfono. <a href="productos/quadra.html">Quadra</a></p>
+    </div>
+    <div class="respuesta" role="tabpanel" id="escena-colectivos" aria-labelledby="tema-colectivos">
+      <strong>No se sabe cuándo pasa el colectivo.</strong>
+      <p>Las líneas que pasan cerca, cuándo sale la próxima y cómo llegar. <a href="productos/bondix.html">Bondix</a></p>
+    </div>
+    <div class="respuesta" role="tabpanel" id="escena-taxis" aria-labelledby="tema-taxis">
+      <strong>Subir a un taxi sin saber quién maneja ni cuánto sale.</strong>
+      <p>Antes de subir, el vecino ve el chofer habilitado, la patente y cuánto va a pagar. <a href="productos/vamo.html">Vamo</a></p>
+    </div>
+    <div class="respuesta" role="tabpanel" id="escena-otra" aria-labelledby="tema-otra">
+      <strong>Una idea que no entra en ningún producto.</strong>
+      <p>La diseñamos y la construimos a medida. <a href="#contacto">Contanos</a></p>
+    </div>
+  </section>
+  <section class="seccion s-negro" id="para-quien" aria-labelledby="para-quien-t">
+    <h2 id="para-quien-t">Para quién</h2>
+    <ul class="paneles">
+      <li><strong>Municipios</strong> <span>Reclamos, estacionamiento, colectivos y taxis.</span></li>
+      <li><strong>Atención al público</strong> <span>Turnos en cada sede.</span></li>
+      <li><strong>Cualquier organización</strong> <span>Un producto a medida.</span></li>
+    </ul>
+  </section>
   <section class="seccion s-blanco servicios-s" aria-labelledby="servicios-t">
     <h2 id="servicios-t">Productos digitales, de la idea al lanzamiento.</h2>
     <ul class="servicios">
@@ -1156,7 +1222,19 @@
       // En la fila quieta la piedra va centrada en su caja: lo que sobra abajo de la caja ya la alza.
       p.alza = a; p.el.style.marginBottom = muestrario && a ? (a - (p.caja / 2 - p.roca.ay * p.R)).toFixed(1) + 'px' : '';
     }
-    if (!muestrario) ubicar();
+    if (!muestrario) despertar();
+  }
+  // La piedra sube a sus ruedas, y baja, sin saltar.
+  function subir(dt) {
+    let vivo = false;
+    for (const p of rocas) {
+      const meta = p.alza || 0, va = p.alzaVista || 0;
+      if (va === meta) continue;
+      const nv = va + (meta - va) * Math.min(1, dt * 9);
+      p.alzaVista = Math.abs(meta - nv) < .2 ? meta : nv;
+      vivo = true;
+    }
+    return vivo;
   }
   // Lo que define dónde va la cosa: si cambia con la elegida quieta, se rehace.
   const firmaElegida = () => { const p = rocas[elegida]; return [elegida, p.x.toFixed(1), p.y.toFixed(1), p.th.toFixed(3), p.R.toFixed(2), ajuste.toFixed(3), cabe, W].join(); };
@@ -1181,7 +1259,7 @@
     if (muestrario) {
       const cx = p.el.offsetLeft + p.caja / 2, cy = p.el.offsetTop + p.caja / 2;
       izq = cx - p.roca.ax * p.R; der = cx + p.roca.ax * p.R; arriba = cy - p.roca.ay * p.R; abajo = cy + p.roca.ay * p.R;
-    } else { izq = p.x - p.izq; der = p.x + p.der; abajo = pisoY - p.y - p.alza; arriba = abajo - p.abajo - p.arriba; }
+    } else { izq = p.x - p.izq; der = p.x + p.der; abajo = pisoY - p.y - (p.alza || 0); arriba = abajo - p.abajo - p.arriba; }
     // Lo que cae sobre la foto se estira a la piedra; lo de afuera sigue a escala desde su borde.
     const X = x => x < fx ? izq - (fx - x) * s : x > fd ? der + (x - fd) * s : izq + (x - fx) / fw * (der - izq);
     const Y = y => y < fy ? arriba - (fy - y) * s : y > fb ? abajo + (y - fb) * s : arriba + (y - fy) / fh * (abajo - arriba);
@@ -1358,11 +1436,11 @@
   }
   function ubicar() {
     for (const p of rocas) {
-      const cy = pisoY - p.abajo - p.y - (p.alza || 0);
+      const cy = pisoY - p.abajo - p.y - (p.alzaVista || 0);
       p.el.style.transform = `translate3d(${(p.x - p.caja / 2).toFixed(1)}px,${(cy - p.caja / 2).toFixed(1)}px,0)`;
       p.gira.style.transform = `rotate(${p.th.toFixed(3)}rad)`;
       const k = 1 / (1 + p.y / 70);
-      p.sombra.style.transform = `translate3d(0,${(p.abajo + p.y + (p.alza || 0) - 6).toFixed(1)}px,0) scale(${k.toFixed(2)})`;
+      p.sombra.style.transform = `translate3d(0,${(p.abajo + p.y + (p.alzaVista || 0) - 6).toFixed(1)}px,0) scale(${k.toFixed(2)})`;
       p.sombra.style.opacity = (.35 + .65 * k).toFixed(2);
     }
   }
@@ -1375,6 +1453,7 @@
     vivas = pasoLecho(dt / 2) || vivas;
     vivas = crecer(dt) || vivas;
     vivas = acomodarse(dt) || vivas;
+    vivas = subir(dt) || vivas;
     ubicar();
     verCosa();
     if (vivas || agarre) requestAnimationFrame(cuadroLecho); else andando = false;
@@ -1857,6 +1936,28 @@
   PIEZAS.forEach((p, i) => montar(i));
   medir();
 })();
+</script>
+<script>
+  // Qué resolvemos: un tema a la vez; sin JS se ven todos, uno debajo del otro.
+  (function () {
+    const lista = document.querySelector('#resolvemos .temas'), botones = [...lista.querySelectorAll('button')];
+    document.documentElement.classList.add('js');
+    function elegir(b, foco) {
+      for (const o of botones) {
+        const si = o === b;
+        o.setAttribute('aria-selected', si); o.tabIndex = si ? 0 : -1;
+        document.getElementById(o.getAttribute('aria-controls')).hidden = !si;
+      }
+      if (foco) b.focus();
+    }
+    lista.addEventListener('click', e => { const b = e.target.closest('button'); if (b) elegir(b); });
+    lista.addEventListener('keydown', e => {
+      const i = botones.indexOf(document.activeElement), d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (i < 0 || !d) return;
+      e.preventDefault(); elegir(botones[(i + d + botones.length) % botones.length], true);
+    });
+    elegir(botones[0]);
+  })();
 </script>
 </body>
 </html>

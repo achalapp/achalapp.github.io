@@ -81,7 +81,7 @@ def pantallas(slug):
     grandes = '\n'.join(figura(c).replace('<figure class="pantalla-escritorio">', '<figure class="pantalla-escritorio ancha">') if (len(sueltas) % 2 and c is sueltas[-1]) else figura(c) for c in otras)
     return f'''  <section class="banda versiones" aria-labelledby="t-pantallas">
     <div class="versiones-cab">
-      <h2 id="t-pantallas">Cada versión</h2>
+      <h2 id="t-pantallas">Pantallas</h2>
     </div>
     <div class="telefonos">
 {telefonos}

@@ -73,7 +73,7 @@ class Sitio(unittest.TestCase):
     def test_67_bondix_con_seis_tarjetas_como_los_demas(self):
         for slug in ('quadra', 'toka', 'bondix', 'reclamapp', 'vamo'):
             seccion = leer(f'productos/{slug}.html').split('id="t-reciben"')[1].split('</ul>')[0]
-            self.assertEqual(seccion.count('<li>'), 6, slug)
+            self.assertEqual(seccion.count('<li>'), 5 if slug == 'quadra' else 6, slug)
 
     def test_68_marcha_termina_en_acompanamos_y_el_resumen_va_al_servicio(self):
         for slug in ('quadra', 'toka', 'bondix', 'reclamapp', 'vamo'):
@@ -82,14 +82,15 @@ class Sitio(unittest.TestCase):
             self.assertEqual(marcha.count('<li>'), 4, slug)
             self.assertIn('<h3>Acompañamos.</h3>', marcha.split('<li>')[-1])
             incluido = pagina.split('id="t-incluido"')[1].split('</ul>')[0]
-            self.assertIn('un resumen de uso cada mes', incluido)
+            self.assertNotIn('resumen de uso', incluido)
 
     def test_69_incluido_sin_repetir_las_copias_ni_la_informacion(self):
         for slug in ('quadra', 'toka', 'bondix', 'reclamapp', 'vamo'):
             incluido = leer(f'productos/{slug}.html').split('id="t-incluido"')[1].split('</ul>')[0]
-            self.assertEqual(incluido.lower().count('copia'), 2, slug)
+            for fuera in ('copia', 'abono', 'reunión', 'al instante', 'descargás', 'recaudado'):
+                self.assertNotIn(fuera, incluido.lower(), slug)
             self.assertEqual(incluido.count('La información'), 0, slug)
-            self.assertIn('Es tuya: la descargás completa cuando quieras', incluido)
+            self.assertIn('Tu información queda separada de la de los demás clientes.', incluido)
 
     def test_70_bondix_no_repite_la_pantalla_de_arriba(self):
         pagina = leer('productos/bondix.html')
@@ -102,6 +103,22 @@ class Sitio(unittest.TestCase):
         for slug in ('quadra', 'toka', 'bondix', 'reclamapp', 'vamo'):
             marcha = leer(f'productos/{slug}.html').split('id="t-marcha"')[1].split('</ol>')[0]
             self.assertIn('<h3>Capacitamos.</h3><p>Enseñamos a usarlo a cada persona de tu equipo.</p>', marcha, slug)
+
+    def test_75_que_ofrecemos_es_el_carrusel_y_servicios_sin_bajada(self):
+        portada = leer('index.html')
+        self.assertIn('<h2 id="muestrario-t">Qué ofrecemos</h2>', portada)
+        self.assertNotIn('id="ofrecemos"', portada)
+        resolvemos = portada.split('id="resolvemos"')[1].split('</section>')[0]
+        self.assertEqual(resolvemos.count('role="tabpanel"'), 6)
+        self.assertIn('parquímetros', resolvemos)
+        para = portada.split('id="para-quien"')[1].split('</section>')[0]
+        self.assertEqual(para.count('<li><strong>'), 3)
+        self.assertNotIn('class="mas"', portada)
+        self.assertNotIn('tarjetero', portada)
+        servicios = portada.split('<section class="seccion s-blanco servicios-s"')[1].split('</section>')[0]
+        self.assertEqual(len(re.findall(r'<li>[^<]+</li>', servicios)), 8)
+        for fuera in ('antes de dibujar', 'copia completa', 'incluidas en el abono', 'directo a tu cuenta', 'tótem', 'CiDi'):
+            self.assertNotIn(fuera, portada)
 
     def test_74_quienes_hacemos_fuera_de_trabajos(self):
         portada = leer('index.html')
