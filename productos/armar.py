@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Arma las páginas de producto del sitio (quadra, toka, bondix, reclamapp, vamo, veci, yacta) y el 404 con textos.json. Uso: python3 armar.py"""
+"""Arma las páginas de producto del sitio (quadra, toka, bondix, reclamapp, vamo) y el 404 con textos.json. Uso: python3 armar.py"""
 import html, json, os, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
 import seo
@@ -16,8 +16,6 @@ PRODUCTOS = {
     'bondix': {'acento': '#2d5d81', 'portada': 'capturas/bondix/inicio-claro.webp'},
     'reclamapp': {'acento': '#74530c', 'portada': 'capturas/reclamapp/donde-claro.webp'},
     'vamo':   {'acento': '#1f5c99', 'portada': 'capturas/vamo/pedir-claro.webp'},
-    'veci':   {'acento': '#6a3d6e', 'portada': 'capturas/veci/ficha-claro.webp'},
-    'yacta':  {'acento': '#2f6648', 'portada': 'capturas/yacta/credencial-claro.webp'},
 }
 # La piedra de cada producto es la de su ficha en el carrusel de la portada (PIEZAS y FOTOS en index.fuente.html).
 _portada = (aqui.parent / 'index.fuente.html').read_text(encoding='utf-8')
@@ -57,9 +55,9 @@ def dibujo(slug, clase='cosa'):
 # El texto vive en textos.json, de vos (Argentina): se tomó de las páginas de D y se pasó del usted al vos.
 CAPTURAS = json.loads((aqui / 'capturas/indice.json').read_text(encoding='utf-8'))
 TEXTOS = json.loads((aqui / 'textos.json').read_text(encoding='utf-8'))
-NOMBRES = {'quadra': 'Quadra', 'toka': 'Toka', 'bondix': 'Bondix', 'reclamapp': 'ReclamApp', 'vamo': 'Vamo', 'veci': 'Veci', 'yacta': 'Yacta'}
+NOMBRES = {'quadra': 'Quadra', 'toka': 'Toka', 'bondix': 'Bondix', 'reclamapp': 'ReclamApp', 'vamo': 'Vamo'}
 # Qué es cada producto, para los datos estructurados (no se ve en la página).
-SERVICIO = {'quadra': 'Estacionamiento medido', 'toka': 'Turnero digital', 'bondix': 'App de transporte público', 'reclamapp': 'Reclamos municipales', 'vamo': 'Viajes en taxi, remís y moto', 'veci': 'Guía de trámites municipales', 'yacta': 'Registros municipales con credencial'}
+SERVICIO = {'quadra': 'Estacionamiento medido', 'toka': 'Turnero digital', 'bondix': 'App de transporte público', 'reclamapp': 'Reclamos municipales', 'vamo': 'Viajes en taxi, remís y moto'}
 
 def leer(slug):
     t, c, n = TEXTOS[slug], TEXTOS['_comun'], NOMBRES[slug]
@@ -245,7 +243,7 @@ def no_existe():
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/productos/productos.css">
-<style>@media (min-width: 1000px) {{ .otros {{ grid-template-columns: repeat({(len(PRODUCTOS) + 1) // 2}, 1fr); }} }}</style>
+<style>@media (min-width: 1000px) {{ .otros {{ grid-template-columns: repeat({len(PRODUCTOS)}, 1fr); }} }}</style>
 </head>
 <body>
 <header class="cabecera"><a class="marca" href="/" data-interno>{ESTUDIO}</a></header>
