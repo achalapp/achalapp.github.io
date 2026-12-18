@@ -111,9 +111,9 @@ class Sitio(unittest.TestCase):
         self.assertNotIn('id="ofrecemos"', portada)
         resolvemos = portada.split('id="resolvemos"')[1].split('</section>')[0]
         self.assertEqual(resolvemos.count('role="tabpanel"'), 6)
-        # Cada problema es del municipio y entra en un renglón corto.
+        # Cada tema es un beneficio para el municipio con un título corto, como la página de CENIT.
         for problema in re.findall(r'<strong>(.*?)</strong>', resolvemos):
-            self.assertLessEqual(len(problema), 60, problema)
+            self.assertLessEqual(len(problema.split()), 5, problema)
         self.assertNotIn('parquímetros', resolvemos)
         para = portada.split('id="para-quien"')[1].split('</section>')[0]
         self.assertEqual(para.count('<li><strong>'), 3)
