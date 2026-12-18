@@ -1,3 +1,4 @@
+import re
 #!/usr/bin/env python3
 """Pruebas del sitio: arma la portada y las páginas de producto y mira lo que queda publicado.
 Las que corren el script de la portada usan Chrome sin ventana. Uso: python3 test.py"""
@@ -110,9 +111,9 @@ class Sitio(unittest.TestCase):
         self.assertNotIn('id="ofrecemos"', portada)
         resolvemos = portada.split('id="resolvemos"')[1].split('</section>')[0]
         self.assertEqual(resolvemos.count('role="tabpanel"'), 6)
-        # Cada problema es un caso real de una ciudad argentina, no una situación genérica.
-        for ciudad in ('Rosario', 'Concordia', 'Mendoza', 'Santa Fe'):
-            self.assertIn(ciudad, resolvemos)
+        # Cada problema es del municipio y entra en un renglón corto.
+        for problema in re.findall(r'<strong>(.*?)</strong>', resolvemos):
+            self.assertLessEqual(len(problema), 60, problema)
         self.assertNotIn('parquímetros', resolvemos)
         para = portada.split('id="para-quien"')[1].split('</section>')[0]
         self.assertEqual(para.count('<li><strong>'), 3)
