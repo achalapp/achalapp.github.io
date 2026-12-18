@@ -195,6 +195,8 @@
   .paneles strong { font-size: var(--e-titular); font-weight: var(--e-titular-peso); line-height: var(--e-titular-alto); letter-spacing: var(--e-titular-esp); }
   .paneles span { margin-top: auto; font-size: var(--e-entrada); line-height: var(--e-entrada-alto); letter-spacing: var(--e-entrada-esp); }
   @media (min-width: 800px) { .paneles { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 800px) { .paneles.cuatro { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1280px) { .paneles.cuatro { grid-template-columns: repeat(4, 1fr); } }
   .fases { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(2rem, 4vw, 3rem) clamp(1rem, 3vw, 2.5rem); }
   .fases li { display: grid; align-content: start; }
   /* Cada piedra es parte de una cosa dibujada en lápiz: lupa, pedestal, paquete, apacheta */
@@ -502,7 +504,8 @@
 
   <section class="seccion s-negro" id="del-municipio" aria-labelledby="del-municipio-t">
     <h2 id="del-municipio-t">Hecho para el municipio.</h2>
-    <ul class="paneles">
+    <ul class="paneles cuatro">
+      <li><strong>Sin inversión inicial</strong> <span>Los productos ya están hechos y andando: el municipio no paga por desarrollarlos.</span></li>
       <li><strong>Con tu marca</strong> <span>Nombre, logo y colores del municipio en cada pantalla, sin la nuestra.</span></li>
       <li><strong>Dentro de tu sitio</strong> <span>Cada producto se pone en la web del municipio, sin otra dirección para el vecino.</span></li>
       <li><strong>Sin programador</strong> <span>Cada área cambia categorías, sedes, horarios y textos desde su panel, y vale al instante.</span></li>
