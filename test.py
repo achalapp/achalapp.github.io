@@ -110,7 +110,10 @@ class Sitio(unittest.TestCase):
         self.assertNotIn('id="ofrecemos"', portada)
         resolvemos = portada.split('id="resolvemos"')[1].split('</section>')[0]
         self.assertEqual(resolvemos.count('role="tabpanel"'), 6)
-        self.assertIn('parquímetros', resolvemos)
+        # Cada problema es un caso real de una ciudad argentina, no una situación genérica.
+        for ciudad in ('Rosario', 'Concordia', 'Mendoza', 'Santa Fe'):
+            self.assertIn(ciudad, resolvemos)
+        self.assertNotIn('parquímetros', resolvemos)
         para = portada.split('id="para-quien"')[1].split('</section>')[0]
         self.assertEqual(para.count('<li><strong>'), 3)
         self.assertNotIn('class="mas"', portada)
