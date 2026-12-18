@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Achalapp — laboratorio de servicios digitales, Córdoba</title>
-<meta name="description" content="Achalapp, laboratorio de servicios digitales en Córdoba, Argentina: estrategia, diseño, desarrollo web y móvil e IA. Hacemos Quadra, Toka, Bondix, ReclamApp y Vamo.">
+<meta name="description" content="Achalapp, laboratorio de servicios digitales en Córdoba, Argentina: estrategia, diseño, desarrollo web y móvil e IA. Hacemos Quadra, Toka, Bondix, ReclamApp, Vamo y Veci.">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -274,7 +274,7 @@
 <meta property="og:site_name" content="Achalapp">
 <meta property="og:url" content="https://achalapp.github.io/">
 <meta property="og:title" content="Achalapp — laboratorio de servicios digitales, Córdoba">
-<meta property="og:description" content="Achalapp, laboratorio de servicios digitales en Córdoba, Argentina: estrategia, diseño, desarrollo web y móvil e IA. Hacemos Quadra, Toka, Bondix, ReclamApp y Vamo.">
+<meta property="og:description" content="Achalapp, laboratorio de servicios digitales en Córdoba, Argentina: estrategia, diseño, desarrollo web y móvil e IA. Hacemos Quadra, Toka, Bondix, ReclamApp, Vamo y Veci.">
 <meta property="og:image" content="https://achalapp.github.io/og/inicio.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -295,7 +295,7 @@
     "width": 180,
     "height": 180
    },
-   "description": "Achalapp, laboratorio de servicios digitales en Córdoba, Argentina: estrategia, diseño, desarrollo web y móvil e IA. Hacemos Quadra, Toka, Bondix, ReclamApp y Vamo.",
+   "description": "Achalapp, laboratorio de servicios digitales en Córdoba, Argentina: estrategia, diseño, desarrollo web y móvil e IA. Hacemos Quadra, Toka, Bondix, ReclamApp, Vamo y Veci.",
    "address": {
     "@type": "PostalAddress",
     "addressLocality": "Córdoba",
@@ -344,6 +344,7 @@
       <a class="ficha-enlace" href="productos/bondix.html">Bondix</a>
       <a class="ficha-enlace" href="productos/reclamapp.html">ReclamApp</a>
       <a class="ficha-enlace" href="productos/vamo.html">Vamo</a>
+      <a class="ficha-enlace" href="productos/veci.html">Veci</a>
       <a class="ficha-enlace" href="#contacto">A medida</a>
     </div>
 
@@ -659,6 +660,7 @@
     { piedra: 'p23', trabajo: 'Bondix', captura: 'productos/capturas/bondix/viaje-claro.webp', hasta: .64, pagina: 'bondix', cosa: 'colectivo' },
     { piedra: 'p19', trabajo: 'ReclamApp', captura: 'productos/capturas/reclamapp/reclamar-claro.webp', hasta: .82, pagina: 'reclamapp', cosa: 'farol' },
     { piedra: 'p10', trabajo: 'Vamo', captura: 'productos/capturas/vamo/pedir-claro.webp', pagina: 'vamo', cosa: 'taxi' },
+    { piedra: 'p05', trabajo: 'Veci', captura: 'productos/capturas/veci/ficha-claro.webp', hasta: .7, pagina: 'veci', cosa: 'cartel' },
     // Lo que cada organización necesita: lleva al cierre.
     { piedra: 'p17', trabajo: 'A medida', propia: true, ancla: 'contacto', cosa: 'cinta' },
   ];
@@ -742,6 +744,18 @@
       ['trazo fino', 'M200.5 141 C197.5 135 194.5 132 194.5 128 C194.5 124.5 197.5 122.5 200 122.5 C203 122.3 205.5 124.5 205.5 128 C205.5 132 203 135 200.5 141 Z', 1.05, 'rotate(-8 200 132)'],
       ['trazo fino', 'M178 128 C174 132 174 138 178 142', 1.25],
       ['trazo fino', 'M171 123 C164 130 164 140 171 147', 1.35]
+    ] },
+    // Al lado de un cartel indicador: una flecha para cada trámite
+    cartel: { foto: [52, 98, 89, 106], piso: 204, trazos: [
+      ['trazo', 'M182 204 C184 198.5 196 198.5 198 204', .1],
+      ['trazo', 'M190 200 L190.6 92', .2],
+      ['trazo', 'M187 92 C187 87 194 87 194 92 Z', .3],
+      ['tapa', 'M166 100 L204 98 L214 107 L204 116 L166 117 Z', .5, 'rotate(-3 190 108)'],
+      ['trazo', 'M166 100 L204 98 L214 107 L204 116 L166 117 Z', .5, 'rotate(-3 190 108)'],
+      ['trazo fino', 'M172 106 L199 105 M172 110.5 L192 110', .7, 'rotate(-3 190 108)'],
+      ['tapa', 'M214 126 L176 126 L166 135 L176 144 L214 145 Z', .85, 'rotate(4 190 135)'],
+      ['trazo', 'M214 126 L176 126 L166 135 L176 144 L214 145 Z', .85, 'rotate(4 190 135)'],
+      ['trazo fino', 'M181 133 L208 133 M181 138 L201 138', 1.05, 'rotate(4 190 135)']
     ] },
     // Medida con una cinta de costura, la punta colgando hasta el piso
     cinta: { foto: [51, 88, 109, 116], piso: 204, trazos: [

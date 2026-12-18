@@ -103,5 +103,52 @@
       "superficie": "Panel",
       "formato": "telefono"
     }
+  ],
+  "veci": [
+    {
+      "archivo": "veci/buscar-claro.webp",
+      "superficie": "Buscar",
+      "formato": "telefono"
+    },
+    {
+      "archivo": "veci/ficha-claro.webp",
+      "superficie": "Ficha del trámite",
+      "formato": "telefono"
+    },
+    {
+      "archivo": "veci/recoleccion-claro.webp",
+      "superficie": "Recolección",
+      "formato": "telefono"
+    },
+    {
+      "archivo": "veci/obras-claro.webp",
+      "superficie": "Obras",
+      "formato": "telefono"
+    },
+    {
+      "archivo": "veci/registros-claro.webp",
+      "superficie": "Registros",
+      "formato": "telefono"
+    },
+    {
+      "archivo": "veci/participa-claro.webp",
+      "superficie": "Participá",
+      "formato": "telefono"
+    },
+    {
+      "archivo": "veci/vacunatorio-claro.webp",
+      "superficie": "Vacunatorio",
+      "formato": "telefono"
+    },
+    {
+      "archivo": "veci/sitio-claro.webp",
+      "superficie": "En el sitio del municipio",
+      "formato": "escritorio"
+    },
+    {
+      "archivo": "veci/panel-claro.webp",
+      "superficie": "Panel",
+      "formato": "escritorio"
+    }
   ]
 }

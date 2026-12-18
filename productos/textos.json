@@ -218,5 +218,42 @@
       "Arrancás con los choferes que ya tenés habilitados y sumás cada uno desde el panel."
     ],
     "datos_extra": "La ubicación del chofer se guarda solo mientras está en servicio, y el enlace compartido deja de mostrar el viaje cuando termina."
+  },
+  "veci": {
+    "titulo": "Veci: el municipio en el teléfono del vecino",
+    "descripcion": "Veci es la app de tu municipio, con tu marca. El vecino paga sus impuestos, busca trámites, sigue sus reclamos y turnos y recibe las alertas, todo en un mismo lugar.",
+    "frase": "pone el municipio entero en el teléfono del vecino.",
+    "entrada": "Una sola app con tu marca para todo lo que el vecino hace con el municipio: impuestos, trámites, reclamos, turnos y alertas. Cada servicio es un módulo, y prendés los que usás.",
+    "otro": "El municipio en el teléfono del vecino, con cada servicio como un trámite.",
+    "reciben": [
+      [
+        "Impuestos al día.",
+        "El vecino ve lo que debe, paga, arma un plan de pago con tus reglas y baja su recibo o su libre deuda con un QR que cualquiera verifica."
+      ],
+      [
+        "Una guía de trámites que entiende.",
+        "El vecino escribe \"carnet\" o \"poda\", con errores o sin tildes, encuentra la ficha y desde ahí saca el turno, hace el reclamo o el trámite online."
+      ],
+      [
+        "Lo suyo y lo de los suyos.",
+        "Sigue sus reclamos, turnos y credenciales, ve su parcela, y gestiona lo de quien lo autorizó: un hijo por su madre, un contador por sus clientes."
+      ],
+      [
+        "Alertas que llegan.",
+        "Avisos por tema, barrio y gravedad, con los del Servicio Meteorológico, en el teléfono."
+      ],
+      [
+        "Módulos que prendés.",
+        "Registros con credencial QR, presupuesto participativo, obras a la vista, recolección, talleres, vacunatorio, comedores, cuadrillas y estado de los sistemas."
+      ],
+      [
+        "Lo que buscan tus vecinos.",
+        "Cada mes, lo más buscado, lo que buscan y no encuentran, y lo que encuentran pero no abren."
+      ]
+    ],
+    "sigue": [
+      "Arrancás con tu guía actual: la importamos y cada área carga y corrige lo suyo desde el panel, sin programador."
+    ],
+    "datos_extra": "Lo público no pide cuenta, entrar es con un enlace al email, y lo que guarda el vecino en Lo mío queda en su teléfono."
   }
 }
