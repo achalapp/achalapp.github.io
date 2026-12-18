@@ -648,12 +648,12 @@
     ] },
     // Con ventanas, ruedas y en movimiento, llegando a la parada
     colectivo: { foto: [38, 133, 124, 48], piso: 204, trazos: [
-      ['trazo fino', 'M48 139.0 L60 138.5 L60.5 150 L48.5 150.5 Z', 0.5],
-      ['trazo fino', 'M66 139.5 L78 138.9 L78.5 150 L66.5 150.0 Z', 0.56],
-      ['trazo fino', 'M84 139.0 L96 139.3 L96.5 150 L84.5 150.5 Z', 0.62],
-      ['trazo fino', 'M102 139.5 L114 138.5 L114.5 150 L102.5 150.0 Z', 0.68],
-      ['trazo fino', 'M120 139.0 L132 138.9 L132.5 150 L120.5 150.5 Z', 0.74],
-      ['trazo fino', 'M138 139.5 L150 139.3 L150.5 150 L138.5 150.0 Z', 0.8],
+      ['trazo fino pegado', 'M48 139.0 L60 138.5 L60.5 150 L48.5 150.5 Z', 0.5],
+      ['trazo fino pegado', 'M66 139.5 L78 138.9 L78.5 150 L66.5 150.0 Z', 0.56],
+      ['trazo fino pegado', 'M84 139.0 L96 139.3 L96.5 150 L84.5 150.5 Z', 0.62],
+      ['trazo fino pegado', 'M102 139.5 L114 138.5 L114.5 150 L102.5 150.0 Z', 0.68],
+      ['trazo fino pegado', 'M120 139.0 L132 138.9 L132.5 150 L120.5 150.5 Z', 0.74],
+      ['trazo fino pegado', 'M138 139.5 L150 139.3 L150.5 150 L138.5 150.0 Z', 0.8],
       ['sombra-trazo', 'c', 74, 190, 13.5, .1],
       ['trazo', 'c', 74, 190, 13.5, .1],
       ['trazo fino', 'c', 74, 190, 3, .35],
@@ -689,9 +689,9 @@
       ['sombra-trazo', 'c', 130, 190, 13.5, .25],
       ['trazo', 'c', 130, 190, 13.5, .25],
       ['trazo fino', 'c', 130, 190, 3, .45],
-      ['tapa', 'M71 106 L75 91 L99 91 L103 106 Z', .55],
-      ['trazo', 'M71 106 L75 91 L99 91 L103 106', .55],
-      ['trazo fino', 'M80 98.5 L94 98.5', .7],
+      ['tapa pegado', 'M71 106 L75 91 L99 91 L103 106 Z', .55],
+      ['trazo pegado', 'M71 106 L75 91 L99 91 L103 106', .55],
+      ['trazo fino pegado', 'M80 98.5 L94 98.5', .7],
       ['tapa', 'M188 112 L208 109 L213 151 L193 154 Z', .85, 'rotate(-8 200 132)'],
       ['trazo', 'M188 112 L208 109 L213 151 L193 154 Z', .85, 'rotate(-8 200 132)'],
       ['trazo fino', 'M200.5 141 C197.5 135 194.5 132 194.5 128 C194.5 124.5 197.5 122.5 200 122.5 C203 122.3 205.5 124.5 205.5 128 C205.5 132 203 135 200.5 141 Z', 1.05, 'rotate(-8 200 132)'],
@@ -1234,22 +1234,25 @@
     const s = escalaCosa(p, c) * ajuste;
     const [fx, fy, fw, fh] = c.foto, fd = fx + fw, fb = fy + fh, piso = c.piso;
     alzar(p, Math.max(0, piso - fb) * s);
-    let izq, der, arriba, abajo;
+    let izq, der, arriba, abajo, cx, cy, th = 0;
     if (muestrario) {
-      const cx = p.el.offsetLeft + p.caja / 2, cy = p.el.offsetTop + p.caja / 2;
+      cx = p.el.offsetLeft + p.caja / 2; cy = p.el.offsetTop + p.caja / 2;
       izq = cx - p.roca.ax * p.R; der = cx + p.roca.ax * p.R; arriba = cy - p.roca.ay * p.R; abajo = cy + p.roca.ay * p.R;
-    } else { izq = p.x - p.izq; der = p.x + p.der; abajo = pisoY - p.y - (p.alza || 0); arriba = abajo - p.abajo - p.arriba; }
+    } else { izq = p.x - p.izq; der = p.x + p.der; abajo = pisoY - p.y - (p.alza || 0); arriba = abajo - p.abajo - p.arriba; cx = p.x; cy = abajo - p.abajo; th = p.th; }
     // Lo que cae sobre la foto se estira a la piedra; lo de afuera sigue a escala desde su borde.
     const X = x => x < fx ? izq - (fx - x) * s : x > fd ? der + (x - fd) * s : izq + (x - fx) / fw * (der - izq);
     const Y = y => y < fy ? arriba - (fy - y) * s : y > fb ? abajo + (y - fb) * s : arriba + (y - fy) / fh * (abajo - arriba);
-    const llevar = d => d.replace(/(-?\d*\.?\d+)[ ,]+(-?\d*\.?\d+)/g, (_, x, y) => X(+x).toFixed(1) + ' ' + Y(+y).toFixed(1));
+    // Lo pegado a la piedra (la luz del taxi, las ventanas del colectivo) va sobre su foto y gira con ella.
+    const ancho = 2 * p.roca.ax * p.caja / CAJA, alto = 2 * p.roca.ay * p.caja / CAJA, co = Math.cos(th), si = Math.sin(th);
+    const pegar = (x, y) => { const u = ((x - fx) / fw - .5) * ancho, v = ((y - fy) / fh - .5) * alto; return (cx + u * co - v * si).toFixed(1) + ' ' + (cy + u * si + v * co).toFixed(1); };
+    const llevar = (d, pegado) => d.replace(/(-?\d*\.?\d+)[ ,]+(-?\d*\.?\d+)/g, (_, x, y) => pegado ? pegar(+x, +y) : X(+x).toFixed(1) + ' ' + Y(+y).toFixed(1));
     const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), g = document.createElementNS(ns, 'g');
     svg.setAttribute('class', 'cosa dibuja'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
     g.setAttribute('filter', 'url(#pulso)');
     for (const t of c.trazos) {
       const circulo = t[1] === 'c', el = document.createElementNS(ns, circulo ? 'circle' : 'path');
       if (circulo) { el.setAttribute('cx', X(t[2]).toFixed(1)); el.setAttribute('cy', Y(t[3]).toFixed(1)); el.setAttribute('r', (t[4] * s).toFixed(1)); }
-      else el.setAttribute('d', llevar(t[1]));
+      else el.setAttribute('d', llevar(t[1], t[0].includes('pegado')));
       el.setAttribute('class', t[0]); el.setAttribute('pathLength', '1');
       el.style.setProperty('--d', (circulo ? t[5] : t[2]) + 's');
       const giro = !circulo && t[3] && t[3].match(/rotate\(([-\d.]+) ([-\d.]+) ([-\d.]+)\)/);

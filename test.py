@@ -171,5 +171,12 @@ class Sitio(unittest.TestCase):
         self.assertIn('seo.robots()', armar_productos)
 
 
+    def test_77_lo_que_va_sobre_la_piedra_gira_con_ella(self):
+        fuente = leer('index.fuente.html')
+        for cosa, n in [('taxi', 3), ('colectivo', 6)]:
+            bloque = re.search(cosa + r': \{ foto: .*?\] \}', fuente, re.S).group(0)
+            self.assertEqual(bloque.count("['trazo pegado'") + bloque.count("['tapa pegado'") + bloque.count("['trazo fino pegado'"), n, cosa)
+        self.assertIn("t[0].includes('pegado')", fuente)
+
 if __name__ == '__main__':
     unittest.main()
